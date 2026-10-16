@@ -1,6 +1,20 @@
 # Traduction LSF
 
 
+## Run the files
+
+### Segment the video
+```
+python segment-signs.py input_vide.mp4 output_video.mp4
+python segment_signs.py ma_video.mp4 --min_sign_sec 0.40 --prominence 0.25
+```
+Where `--min_sign_sec` is the minimum time of a sign and `--prominence` the sensibility of the speed valleys.
+
+### Train the IA
+```
+python train_gru.py --top_n 10 --max_samples 1000 --augment_factor 2 --epochs 30
+```
+
 
 ## Getting started
 
