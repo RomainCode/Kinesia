@@ -3,7 +3,7 @@ import time
 import json
 import numpy as np
 
-# Importation de vos classes
+# import custom modules
 from skeleton_detector import SkeletonDetector
 from skeleton_normalizer import SkeletonNormalizer
 
@@ -22,7 +22,7 @@ def draw_skeleton(frame, raw_data):
     """Dessine les points de repere et les connexions sur l'image."""
     h, w, _ = frame.shape
     
-    # 1. Dessiner le corps (Vert et Bleu)
+    # body
     body = raw_data["body"]
     body_connections = [
         ("left_shoulder", "right_shoulder"), ("left_shoulder", "left_elbow"),
@@ -40,7 +40,7 @@ def draw_skeleton(frame, raw_data):
             cv2.circle(frame, (x1, y1), 5, (0, 255, 0), -1)
             cv2.circle(frame, (x2, y2), 5, (0, 255, 0), -1)
 
-    # 2. Dessiner les mains (Main gauche=Orange, Main droite=Violet)
+    # hands
     hand_connections = [
         (0,1), (1,2), (2,3), (3,4), (0,5), (5,6), (6,7), (7,8),
         (5,9), (9,10), (10,11), (11,12), (9,13), (13,14), (14,15),
@@ -57,8 +57,8 @@ def draw_skeleton(frame, raw_data):
                 cv2.circle(frame, (x1, y1), 3, color, -1)
                 cv2.circle(frame, (x2, y2), 3, color, -1)
 
-    # 3. Dessiner le visage (Jaune)
-    for part in ["left_eyebrow", "right_eyebrow", "mouth"]:
+    # face (MISE À JOUR ICI)
+    for part in ["left_eyebrow", "right_eyebrow", "mouth", "nose", "left_eye", "right_eye"]:
         face_part = raw_data["face"][part]
         if np.any(face_part):
             for i in range(len(face_part)):
@@ -73,14 +73,14 @@ def main():
     
     cap = cv2.VideoCapture(0)
     
-    # Parametres
-    TARGET_FPS = 30
+    # Set the target FPS for processing
+    TARGET_FPS = 25.0
     frame_interval = 1.0 / TARGET_FPS
     prev_time = time.time()
     
     recorded_frames = []
     frame_index = 0
-    is_recording = False  # L'enregistrement est sur PAUSE par defaut
+    is_recording = False  # Flag to control recording state
     
     print("\n[INFO] Webcam activee.")
     print("[INFO] Appuyez sur 'A' pour DEMARRER l'enregistrement.")
@@ -94,15 +94,15 @@ def main():
             
         current_time = time.time()
         
-        # Filtre a 30 FPS
+        # Process the frame only if enough time has passed to maintain the target FPS
         if (current_time - prev_time) >= frame_interval:
             prev_time = current_time
             
-            # 1. Extraction et Dessin (Toujours actif pour voir la webcam)
+            # analyse the frame with MediaPipe
             raw_data = detector.process_frame(frame)
             draw_skeleton(frame, raw_data)
             
-            # 2. Enregistrement (Seulement si is_recording est Vrai)
+            # check if we are recording
             if is_recording:
                 normalized_data = normalizer.normalize_frame(raw_data)
                 json_ready_data = numpy_to_python(normalized_data)
@@ -114,18 +114,18 @@ def main():
                 })
                 frame_index += 1
                 
-                # Interface visuelle (ENREGISTREMENT)
+                # visual interface (RECORDING)
                 cv2.putText(frame, "[REC] Enregistrement en cours...", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
                 cv2.putText(frame, f"Frames: {frame_index}", (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
                 cv2.putText(frame, "Appuyez sur 'Q' pour arreter", (10, 90), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 1)
             else:
-                # Interface visuelle (ATTENTE)
+                # visual interface (WAITING)
                 cv2.putText(frame, "Mode ATTENTE", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 165, 0), 2)
                 cv2.putText(frame, "Placez-vous et appuyez sur 'A'", (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 1)
 
             cv2.imshow("Enregistrement Dataset", frame)
             
-        # Gestion des touches clavier
+        # keyboard input handling
         key = cv2.waitKey(1) & 0xFF
         
         if key == ord('a') and not is_recording:
@@ -139,7 +139,7 @@ def main():
     cap.release()
     cv2.destroyAllWindows()
     
-    # 3. Sauvegarde (Seulement si des frames ont ete enregistrees)
+    # saving the recorded frames to a JSON file
     if len(recorded_frames) > 0:
         output_filename = "sign_language_record.json"
         print(f"Sauvegarde de {len(recorded_frames)} frames dans {output_filename}...")

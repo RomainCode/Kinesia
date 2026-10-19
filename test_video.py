@@ -3,7 +3,6 @@ import time
 import json
 import numpy as np
 
-# Importation de vos classes (assurez-vous qu'elles sont dans le meme dossier)
 from skeleton_detector import SkeletonDetector
 from skeleton_normalizer import SkeletonNormalizer
 
@@ -22,7 +21,7 @@ def draw_skeleton(frame, raw_data):
     """Dessine les points de repere et les connexions sur l'image."""
     h, w, _ = frame.shape
     
-    # Corps (Vert et Bleu)
+    # body
     body = raw_data["body"]
     body_connections = [
         ("left_shoulder", "right_shoulder"), ("left_shoulder", "left_elbow"),
@@ -39,7 +38,7 @@ def draw_skeleton(frame, raw_data):
             cv2.circle(frame, (x1, y1), 5, (0, 255, 0), -1)
             cv2.circle(frame, (x2, y2), 5, (0, 255, 0), -1)
 
-    # Mains (Orange et Violet)
+    # hands 
     hand_connections = [
         (0,1), (1,2), (2,3), (3,4), (0,5), (5,6), (6,7), (7,8),
         (5,9), (9,10), (10,11), (11,12), (9,13), (13,14), (14,15),
@@ -53,8 +52,8 @@ def draw_skeleton(frame, raw_data):
                 x2, y2 = int(hand[p2][0] * w), int(hand[p2][1] * h)
                 cv2.line(frame, (x1, y1), (x2, y2), color, 1)
 
-    # Visage (Jaune)
-    for part in ["left_eyebrow", "right_eyebrow", "mouth"]:
+    # face 
+    for part in ["left_eyebrow", "right_eyebrow", "mouth", "nose", "left_eye", "right_eye"]:
         face_part = raw_data["face"][part]
         if np.any(face_part):
             for i in range(len(face_part)):
@@ -62,9 +61,7 @@ def draw_skeleton(frame, raw_data):
                 cv2.circle(frame, (x, y), 2, (0, 255, 255), -1)
 
 def main():
-    # ==========================================
-    # A MODIFIER : METTEZ LE NOM DE VOTRE VIDEO
-    # ==========================================
+    # the video file should be in the same directory as this script
     VIDEO_PATH = "sign_video.mp4" 
     
     print(f"Ouverture de la video : {VIDEO_PATH}")
@@ -79,68 +76,65 @@ def main():
     detector = SkeletonDetector()
     normalizer = SkeletonNormalizer()
     
-    # Recuperation du FPS de la video originale
-    video_fps = cap.get(cv2.CAP_PROP_FPS)
-    if video_fps == 0 or np.isnan(video_fps):
-        video_fps = 30.0
-        
-    frame_interval_ms = 1000 / video_fps
+    # forcing the FPS to a specific target
+    TARGET_FPS = 25.0
+    target_interval_ms = 1000.0 / TARGET_FPS
+    next_target_time_ms = 0.0
     
     recorded_frames = []
-    frame_index = 0
+    saved_frame_index = 0
     
-    print(f"\n[INFO] Traitement de la video demarre (Vitesse: {video_fps} FPS).")
+    print(f"\n[INFO] Traitement de la video demarre (Force a: {TARGET_FPS} FPS).")
     print("[INFO] Appuyez sur 'Q' pour interrompre l'analyse et sauvegarder plus tot.")
     
     while cap.isOpened():
-        start_time = time.time()
-        
         ret, frame = cap.read()
         if not ret:
             print("\n[INFO] Fin de la video atteinte.")
             break
             
-        # Creation d'un chronometre artificiel strictement croissant (Requis par MediaPipe LIVE_STREAM)
-        current_timestamp_ms = int((frame_index * 1000) / video_fps)
+        # get the real timestamp of this frame in the original video
+        current_video_time_ms = cap.get(cv2.CAP_PROP_POS_MSEC)
         
-        # 1. Analyse (On donne le timestamp de la video pour ne pas desynchroniser MediaPipe)
-        raw_data = detector.process_frame(frame, timestamp_ms=current_timestamp_ms)
-        
-        # 2. Dessin pour la visualisation
-        draw_skeleton(frame, raw_data)
-        
-        # 3. Normalisation et preparation pour JSON
-        normalized_data = normalizer.normalize_frame(raw_data)
-        json_ready_data = numpy_to_python(normalized_data)
-        
-        recorded_frames.append({
-            "frame_index": frame_index,
-            "timestamp_ms": current_timestamp_ms,
-            "landmarks": json_ready_data
-        })
-        
-        frame_index += 1
-        
-        # Affichage
-        cv2.putText(frame, f"Traitement de la frame: {frame_index}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
-        cv2.imshow("Analyse Video Externe", frame)
-        
-        # --- Gestion de la vitesse de lecture ---
-        # On calcule le temps qu'a pris le traitement pour ne pas lire la video 
-        # plus vite que la vitesse reelle (sinon MediaPipe pourrait rater des frames).
-        process_time = (time.time() - start_time) * 1000
-        wait_time = max(1, int(frame_interval_ms - process_time))
-        
-        if cv2.waitKey(wait_time) & 0xFF == ord('q'):
-            print("\n[INFO] Traitement interrompu par l'utilisateur.")
-            break
+        # process the frame only if the video time has reached our target
+        if current_video_time_ms >= next_target_time_ms:
+            
+            # Analyse the frame with MediaPipe
+            raw_data = detector.process_frame(frame, timestamp_ms=int(current_video_time_ms))
+            
+            # draw the skeleton on the frame for visualization
+            draw_skeleton(frame, raw_data)
+            
+            # normalize the data and prepare it for JSON serialization
+            normalized_data = normalizer.normalize_frame(raw_data)
+            json_ready_data = numpy_to_python(normalized_data)
+            
+            recorded_frames.append({
+                "frame_index": saved_frame_index,
+                "timestamp_ms": int(current_video_time_ms),
+                "landmarks": json_ready_data
+            })
+            
+            saved_frame_index += 1
+            
+            # update the target time for the next frame
+            next_target_time_ms += target_interval_ms
+            
+            # show 
+            cv2.putText(frame, f"Traitement de la frame: {saved_frame_index}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+            cv2.imshow("Analyse Video Externe", frame)
+            
+            # waitKey set to 1ms to process the video as fast as possible
+            if cv2.waitKey(1) & 0xFF == ord('q'):
+                print("\n[INFO] Traitement interrompu par l'utilisateur.")
+                break
 
     cap.release()
     cv2.destroyAllWindows()
     
-    # 4. Sauvegarde JSON
+    # json saving
     if len(recorded_frames) > 0:
-        # On genere un nom de fichier base sur la video originale
+        # generating json
         output_filename = VIDEO_PATH.split('.')[0] + "_landmarks.json"
         
         print(f"Sauvegarde de {len(recorded_frames)} frames dans {output_filename}...")

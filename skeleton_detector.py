@@ -9,18 +9,33 @@ from mediapipe.tasks.python import vision
 class SkeletonDetector:
 
     BODY_LANDMARKS = {
-        "nose": 0, "left_shoulder": 11, "right_shoulder": 12,
-        "left_elbow": 13, "right_elbow": 14, "left_wrist": 15,
-        "right_wrist": 16, "left_hip": 23, "right_hip": 24,
+    "left_shoulder": 11,
+    "right_shoulder": 12,
+    "left_elbow": 13,
+    "right_elbow": 14,
+    "left_wrist": 15,
+    "right_wrist": 16,
+    "left_hip": 23,
+    "right_hip": 24,
     }
+
+    NOSE = [1, 4, 5, 45, 275]
+    LEFT_EYE = [33, 133, 159, 145]
+    RIGHT_EYE = [362, 263, 386, 374]
 
     LEFT_EYEBROW = [70, 63, 105, 66, 107]
     RIGHT_EYEBROW = [336, 296, 334, 293, 300]
+
     MOUTH = [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291]
+
     IMPORTANT_BLENDSHAPES = [
-        "browInnerUp", "browOuterUpLeft", "browOuterUpRight", "browDownLeft",
-        "browDownRight", "mouthSmileLeft", "mouthSmileRight", "mouthFrownLeft",
-        "mouthFrownRight", "jawOpen", "mouthPucker", "mouthFunnel"
+        "browInnerUp", "browOuterUpLeft", "browOuterUpRight",
+        "browDownLeft", "browDownRight",
+        "eyeBlinkLeft", "eyeBlinkRight",
+        "eyeSquintLeft", "eyeSquintRight",
+        "mouthSmileLeft", "mouthSmileRight",
+        "mouthFrownLeft", "mouthFrownRight",
+        "jawOpen", "mouthPucker", "mouthFunnel"
     ]
 
     def __init__(self):
@@ -113,14 +128,24 @@ class SkeletonDetector:
 
         # face
         face = {
-            "left_eyebrow": np.zeros((5, 3), dtype=np.float32),
-            "right_eyebrow": np.zeros((5, 3), dtype=np.float32),
-            "mouth": np.zeros((11, 3), dtype=np.float32),
+            "nose": np.zeros((len(self.NOSE), 3), dtype=np.float32),
+            "left_eye": np.zeros((len(self.LEFT_EYE), 3), dtype=np.float32),
+            "right_eye": np.zeros((len(self.RIGHT_EYE), 3), dtype=np.float32),
+            "left_eyebrow": np.zeros((len(self.LEFT_EYEBROW), 3), dtype=np.float32),
+            "right_eyebrow": np.zeros((len(self.RIGHT_EYEBROW), 3), dtype=np.float32),
+            "mouth": np.zeros((len(self.MOUTH), 3), dtype=np.float32),
             "blendshapes": {name: 0.0 for name in self.IMPORTANT_BLENDSHAPES}
         }
 
         if self.current_face and self.current_face.face_landmarks:
             lms = self.current_face.face_landmarks[0]
+            
+            # Nouveaux points ajoutés
+            face["nose"] = np.array([[lms[i].x, lms[i].y, lms[i].z] for i in self.NOSE], dtype=np.float32)
+            face["left_eye"] = np.array([[lms[i].x, lms[i].y, lms[i].z] for i in self.LEFT_EYE], dtype=np.float32)
+            face["right_eye"] = np.array([[lms[i].x, lms[i].y, lms[i].z] for i in self.RIGHT_EYE], dtype=np.float32)
+            
+            # Points existants
             face["left_eyebrow"] = np.array([[lms[i].x, lms[i].y, lms[i].z] for i in self.LEFT_EYEBROW], dtype=np.float32)
             face["right_eyebrow"] = np.array([[lms[i].x, lms[i].y, lms[i].z] for i in self.RIGHT_EYEBROW], dtype=np.float32)
             face["mouth"] = np.array([[lms[i].x, lms[i].y, lms[i].z] for i in self.MOUTH], dtype=np.float32)
@@ -142,6 +167,13 @@ class SkeletonDetector:
         vectors = [data["body"][name] for name in self.body_order]
         vectors.append(data["left_hand"].flatten())
         vectors.append(data["right_hand"].flatten())
+        
+        # Ajout des nouveaux tableaux du visage aplatis
+        vectors.append(data["face"]["nose"].flatten())
+        vectors.append(data["face"]["left_eye"].flatten())
+        vectors.append(data["face"]["right_eye"].flatten())
+        
+        # Tableaux du visage existants
         vectors.append(data["face"]["left_eyebrow"].flatten())
         vectors.append(data["face"]["right_eyebrow"].flatten())
         vectors.append(data["face"]["mouth"].flatten())

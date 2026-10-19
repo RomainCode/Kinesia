@@ -48,6 +48,12 @@ class SkeletonNormalizer:
         left_hand = (data["left_hand"] - neck) / scale if np.any(data["left_hand"]) else data["left_hand"]
         right_hand = (data["right_hand"] - neck) / scale if np.any(data["right_hand"]) else data["right_hand"]
         
+        # Nouvelles coordonnées du visage à normaliser
+        nose = (data["face"]["nose"] - neck) / scale if np.any(data["face"]["nose"]) else data["face"]["nose"]
+        left_eye = (data["face"]["left_eye"] - neck) / scale if np.any(data["face"]["left_eye"]) else data["face"]["left_eye"]
+        right_eye = (data["face"]["right_eye"] - neck) / scale if np.any(data["face"]["right_eye"]) else data["face"]["right_eye"]
+        
+        # Anciennes coordonnées du visage à normaliser
         left_eyebrow = (data["face"]["left_eyebrow"] - neck) / scale if np.any(data["face"]["left_eyebrow"]) else data["face"]["left_eyebrow"]
         right_eyebrow = (data["face"]["right_eyebrow"] - neck) / scale if np.any(data["face"]["right_eyebrow"]) else data["face"]["right_eyebrow"]
         mouth = (data["face"]["mouth"] - neck) / scale if np.any(data["face"]["mouth"]) else data["face"]["mouth"]
@@ -57,6 +63,9 @@ class SkeletonNormalizer:
             "left_hand": left_hand,
             "right_hand": right_hand,
             "face": {
+                "nose": nose,
+                "left_eye": left_eye,
+                "right_eye": right_eye,
                 "left_eyebrow": left_eyebrow,
                 "right_eyebrow": right_eyebrow,
                 "mouth": mouth,
