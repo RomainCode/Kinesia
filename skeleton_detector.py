@@ -39,47 +39,21 @@ class SkeletonDetector:
     ]
 
     def __init__(self):
-        # Attributes for storing the most recent results
-        self.current_pose = None
-        self.current_hands = None
-        self.current_face = None
+        # Attribute for storing the most recent unified result
+        self.current_result = None
 
-        def pose_callback(result, output_image: mp.Image, timestamp_ms: int):
-            self.current_pose = result
-            
-        def hand_callback(result, output_image: mp.Image, timestamp_ms: int):
-            self.current_hands = result
-            
-        def face_callback(result, output_image: mp.Image, timestamp_ms: int):
-            self.current_face = result
+        def holistic_callback(result, output_image: mp.Image, timestamp_ms: int):
+            self.current_result = result
 
-        base_opts = python.BaseOptions
+        base_opts = python.BaseOptions(model_asset_path="models/holistic_landmarker.task")
 
-        self.pose_landmarker = vision.PoseLandmarker.create_from_options(
-            vision.PoseLandmarkerOptions(
-                base_options=base_opts(model_asset_path="models/pose_landmarker_full.task"),
+        # Initialisation du modèle Holistic unique
+        self.holistic_landmarker = vision.HolisticLandmarker.create_from_options(
+            vision.HolisticLandmarkerOptions(
+                base_options=base_opts,
                 running_mode=vision.RunningMode.LIVE_STREAM,
-                num_poses=1,
-                result_callback=pose_callback
-            )
-        )
-
-        self.hand_landmarker = vision.HandLandmarker.create_from_options(
-            vision.HandLandmarkerOptions(
-                base_options=base_opts(model_asset_path="models/hand_landmarker.task"),
-                running_mode=vision.RunningMode.LIVE_STREAM,
-                num_hands=2,
-                result_callback=hand_callback
-            )
-        )
-
-        self.face_landmarker = vision.FaceLandmarker.create_from_options(
-            vision.FaceLandmarkerOptions(
-                base_options=base_opts(model_asset_path="models/face_landmarker.task"),
-                running_mode=vision.RunningMode.LIVE_STREAM,
-                num_faces=1,
                 output_face_blendshapes=True,
-                result_callback=face_callback
+                result_callback=holistic_callback
             )
         )
         
@@ -97,14 +71,12 @@ class SkeletonDetector:
         mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
 
         # Asynchronous processing: returns immediately (Non-blocking)
-        self.pose_landmarker.detect_async(mp_image, timestamp_ms)
-        self.hand_landmarker.detect_async(mp_image, timestamp_ms)
-        self.face_landmarker.detect_async(mp_image, timestamp_ms)
+        self.holistic_landmarker.detect_async(mp_image, timestamp_ms)
 
         # body
         body = {key: np.zeros(3, dtype=np.float32) for key in self.body_order}
-        if self.current_pose and self.current_pose.pose_landmarks:
-            landmarks = self.current_pose.pose_landmarks[0]
+        if self.current_result and self.current_result.pose_landmarks:
+            landmarks = self.current_result.pose_landmarks
             ls = landmarks[11]
             rs = landmarks[12]
             body["neck"] = np.array([(ls.x + rs.x) / 2, (ls.y + rs.y) / 2, (ls.z + rs.z) / 2], dtype=np.float32)
@@ -116,15 +88,16 @@ class SkeletonDetector:
         left_hand = np.zeros((21, 3), dtype=np.float32)
         right_hand = np.zeros((21, 3), dtype=np.float32)
         
-        if self.current_hands and self.current_hands.hand_landmarks:
-            for hand_index, handedness in enumerate(self.current_hands.handedness):
-                label = handedness[0].category_name
-                lms = self.current_hands.hand_landmarks[hand_index]
-                hand_data = np.array([[lm.x, lm.y, lm.z] for lm in lms], dtype=np.float32)
-                if label == "Left":
-                    left_hand = hand_data
-                elif label == "Right":
-                    right_hand = hand_data
+        if self.current_result:
+            # Extraction directe de la main gauche
+            if self.current_result.left_hand_landmarks and len(self.current_result.left_hand_landmarks) > 0:
+                lms = self.current_result.left_hand_landmarks
+                left_hand = np.array([[lm.x, lm.y, lm.z] for lm in lms], dtype=np.float32)
+                
+            # Extraction directe de la main droite
+            if self.current_result.right_hand_landmarks and len(self.current_result.right_hand_landmarks) > 0:
+                lms = self.current_result.right_hand_landmarks
+                right_hand = np.array([[lm.x, lm.y, lm.z] for lm in lms], dtype=np.float32)
 
         # face
         face = {
@@ -137,21 +110,18 @@ class SkeletonDetector:
             "blendshapes": {name: 0.0 for name in self.IMPORTANT_BLENDSHAPES}
         }
 
-        if self.current_face and self.current_face.face_landmarks:
-            lms = self.current_face.face_landmarks[0]
+        if self.current_result and self.current_result.face_landmarks:
+            lms = self.current_result.face_landmarks
             
-            # Nouveaux points ajoutés
             face["nose"] = np.array([[lms[i].x, lms[i].y, lms[i].z] for i in self.NOSE], dtype=np.float32)
             face["left_eye"] = np.array([[lms[i].x, lms[i].y, lms[i].z] for i in self.LEFT_EYE], dtype=np.float32)
             face["right_eye"] = np.array([[lms[i].x, lms[i].y, lms[i].z] for i in self.RIGHT_EYE], dtype=np.float32)
-            
-            # Points existants
             face["left_eyebrow"] = np.array([[lms[i].x, lms[i].y, lms[i].z] for i in self.LEFT_EYEBROW], dtype=np.float32)
             face["right_eyebrow"] = np.array([[lms[i].x, lms[i].y, lms[i].z] for i in self.RIGHT_EYEBROW], dtype=np.float32)
             face["mouth"] = np.array([[lms[i].x, lms[i].y, lms[i].z] for i in self.MOUTH], dtype=np.float32)
 
-            if self.current_face.face_blendshapes:
-                for category in self.current_face.face_blendshapes[0]:
+            if self.current_result.face_blendshapes:
+                for category in self.current_result.face_blendshapes:
                     if category.category_name in self.IMPORTANT_BLENDSHAPES:
                         face["blendshapes"][category.category_name] = category.score
 
@@ -184,9 +154,7 @@ class SkeletonDetector:
         return np.concatenate(vectors).astype(np.float32)
 
 
-
 # MAIN LOOP WITH FPS CONTROL
-
 if __name__ == "__main__":
     
     print("Chargement des modèles MediaPipe...")
@@ -195,7 +163,7 @@ if __name__ == "__main__":
     cap = cv2.VideoCapture(0)
     
     # Target FPS configuration
-    TARGET_FPS = 30
+    TARGET_FPS = 25
     frame_interval = 1.0 / TARGET_FPS
     
     prev_time = time.time()
@@ -221,7 +189,7 @@ if __name__ == "__main__":
             vector = detector.frame_to_vector(data)
             
             # Debugging display on the image
-            cv2.putText(frame, "FPS Cible: 30", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+            cv2.putText(frame, f"FPS Cible: {TARGET_FPS}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
             cv2.putText(frame, f"Taille du vecteur: {len(vector)}", (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 165, 0), 2)
             
             cv2.imshow("Sign Language Tracker", frame)

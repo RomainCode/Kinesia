@@ -62,7 +62,7 @@ def draw_skeleton(frame, raw_data):
 
 def main():
     # the video file should be in the same directory as this script
-    VIDEO_PATH = "sign_video.mp4" 
+    VIDEO_PATH = "bapteme.mp4" 
     
     print(f"Ouverture de la video : {VIDEO_PATH}")
     cap = cv2.VideoCapture(VIDEO_PATH)

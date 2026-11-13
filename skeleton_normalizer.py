@@ -3,14 +3,14 @@ import numpy as np
 class SkeletonNormalizer:
     """
     Normalizes the skeleton coordinates to make them invariant to the person's
-     position and distance relative to the camera.
+    position and distance relative to the camera.
     """
 
     BODY_ORDER = [
         "neck", "left_shoulder", "right_shoulder", "left_elbow", "right_elbow",
         "left_wrist", "right_wrist", "left_hip", "right_hip"
     ]
-
+    
     @staticmethod
     def calculate_scale(body):
         """Calculates the scale based on the distance between the shoulders."""
@@ -44,16 +44,17 @@ class SkeletonNormalizer:
             for name in self.BODY_ORDER
         }
 
-        # Normalize hands and face coordinates, while keeping undetected parts at [0, 0, 0]
+        # Normalize hands coordinates, while keeping undetected parts at [0, 0, 0]
+        
         left_hand = (data["left_hand"] - neck) / scale if np.any(data["left_hand"]) else data["left_hand"]
         right_hand = (data["right_hand"] - neck) / scale if np.any(data["right_hand"]) else data["right_hand"]
         
-        # Nouvelles coordonnées du visage à normaliser
+        # Normalize face coordinates, while keeping undetected parts at [0, 0, 0]
         nose = (data["face"]["nose"] - neck) / scale if np.any(data["face"]["nose"]) else data["face"]["nose"]
         left_eye = (data["face"]["left_eye"] - neck) / scale if np.any(data["face"]["left_eye"]) else data["face"]["left_eye"]
         right_eye = (data["face"]["right_eye"] - neck) / scale if np.any(data["face"]["right_eye"]) else data["face"]["right_eye"]
         
-        # Anciennes coordonnées du visage à normaliser
+        # Normalize eyebrows and mouth coordinates, while keeping undetected parts at [0, 0, 0]
         left_eyebrow = (data["face"]["left_eyebrow"] - neck) / scale if np.any(data["face"]["left_eyebrow"]) else data["face"]["left_eyebrow"]
         right_eyebrow = (data["face"]["right_eyebrow"] - neck) / scale if np.any(data["face"]["right_eyebrow"]) else data["face"]["right_eyebrow"]
         mouth = (data["face"]["mouth"] - neck) / scale if np.any(data["face"]["mouth"]) else data["face"]["mouth"]
