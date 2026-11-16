@@ -47,7 +47,7 @@ class SkeletonDetector:
 
         base_opts = python.BaseOptions(model_asset_path="models/holistic_landmarker.task")
 
-        # Initialisation du modèle Holistic unique
+        # initialisation of the holistic model
         self.holistic_landmarker = vision.HolisticLandmarker.create_from_options(
             vision.HolisticLandmarkerOptions(
                 base_options=base_opts,
@@ -89,12 +89,12 @@ class SkeletonDetector:
         right_hand = np.zeros((21, 3), dtype=np.float32)
         
         if self.current_result:
-            # Extraction directe de la main gauche
+            # direct extraction of the left hand
             if self.current_result.left_hand_landmarks and len(self.current_result.left_hand_landmarks) > 0:
                 lms = self.current_result.left_hand_landmarks
                 left_hand = np.array([[lm.x, lm.y, lm.z] for lm in lms], dtype=np.float32)
                 
-            # Extraction directe de la main droite
+            # direct extraction of the right hand
             if self.current_result.right_hand_landmarks and len(self.current_result.right_hand_landmarks) > 0:
                 lms = self.current_result.right_hand_landmarks
                 right_hand = np.array([[lm.x, lm.y, lm.z] for lm in lms], dtype=np.float32)
@@ -138,12 +138,12 @@ class SkeletonDetector:
         vectors.append(data["left_hand"].flatten())
         vectors.append(data["right_hand"].flatten())
         
-        # Ajout des nouveaux tableaux du visage aplatis
+        # add flattened face landmarks to the vector
         vectors.append(data["face"]["nose"].flatten())
         vectors.append(data["face"]["left_eye"].flatten())
         vectors.append(data["face"]["right_eye"].flatten())
         
-        # Tableaux du visage existants
+        # add flattened eyebrows and mouth landmarks to the vector
         vectors.append(data["face"]["left_eyebrow"].flatten())
         vectors.append(data["face"]["right_eyebrow"].flatten())
         vectors.append(data["face"]["mouth"].flatten())
