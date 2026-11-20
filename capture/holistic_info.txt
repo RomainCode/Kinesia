@@ -1,0 +1,151 @@
+INFORMATIONS SUR LA CAPTURE HOLISTIC
+============================================================
+
+Nombre d'échantillons : 332
+Durée de capture (s) : 18.463
+FPS cible : 30
+FPS moyen d'échantillonnage : 17.982
+
+NORMALISATION
+------------------------------------------------------------
+Toutes les coordonnées sont issues des landmarks normalisés.
+Origine : milieu entre épaule gauche et épaule droite (cou).
+Échelle X/Y uniquement : distance euclidienne 3D entre les épaules.
+X/Y : (coordonnée - cou) / distance_épaules.
+Z corps : z_pose - z_cou (sans division).
+Z main gauche : z_main + z_pose_poignet_gauche - z_cou.
+Z main droite : z_main + z_pose_poignet_droit - z_cou.
+Z visage : Z MediaPipe brut (repère distinct, non recentré).
+Le point cou n'est pas stocké comme landmark.
+
+LANDMARKS
+------------------------------------------------------------
+Nombre de points par échantillon : 84
+Dimensions de landmarks_q : (332, 84, 3)
+Type : int16
+Échelle : 10000
+Pour retrouver les coordonnées : valeur_int16 / échelle.
+Pas de quantification : 0.0001 unité normalisée.
+Ordre des points :
+  00 : BODY_LEFT_SHOULDER
+  01 : BODY_RIGHT_SHOULDER
+  02 : BODY_LEFT_ELBOW
+  03 : BODY_RIGHT_ELBOW
+  04 : BODY_LEFT_WRIST
+  05 : BODY_RIGHT_WRIST
+  06 : BODY_LEFT_HIP
+  07 : BODY_RIGHT_HIP
+  08 : LEFT_HAND_WRIST
+  09 : LEFT_HAND_THUMB_CMC
+  10 : LEFT_HAND_THUMB_MCP
+  11 : LEFT_HAND_THUMB_IP
+  12 : LEFT_HAND_THUMB_TIP
+  13 : LEFT_HAND_INDEX_FINGER_MCP
+  14 : LEFT_HAND_INDEX_FINGER_PIP
+  15 : LEFT_HAND_INDEX_FINGER_DIP
+  16 : LEFT_HAND_INDEX_FINGER_TIP
+  17 : LEFT_HAND_MIDDLE_FINGER_MCP
+  18 : LEFT_HAND_MIDDLE_FINGER_PIP
+  19 : LEFT_HAND_MIDDLE_FINGER_DIP
+  20 : LEFT_HAND_MIDDLE_FINGER_TIP
+  21 : LEFT_HAND_RING_FINGER_MCP
+  22 : LEFT_HAND_RING_FINGER_PIP
+  23 : LEFT_HAND_RING_FINGER_DIP
+  24 : LEFT_HAND_RING_FINGER_TIP
+  25 : LEFT_HAND_PINKY_MCP
+  26 : LEFT_HAND_PINKY_PIP
+  27 : LEFT_HAND_PINKY_DIP
+  28 : LEFT_HAND_PINKY_TIP
+  29 : RIGHT_HAND_WRIST
+  30 : RIGHT_HAND_THUMB_CMC
+  31 : RIGHT_HAND_THUMB_MCP
+  32 : RIGHT_HAND_THUMB_IP
+  33 : RIGHT_HAND_THUMB_TIP
+  34 : RIGHT_HAND_INDEX_FINGER_MCP
+  35 : RIGHT_HAND_INDEX_FINGER_PIP
+  36 : RIGHT_HAND_INDEX_FINGER_DIP
+  37 : RIGHT_HAND_INDEX_FINGER_TIP
+  38 : RIGHT_HAND_MIDDLE_FINGER_MCP
+  39 : RIGHT_HAND_MIDDLE_FINGER_PIP
+  40 : RIGHT_HAND_MIDDLE_FINGER_DIP
+  41 : RIGHT_HAND_MIDDLE_FINGER_TIP
+  42 : RIGHT_HAND_RING_FINGER_MCP
+  43 : RIGHT_HAND_RING_FINGER_PIP
+  44 : RIGHT_HAND_RING_FINGER_DIP
+  45 : RIGHT_HAND_RING_FINGER_TIP
+  46 : RIGHT_HAND_PINKY_MCP
+  47 : RIGHT_HAND_PINKY_PIP
+  48 : RIGHT_HAND_PINKY_DIP
+  49 : RIGHT_HAND_PINKY_TIP
+  50 : FACE_NOSE_1
+  51 : FACE_NOSE_4
+  52 : FACE_NOSE_5
+  53 : FACE_NOSE_45
+  54 : FACE_NOSE_275
+  55 : FACE_LEFT_EYE_33
+  56 : FACE_LEFT_EYE_133
+  57 : FACE_LEFT_EYE_159
+  58 : FACE_LEFT_EYE_145
+  59 : FACE_RIGHT_EYE_362
+  60 : FACE_RIGHT_EYE_263
+  61 : FACE_RIGHT_EYE_386
+  62 : FACE_RIGHT_EYE_374
+  63 : FACE_LEFT_EYEBROW_70
+  64 : FACE_LEFT_EYEBROW_63
+  65 : FACE_LEFT_EYEBROW_105
+  66 : FACE_LEFT_EYEBROW_66
+  67 : FACE_LEFT_EYEBROW_107
+  68 : FACE_RIGHT_EYEBROW_336
+  69 : FACE_RIGHT_EYEBROW_296
+  70 : FACE_RIGHT_EYEBROW_334
+  71 : FACE_RIGHT_EYEBROW_293
+  72 : FACE_RIGHT_EYEBROW_300
+  73 : FACE_MOUTH_61
+  74 : FACE_MOUTH_146
+  75 : FACE_MOUTH_91
+  76 : FACE_MOUTH_181
+  77 : FACE_MOUTH_84
+  78 : FACE_MOUTH_17
+  79 : FACE_MOUTH_314
+  80 : FACE_MOUTH_405
+  81 : FACE_MOUTH_321
+  82 : FACE_MOUTH_375
+  83 : FACE_MOUTH_291
+
+BLENDSHAPES
+------------------------------------------------------------
+Disponibles dans le modèle : True
+Nombre de coefficients : 16
+Dimensions de blendshapes_q : (332, 16)
+Type : int16
+Échelle : 10000
+Pour retrouver les scores : valeur_int16 / échelle.
+Les blendshapes sont des scores, pas des coordonnées spatiales.
+  00 : browInnerUp
+  01 : browOuterUpLeft
+  02 : browOuterUpRight
+  03 : browDownLeft
+  04 : browDownRight
+  05 : eyeBlinkLeft
+  06 : eyeBlinkRight
+  07 : eyeSquintLeft
+  08 : eyeSquintRight
+  09 : mouthSmileLeft
+  10 : mouthSmileRight
+  11 : mouthFrownLeft
+  12 : mouthFrownRight
+  13 : jawOpen
+  14 : mouthPucker
+  15 : mouthFunnel
+
+STOCKAGE / MÉMOIRE
+------------------------------------------------------------
+Les échantillons sont quantifiés en int16 pendant la capture.
+Le tampon temporaire est un fichier memory-map sur disque.
+Le fichier final est un NPZ compressé.
+Les cases de landmarks non détectés restent à zéro.
+Deux bilans de dépassements int16 sont affichés dans le terminal :
+1. Coordonnées Normalized brutes, avant normalisation par le cou.
+2. Coordonnées Normalized ramenées au cou.
+Seul le second jeu de coordonnées est sauvegardé.
+Attention : Z du visage non comparable directement au Z corps/mains.
