@@ -1,10 +1,10 @@
 INFORMATIONS SUR LA CAPTURE HOLISTIC
 ============================================================
 
-Nombre d'échantillons : 332
-Durée de capture (s) : 18.463
+Nombre d'échantillons : 503
+Durée de capture (s) : 26.874
 FPS cible : 30
-FPS moyen d'échantillonnage : 17.982
+FPS moyen d'échantillonnage : 18.717
 
 NORMALISATION
 ------------------------------------------------------------
@@ -18,10 +18,11 @@ Z main droite : z_main + z_pose_poignet_droit - z_cou.
 Z visage : Z MediaPipe brut (repère distinct, non recentré).
 Le point cou n'est pas stocké comme landmark.
 
+VISAGE : 8 points de bouche (haut, bas, coins) et 10 points de contour.
 LANDMARKS
 ------------------------------------------------------------
-Nombre de points par échantillon : 84
-Dimensions de landmarks_q : (332, 84, 3)
+Nombre de points par échantillon : 85
+Dimensions de landmarks_q : (503, 85, 3)
 Type : int16
 Échelle : 10000
 Pour retrouver les coordonnées : valeur_int16 / échelle.
@@ -80,43 +81,44 @@ Ordre des points :
   50 : FACE_NOSE_1
   51 : FACE_NOSE_4
   52 : FACE_NOSE_5
-  53 : FACE_NOSE_45
-  54 : FACE_NOSE_275
-  55 : FACE_LEFT_EYE_33
-  56 : FACE_LEFT_EYE_133
-  57 : FACE_LEFT_EYE_159
-  58 : FACE_LEFT_EYE_145
-  59 : FACE_RIGHT_EYE_362
-  60 : FACE_RIGHT_EYE_263
-  61 : FACE_RIGHT_EYE_386
-  62 : FACE_RIGHT_EYE_374
-  63 : FACE_LEFT_EYEBROW_70
-  64 : FACE_LEFT_EYEBROW_63
-  65 : FACE_LEFT_EYEBROW_105
-  66 : FACE_LEFT_EYEBROW_66
-  67 : FACE_LEFT_EYEBROW_107
-  68 : FACE_RIGHT_EYEBROW_336
-  69 : FACE_RIGHT_EYEBROW_296
-  70 : FACE_RIGHT_EYEBROW_334
-  71 : FACE_RIGHT_EYEBROW_293
-  72 : FACE_RIGHT_EYEBROW_300
-  73 : FACE_MOUTH_61
-  74 : FACE_MOUTH_146
-  75 : FACE_MOUTH_91
-  76 : FACE_MOUTH_181
-  77 : FACE_MOUTH_84
-  78 : FACE_MOUTH_17
-  79 : FACE_MOUTH_314
-  80 : FACE_MOUTH_405
-  81 : FACE_MOUTH_321
-  82 : FACE_MOUTH_375
-  83 : FACE_MOUTH_291
+  53 : FACE_LEFT_EYE_33
+  54 : FACE_LEFT_EYE_133
+  55 : FACE_LEFT_EYE_159
+  56 : FACE_LEFT_EYE_145
+  57 : FACE_RIGHT_EYE_362
+  58 : FACE_RIGHT_EYE_263
+  59 : FACE_RIGHT_EYE_386
+  60 : FACE_RIGHT_EYE_374
+  61 : FACE_LEFT_EYEBROW_70
+  62 : FACE_LEFT_EYEBROW_105
+  63 : FACE_LEFT_EYEBROW_107
+  64 : FACE_RIGHT_EYEBROW_336
+  65 : FACE_RIGHT_EYEBROW_334
+  66 : FACE_RIGHT_EYEBROW_300
+  67 : FACE_MOUTH_61
+  68 : FACE_MOUTH_40
+  69 : FACE_MOUTH_0
+  70 : FACE_MOUTH_270
+  71 : FACE_MOUTH_291
+  72 : FACE_MOUTH_321
+  73 : FACE_MOUTH_17
+  74 : FACE_MOUTH_91
+  75 : FACE_FACE_CONTOUR_10
+  76 : FACE_FACE_CONTOUR_67
+  77 : FACE_FACE_CONTOUR_109
+  78 : FACE_FACE_CONTOUR_338
+  79 : FACE_FACE_CONTOUR_297
+  80 : FACE_FACE_CONTOUR_234
+  81 : FACE_FACE_CONTOUR_172
+  82 : FACE_FACE_CONTOUR_152
+  83 : FACE_FACE_CONTOUR_397
+  84 : FACE_FACE_CONTOUR_454
 
 BLENDSHAPES
 ------------------------------------------------------------
 Disponibles dans le modèle : True
 Nombre de coefficients : 16
-Dimensions de blendshapes_q : (332, 16)
+Dimensions de blendshapes_q : (503, 16)
 Type : int16
 Échelle : 10000
 Pour retrouver les scores : valeur_int16 / échelle.
