@@ -1,8 +1,11 @@
-create-pages:
-  image: node:lts
+pages:
+  image: alpine:latest
   script:
-    - npm install
-    - npm run build
+    - mkdir -p .public
+    - cp -r * .public
+    - mv .public public
   artifacts:
     paths:
-      - site # Ensure this matches your framework's output folder
+      - site
+  only:
+    - main
