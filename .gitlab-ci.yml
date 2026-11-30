@@ -1,8 +1,10 @@
-create-pages:
+pages:
+  image: alpine:latest
   script:
-    - npm run build
-  pages:
-    publish: site
+    - mkdir -p public
+    - cp -r site/* public/
   artifacts:
     paths:
-      - site
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
