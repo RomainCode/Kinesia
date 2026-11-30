@@ -1,8 +1,8 @@
 create-pages:
   image: node:lts
   script:
-    - npm ci
+    - npm install
     - npm run build
   artifacts:
     paths:
-      - site # Ensure this matches your framework's output folder (e.g., dist, build, or public)
+      - site # Ensure this matches your framework's output folder
