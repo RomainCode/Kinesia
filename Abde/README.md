@@ -1,107 +1,172 @@
 # Traduction LSF
 
+Pipeline de vision par ordinateur en temps réel pour l'extraction, la visualisation, la normalisation spatiale et l'enregistrement de squelettes 3D (haut du corps, mains, repères faciaux et expressions) dédiés à la reconnaissance de la **Langue des Signes Française (LSF)**.
 
-## Run the files
+---
 
-### Segment the video
+## Fonctionnalités
+
+* **Détection holistique asynchrone (`SkeletonDetector`) :** Utilise `MediaPipe HolisticLandmarker` en mode `LIVE_STREAM` (non bloquant) cadencé à **25 FPS** pour extraire simultanément la posture, les mains et le visage.
+* **Sélection de repères pertinents pour la LSF :** Conserve le haut du corps, les 21 articulations par main, les contours expressifs du visage (yeux, sourcils, nez, bouche) ainsi que **16 *blendshapes*** (expressions faciales essentielles à la grammaire de la LSF).
+* **Normalisation spatiale (`SkeletonNormalizer`) :** Rend les coordonnées invariantes à la position du signeur dans le cadre et à sa distance par rapport à la caméra :
+  * **Translation :** Centrage de tous les points 3D autour du cou (`neck`, origine $(0, 0, 0)$).
+  * **Mise à l'échelle :** Division par la distance inter-épaules ($\Vert{}\vec{P}_{\text{épaule\_G}} - \vec{P}_{\text{épaule\_D}}\Vert{}_2$).
+  * **Gestion des occultations :** Les parties non détectées restent à `[0.0, 0.0, 0.0]` sans fausser la normalisation, et les *blendshapes* (déjà invariants d'échelle) sont conservés tels quels.
+* **Outils de constitution de dataset & visualisation :**
+  * Affichage en temps réel du squelette 2D superposé à l'image (corps en bleu/vert, main gauche en orange, main droite en magenta, visage en jaune).
+  * Extraction automatisée depuis des vidéos existantes (`.mp4`, `.avi`, etc.) avec rééchantillonnage temporel à **25 FPS**.
+  * Capture interactive via webcam avec déclenchement manuel de l'enregistrement et export structuré au format **JSON**.
+* **Vectorisation prête pour le Machine Learning :** Convertit chaque image traitée en un vecteur 1D `float32` de **271 caractéristiques**.
+
+---
+
+## Architecture du projet
+
+```text
+traduction-lsf/
+├── models/
+│   └── holistic_landmarker.task   # Modèle pré-entraîné Google MediaPipe
+├── skeleton_detector.py           # Détection MediaPipe et vectorisation (271D)
+├── skeleton_normalizer.py         # Centrage sur le cou et mise à l'échelle inter-épaules
+├── test_video.py               # Extraction de landmarks depuis une vidéo locale (.mp4)
+├── test_webcam.py               # Enregistrement interactif d'un dataset via webcam
+└── README.md
 ```
-python segment-signs.py input_vide.mp4 output_video.mp4
-python segment_signs.py ma_video.mp4 --min_sign_sec 0.40 --prominence 0.25
-```
-Where `--min_sign_sec` is the minimum time of a sign and `--prominence` the sensibility of the speed valleys.
 
-### Train the IA
-```
-python train_gru.py --top_n 10 --max_samples 1000 --augment_factor 2 --epochs 30
-```
+---
 
+## Structure du vecteur de caractéristiques (271 dimensions)
 
-## Getting started
+La méthode `frame_to_vector()` concatène les données normalisées dans l'ordre suivant :
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+| Composante | Détail des points extraits | Coordonnées / Valeurs | Dimensions |
+| :--- | :--- | :---: | :---: |
+| **Haut du corps (`body`)** | Cou (calculé), épaules, coudes, poignets, hanches (9 points) | $9 \times (x, y, z)$ | **27** |
+| **Main gauche (`left_hand`)** | 21 articulations de la main | $21 \times (x, y, z)$ | **63** |
+| **Main droite (`right_hand`)** | 21 articulations de la main | $21 \times (x, y, z)$ | **63** |
+| **Visage (`face`)** | Nez (5), yeux (8), sourcils (10), bouche (11) — 34 points | $34 \times (x, y, z)$ | **102** |
+| **Expressions (`blendshapes`)** | Haussement/froncement sourcils, clignements, sourires, ouverture mâchoire, etc. | 16 scores $[0, 1]$ | **16** |
+| **Total** | | | **271** |
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab-df.imt-atlantique.fr/r25corta/traduction-lsf.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://gitlab-df.imt-atlantique.fr/r25corta/traduction-lsf/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### 1. Prérequis
+* Python 3.9 ou supérieur
+* Une webcam fonctionnelle (pour la capture en direct)
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### 2. Cloner le dépôt et installer les dépendances
+```bash
+git clone [https://gitlab-df.imt-atlantique.fr/r25corta/traduction-lsf.git](https://gitlab-df.imt-atlantique.fr/r25corta/traduction-lsf.git)
+cd traduction-lsf
+pip install opencv-python numpy mediapipe
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### 3. Ajouter le modèle MediaPipe
+Téléchargez le modèle pré-entraîné **`holistic_landmarker.task`** depuis la documentation officielle Google MediaPipe et placez-le dans le dossier `models/` à la racine du projet (`models/holistic_landmarker.task`).
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+---
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## Utilisation
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### 1. Extraire les repères depuis une vidéo existante
+Placez votre vidéo source à la racine du projet (par défaut `bapteme.mp4` dans `VIDEO_PATH`), puis lancez le script :
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```bash
+python test_video.py
+```
 
-## License
-For open source projects, say how it is licensed.
+* Le script échantillonne la vidéo à **25 FPS** en se basant sur l'horodatage réel (`CAP_PROP_POS_MSEC`), affiche le squelette détecté en direct et génère automatiquement le fichier `<nom_video>_landmarks.json` (ex. `bapteme_landmarks.json`).
+* Appuyez sur **`q`** à tout moment pour interrompre l'analyse et sauvegarder les frames déjà traitées.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### 2. Enregistrer un dataset via la webcam
+Lancez l'interface de capture interactive :
+
+```bash
+python test_webcam.py
+```
+
+* **Mode ATTENTE :** La webcam s'ouvre avec la superposition du squelette pour vous permettre de vérifier votre cadrage.
+* **Appuyer sur `a` :** Démarre l'enregistrement des repères normalisés à **25 FPS** (`[REC] Enregistrement en cours...`).
+* **Appuyer sur `q` :** Arrête la capture et sauvegarde la séquence dans `sign_language_record.json`.
+
+### 3. Tester la détection brute et la vectorisation
+Pour vérifier uniquement l'acquisition MediaPipe et la taille du vecteur généré :
+
+```bash
+python skeleton_detector.py
+```
+
+### 4. Utilisation dans un script Python
+```python
+import cv2
+from skeleton_detector import SkeletonDetector
+from skeleton_normalizer import SkeletonNormalizer
+
+detector = SkeletonDetector()
+normalizer = SkeletonNormalizer()
+
+cap = cv2.VideoCapture(0)
+ret, frame = cap.read()
+
+if ret:
+    # 1. Extraction des points clés bruts
+    raw_data = detector.process_frame(frame)
+    
+    # 2. Normalisation (centrage sur le cou + mise à l'échelle par les épaules)
+    norm_data = normalizer.normalize_frame(raw_data)
+    
+    # 3. Conversion en vecteur 1D de taille (271,)
+    feature_vector = detector.frame_to_vector(norm_data)
+    print("Shape du vecteur :", feature_vector.shape)
+
+cap.release()
+```
+
+---
+
+## Format des données JSON exportées
+
+Les scripts `test_video.py` et `test_webcam.py` produisent une liste chronologique d'objets JSON structurés comme suit :
+
+```json
+[
+    {
+        "frame_index": 0,
+        "timestamp_ms": 40,
+        "landmarks": {
+            "body": {
+                "neck": [0.0, 0.0, 0.0],
+                "left_shoulder": [0.5, 0.02, -0.04],
+                "right_shoulder": [-0.5, -0.02, 0.04]
+            },
+            "left_hand": [[...]],
+            "right_hand": [[...]],
+            "face": {
+                "nose": [[...]],
+                "left_eye": [[...]],
+                "right_eye": [[...]],
+                "left_eyebrow": [[...]],
+                "right_eyebrow": [[...]],
+                "mouth": [[...]],
+                "blendshapes": {
+                    "browInnerUp": 0.12,
+                    "jawOpen": 0.04
+                }
+            },
+            "normalization": {
+                "origin": "neck",
+                "scale": 0.284
+            }
+        }
+    }
+]
+```
+
+---
+
+
+## Auteurs et contexte
+
+Projet développé dans le cadre d'un projet académique à **IMT Atlantique**.
