@@ -1,0 +1,11 @@
+pages:
+  image: alpine:latest
+  script:
+    - mkdir -p .public
+    - cp -r * .public
+    - mv .public public
+  artifacts:
+    paths:
+      - site
+  only:
+    - dev
