@@ -28,8 +28,8 @@ traduction-lsf/
 │   └── holistic_landmarker.task   # Modèle pré-entraîné Google MediaPipe
 ├── skeleton_detector.py           # Détection MediaPipe et vectorisation (271D)
 ├── skeleton_normalizer.py         # Centrage sur le cou et mise à l'échelle inter-épaules
-├── extract_video.py               # Extraction de landmarks depuis une vidéo locale (.mp4)
-├── record_webcam.py               # Enregistrement interactif d'un dataset via webcam
+├── test_video.py               # Extraction de landmarks depuis une vidéo locale (.mp4)
+├── test_webcam.py               # Enregistrement interactif d'un dataset via webcam
 └── README.md
 ```
 
@@ -74,7 +74,7 @@ Téléchargez le modèle pré-entraîné **`holistic_landmarker.task`** depuis l
 Placez votre vidéo source à la racine du projet (par défaut `bapteme.mp4` dans `VIDEO_PATH`), puis lancez le script :
 
 ```bash
-python extract_video.py
+python test_video.py
 ```
 
 * Le script échantillonne la vidéo à **25 FPS** en se basant sur l'horodatage réel (`CAP_PROP_POS_MSEC`), affiche le squelette détecté en direct et génère automatiquement le fichier `<nom_video>_landmarks.json` (ex. `bapteme_landmarks.json`).
@@ -84,7 +84,7 @@ python extract_video.py
 Lancez l'interface de capture interactive :
 
 ```bash
-python record_webcam.py
+python test_webcam.py
 ```
 
 * **Mode ATTENTE :** La webcam s'ouvre avec la superposition du squelette pour vous permettre de vérifier votre cadrage.
@@ -128,7 +128,7 @@ cap.release()
 
 ## Format des données JSON exportées
 
-Les scripts `extract_video.py` et `record_webcam.py` produisent une liste chronologique d'objets JSON structurés comme suit :
+Les scripts `test_video.py` et `test_webcam.py` produisent une liste chronologique d'objets JSON structurés comme suit :
 
 ```json
 [
@@ -166,17 +166,6 @@ Les scripts `extract_video.py` et `record_webcam.py` produisent une liste chrono
 
 ---
 
-## Feuille de route
-
-- [x] Extraction temps réel des repères corps, mains, visage et *blendshapes*
-- [x] Normalisation spatiale invariante à la position et à la distance
-- [x] Vectorisation 1D (`271` features)
-- [x] Outils de visualisation et d'export JSON (depuis fichiers vidéo et webcam en direct)
-- [ ] Constitution et annotation d'un jeu de données multi-signes en LSF
-- [ ] Entraînement d'un modèle séquentiel (LSTM / Transformer) pour la classification des signes
-- [ ] Intégration de l'inférence et affichage de la traduction en direct
-
----
 
 ## Auteurs et contexte
 
