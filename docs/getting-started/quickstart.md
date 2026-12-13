@@ -1,6 +1,6 @@
 # Prise en main rapide
 
-Découvrez comment utiliser **LSF-prog** comme **librairie Python** (via des dictionnaires en mémoire) ou en **ligne de commande** (via des fichiers JSON).
+Découvrez comment utiliser **Kinesia** comme **librairie Python** (via des dictionnaires en mémoire) ou en **ligne de commande** (via des fichiers JSON).
 
 ---
 

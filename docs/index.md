@@ -1,6 +1,6 @@
-# LSF-prog : IA pour la langue des signes
+# Kinesia : IA pour la langue des signes
 
-Bienvenue sur la documentation de **LSF-prog**, une boîte à outils Python dédiée au traitement automatique de la langue des signes (LSF, LSFB et ASL).
+Bienvenue sur la documentation de **Kinesia**, une boîte à outils Python dédiée au traitement automatique de la langue des signes (LSF, LSFB et ASL).
 
 Le projet est organisé en **modules Python indépendants** (un fichier `.py` par étape). Chaque couche communique directement en mémoire via des dictionnaires Python (`dict`) ou sur disque via des fichiers `.json`, **sans nécessiter la découpe intermédiaire de clips vidéo `.mp4`**.
 
@@ -9,24 +9,15 @@ Le projet est organisé en **modules Python indépendants** (un fichier `.py` pa
 ## Architecture globale du pipeline
 
 ```mermaid
-flowchart TD
-    V["Vidéo brute (.mp4)"] --> E["extract.py<br/>Extraction géométrique MediaPipe Holistic<br/>• Corps 33 pts + mains 21 pts G/D (225 dims)<br/>• Trajectoires cinématiques 2D/3D"]
-    
-    E -->|"dict ou coords.json<br/>(+ cache .landmarks.pkl)"| S["segment.py<br/>Segmentation temporelle (SLBD)<br/>• Énergie Savitzky-Golay et courbure 2D<br/>• Vallées d'épenthèse et élagage<br/>• Sans découpe .mp4 obligatoire"]
-    
-    S -->|"dict ou segments.json"| P["predict.py<br/>Inférence et reconnaissance (SLR)<br/>• Découpage matriciel direct [start-pad : end+pad]<br/>• Modèles d'IA interchangeables"]
-    E -.->|"features_225 (T, 225)"| P
-    
-    subgraph "Modèles d'IA interchangeables (predict.py)"
-        M1["model='multistream'<br/>(12 flux : coordonnées, Héron, LDS)"]
-        M2["model='transformer'<br/>(Spatial-Temporal Transformer Pro)"]
-        M3["model='gru'<br/>(Bi-GRU résiduel + attention)"]
-    end
-    
-    M1 & M2 & M3 -.-> P
-    P -->|"dict ou predictions.json"| OUT["Résultats Top-K<br/>• Mots prédits et scores de confiance"]
-    
-    S -.-> T["tune.py<br/>Évaluation et calibration multi-vidéos<br/>• Optimisation continue (F1, IoU, comptage)"]
+flowchart LR
+    V["Vidéo / Webcam"] --> E["1. extract.py<br/>Squelette 3D"]
+    E --> S["2. segment.py<br/>Découpage SLBD"]
+    S --> P["3. predict.py<br/>Reconnaissance IA"]
+    P --> OUT["Mots Top-K"]
+
+    TU["tune.py<br/>Calibration"] -.-> S
+    TR["train.py<br/>Entraînement"] -.-> P
+    P <--> WEB["server/app.py<br/>Web & Avatar 3D"]
 ```
 
 ---
@@ -40,7 +31,7 @@ flowchart TD
 | **3. Prédiction** | [`predict.py`](inference/pipeline.md) | Reconnaissance des signes avec modèles d'IA interchangeables | `dict`/`json` de `segment.py` + `extract.py` | `dict` / `predictions.json` |
 | **4. Entraînement** | [`train.py`](recognition/training.md) | Entraînement unifié et augmentation 3D des modèles de reconnaissance | Dataset LSFB (`poses_raw/`) | `.keras` + `dict` / `report.json` |
 | **5. Calibration** | [`tune.py`](segmentation/tuning.md) | Évaluation vectorisée et optimisation continue multi-vidéos | Annotations `.json` | `dict` / `best_params.json` |
-| **6. Serveur web** | [`server/app.py`](api/server.md) | Serveur Flask temps réel (MediaPipe client, chat, avatar `/poses`, quotas UUID) | Flux géométrique HTTP JSON | Mots Top-K + fichiers `/poses` |
+| **6. Serveur web** | [`server/app.py`](api/server.md) | Serveur Flask temps réel (MediaPipe client, chat, avatar 3D `/poses`, statistiques UUID) | Flux géométrique HTTP JSON | Mots Top-K + fichiers `/poses` |
 
 ---
 
@@ -90,3 +81,12 @@ python predict.py bonjour_segments.json --coords bonjour_coords.json --model mul
 - [**Entraînement et modèles (`train.py`)**](recognition/training.md) : sélection des mots, augmentation 3D et architectures (Multi-Stream, Transformer Pro, Bi-GRU).
 - [**Inférence (`predict.py`)**](inference/pipeline.md) : utilisation des modèles interchangeables et formats de sortie.
 - [**Docu API**](api/server.md) : référence technique de [`server/app.py`](api/server.md), [`extract.py`](api/extract.md), [`segment.py`](api/segment.md), [`predict.py`](api/predict.md), [`train.py`](api/train.md) et [`tune.py`](api/tune.md).
+
+---
+
+## Auteurs et licence
+
+Projet développé à **IMT Atlantique** par :
+**Pierre Bernard, Swann Bigot, Camille Dussech, Marie Caillaud, Romain Cortale, Abdessamad Houaf, Quentin Le Prince.**
+
+Distribué sous licence **GNU General Public License v3.0 (GPL-3.0)**.

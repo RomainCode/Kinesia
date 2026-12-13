@@ -1,0 +1,13 @@
+/* Lisibilité des schémas Mermaid dans la documentation MkDocs */
+.mermaid {
+    display: flex;
+    justify-content: center;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+}
+
+.mermaid svg {
+    max-width: 100%;
+    height: auto;
+    font-size: 15px !important;
+}

@@ -7,21 +7,23 @@ Le projet propose trois familles de réseaux de neurones profonds pour classifie
 ## 1. Comparatif des modèles disponibles
 
 ```mermaid
-graph TD
-    A["Coordonnées squelettiques 3D<br/>(33 corps + 42 mains = 225 dims)"] --> B["Multi-Stream bimanuel (12 flux)<br/>Coordonnées, distances de Héron et pyramide LDS"]
-    A --> C["Transformer Pro<br/>Self-attention multi-têtes masquée"]
-    A --> D["Bi-GRU résiduel<br/>3 couches GRU bidirectionnelles + attention temporelle"]
-    
-    B & C & D --> E["Prédiction Softmax (Top-K mots)"]
+flowchart LR
+    IN["Squelette 3D<br/>(225 dims)"] --> B["Multi-Stream (12 flux)"]
+    IN --> C["Transformer Pro"]
+    IN --> D["Bi-GRU résiduel"]
+    B & C & D --> E["Top-K mots"]
 ```
 
-| Clé dans `predict.py` | Modèle compilé (`.keras`) | Vocabulaire par défaut | Caractéristiques principales |
-| :--- | :--- | :---: | :--- |
-| **`multistream`** | `lsfb_multistream_both_hands_model.keras` | 200 mots | 12 flux : 6 flux spatiaux (LSTM) + 6 flux temporels LDS (MLP) + méta-apprenant de fusion |
-| **`multistream_paper`** | `lsfb_multistream_paper_model.keras` | 50 mots | Implémentation à 8 flux (12 articulations du haut du corps + main dominante) |
-| **`transformer`** | `lsfb_transformer_pro_model.keras` | 50 mots | 225 dimensions par frame, attention multi-têtes masquée et embedding positionnel |
-| **`transformer_base`** | `lsfb_transformer_model.keras` | 10 mots | Version compacte du Transformer spatio-temporel |
-| **`gru`** | `lsfb_gru_model.keras` | 50 mots | 3 couches Bi-GRU avec connexion résiduelle et couche d'attention temporelle (`TemporalAttention`) |
+| Clé dans `predict.py` | Modèle compilé (`.keras`) | Vocabulaire | Test Top-1 / Top-3* | Caractéristiques principales |
+| :--- | :--- | :---: | :---: | :--- |
+| **`multistream_500`** *(défaut web)* | `lsfb_multi_500_nobottleneck.keras` | 500 mots | **54,3 % / 72,0 %** | 12 flux : 6 flux spatiaux (LSTM) + 6 flux temporels LDS (MLP) + méta-apprenant sans goulot d'étranglement |
+| **`multistream_50`** | `lsfb_multistream_50_nobottleneck.keras` | 50 mots | **56,2 % / 77,1 %** | Multi-Stream bimanuel à 12 flux entraîné sur les 50 signes les plus fréquents |
+| **`transformer_500`** | `lsfb_trans_500_nobottleneck.keras` | 500 mots | **51,0 % / 69,6 %** | 225 dimensions par frame, attention multi-têtes masquée et encodage positionnel |
+| **`transformer_50`** *(Multi-Stream v2)* | `lsfb_trans_50_nobottleneck.keras` | 50 mots | **70,1 % / 87,6 %** | Modèle bimanuel à 12 flux sur 50 classes (meilleure précision mesurée sur 50 mots) |
+| **`gru_500`** | `lsfb_gru_500_nobottleneck.keras` | 500 mots | **44,1 % / 64,4 %** | 3 couches Bi-GRU résiduelles + attention temporelle (`TemporalAttention`) |
+| **`gru_50`** | `lsfb_gru_50_nobottleneck.keras` | 50 mots | **64,3 % / 82,7 %** | Version 50 mots du Bi-GRU résiduel avec attention temporelle |
+
+*\*Précisions mesurées sans fuite de données sur les ensembles de test complets LSFB (`--max_samples 0`, séparation stratifiée 80/20 par vidéo : 3 618 vidéos de test en 50 mots et 7 924 vidéos de test en 500 mots).*
 
 ---
 

@@ -8,10 +8,10 @@ Le module [`extract.py`](file:///c:/Users/romai/Documents/LSF-prog/extract.py) r
 
 ```mermaid
 flowchart LR
-    V["Vidéo brute (.mp4)"] --> MP["MediaPipe Holistic"]
-    MP --> K["Pistes cinématiques 2D/3D<br/>(poignets, doigts, épaules)"]
-    MP --> F["Matrice géométrique normalisée<br/>features_225 : (T, 225)"]
-    K & F --> D["Dictionnaire Python (dict)<br/>ou export JSON / cache .pkl"]
+    V["Vidéo (.mp4)"] --> MP["MediaPipe Holistic"]
+    MP --> K["Pistes cinématiques"]
+    MP --> F["Matrice (T × 225)"]
+    K & F --> D["dict / JSON / .pkl"]
 ```
 
 À chaque frame $t \in [0, T-1]$, [`extract_coordinates`](file:///c:/Users/romai/Documents/LSF-prog/extract.py#L94-L320) génère deux structures :

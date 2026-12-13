@@ -6,10 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation complète de l'architecture API en couches : Extraction géométrique (extract.py), Segmentation temporelle (segment.py), Reconnaissance multi-modèles (predict.py), Entraînement (train.py) et Calibration (tune.py)">
+        <meta name="description" content="Documentation complète du projet Kinesia (algorithme de reconnaissance en Langue des Signes).">
       
       
-        <meta name="author" content="Romain / LSF-prog Team">
+        <meta name="author" content="Pierre Bernard, Swann Bigot, Camille Dussech, Marie Caillaud, Romain Cortale, Abdessamad Houaf, Quentin Le Prince.">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>Vue d'ensemble des architectures - LSF-prog - IA pour la Langue des Signes</title>
+        <title>Vue d'ensemble des architectures - Kinesia</title>
       
     
     
@@ -52,6 +52,8 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="En-tête">
-    <a href="../.." title="LSF-prog - IA pour la Langue des Signes" class="md-header__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="../.." title="Kinesia" class="md-header__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -106,7 +108,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            LSF-prog - IA pour la Langue des Signes
+            Kinesia
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -390,13 +392,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="LSF-prog - IA pour la Langue des Signes" class="md-nav__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="../.." title="Kinesia" class="md-nav__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    LSF-prog - IA pour la Langue des Signes
+    Kinesia
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -1300,7 +1302,7 @@
   <span class="md-ellipsis">
     
   
-    Convertisseurs et scripts
+    Scripts utilitaires
   
 
     
@@ -1662,54 +1664,67 @@
 <p>Le projet propose trois familles de réseaux de neurones profonds pour classifier les signes isolés à partir de leurs coordonnées squelettiques 3D. Toutes ces architectures sont entraînables via <a href="../training/"><code>train.py</code></a> et interchangeables à l'inférence dans <a href="../../inference/pipeline/"><code>predict.py</code></a>.</p>
 <hr />
 <h2 id="1-comparatif-des-modeles-disponibles">1. Comparatif des modèles disponibles</h2>
-<pre class="mermaid"><code>graph TD
-    A["Coordonnées squelettiques 3D&lt;br/&gt;(33 corps + 42 mains = 225 dims)"] --&gt; B["Multi-Stream bimanuel (12 flux)&lt;br/&gt;Coordonnées, distances de Héron et pyramide LDS"]
-    A --&gt; C["Transformer Pro&lt;br/&gt;Self-attention multi-têtes masquée"]
-    A --&gt; D["Bi-GRU résiduel&lt;br/&gt;3 couches GRU bidirectionnelles + attention temporelle"]
-
-    B &amp; C &amp; D --&gt; E["Prédiction Softmax (Top-K mots)"]</code></pre>
+<pre class="mermaid"><code>flowchart LR
+    IN["Squelette 3D&lt;br/&gt;(225 dims)"] --&gt; B["Multi-Stream (12 flux)"]
+    IN --&gt; C["Transformer Pro"]
+    IN --&gt; D["Bi-GRU résiduel"]
+    B &amp; C &amp; D --&gt; E["Top-K mots"]</code></pre>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Clé dans <code>predict.py</code></th>
 <th style="text-align: left;">Modèle compilé (<code>.keras</code>)</th>
-<th style="text-align: center;">Vocabulaire par défaut</th>
+<th style="text-align: center;">Vocabulaire</th>
+<th style="text-align: center;">Test Top-1 / Top-3*</th>
 <th style="text-align: left;">Caractéristiques principales</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong><code>multistream</code></strong></td>
-<td style="text-align: left;"><code>lsfb_multistream_both_hands_model.keras</code></td>
-<td style="text-align: center;">200 mots</td>
-<td style="text-align: left;">12 flux : 6 flux spatiaux (LSTM) + 6 flux temporels LDS (MLP) + méta-apprenant de fusion</td>
+<td style="text-align: left;"><strong><code>multistream_500</code></strong> <em>(défaut web)</em></td>
+<td style="text-align: left;"><code>lsfb_multi_500_nobottleneck.keras</code></td>
+<td style="text-align: center;">500 mots</td>
+<td style="text-align: center;"><strong>54,3 % / 72,0 %</strong></td>
+<td style="text-align: left;">12 flux : 6 flux spatiaux (LSTM) + 6 flux temporels LDS (MLP) + méta-apprenant sans goulot d'étranglement</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>multistream_paper</code></strong></td>
-<td style="text-align: left;"><code>lsfb_multistream_paper_model.keras</code></td>
+<td style="text-align: left;"><strong><code>multistream_50</code></strong></td>
+<td style="text-align: left;"><code>lsfb_multistream_50_nobottleneck.keras</code></td>
 <td style="text-align: center;">50 mots</td>
-<td style="text-align: left;">Implémentation à 8 flux (12 articulations du haut du corps + main dominante)</td>
+<td style="text-align: center;"><strong>56,2 % / 77,1 %</strong></td>
+<td style="text-align: left;">Multi-Stream bimanuel à 12 flux entraîné sur les 50 signes les plus fréquents</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>transformer</code></strong></td>
-<td style="text-align: left;"><code>lsfb_transformer_pro_model.keras</code></td>
+<td style="text-align: left;"><strong><code>transformer_500</code></strong></td>
+<td style="text-align: left;"><code>lsfb_trans_500_nobottleneck.keras</code></td>
+<td style="text-align: center;">500 mots</td>
+<td style="text-align: center;"><strong>51,0 % / 69,6 %</strong></td>
+<td style="text-align: left;">225 dimensions par frame, attention multi-têtes masquée et encodage positionnel</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>transformer_50</code></strong> <em>(Multi-Stream v2)</em></td>
+<td style="text-align: left;"><code>lsfb_trans_50_nobottleneck.keras</code></td>
 <td style="text-align: center;">50 mots</td>
-<td style="text-align: left;">225 dimensions par frame, attention multi-têtes masquée et embedding positionnel</td>
+<td style="text-align: center;"><strong>70,1 % / 87,6 %</strong></td>
+<td style="text-align: left;">Modèle bimanuel à 12 flux sur 50 classes (meilleure précision mesurée sur 50 mots)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>transformer_base</code></strong></td>
-<td style="text-align: left;"><code>lsfb_transformer_model.keras</code></td>
-<td style="text-align: center;">10 mots</td>
-<td style="text-align: left;">Version compacte du Transformer spatio-temporel</td>
+<td style="text-align: left;"><strong><code>gru_500</code></strong></td>
+<td style="text-align: left;"><code>lsfb_gru_500_nobottleneck.keras</code></td>
+<td style="text-align: center;">500 mots</td>
+<td style="text-align: center;"><strong>44,1 % / 64,4 %</strong></td>
+<td style="text-align: left;">3 couches Bi-GRU résiduelles + attention temporelle (<code>TemporalAttention</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>gru</code></strong></td>
-<td style="text-align: left;"><code>lsfb_gru_model.keras</code></td>
+<td style="text-align: left;"><strong><code>gru_50</code></strong></td>
+<td style="text-align: left;"><code>lsfb_gru_50_nobottleneck.keras</code></td>
 <td style="text-align: center;">50 mots</td>
-<td style="text-align: left;">3 couches Bi-GRU avec connexion résiduelle et couche d'attention temporelle (<code>TemporalAttention</code>)</td>
+<td style="text-align: center;"><strong>64,3 % / 82,7 %</strong></td>
+<td style="text-align: left;">Version 50 mots du Bi-GRU résiduel avec attention temporelle</td>
 </tr>
 </tbody>
 </table>
+<p><em>*Précisions mesurées sans fuite de données sur les ensembles de test complets LSFB (<code>--max_samples 0</code>, séparation stratifiée 80/20 par vidéo : 3 618 vidéos de test en 50 mots et 7 924 vidéos de test en 500 mots).</em></p>
 <hr />
 <h2 id="2-representation-des-donnees-225-dimensions-par-frame">2. Représentation des données (225 dimensions par frame)</h2>
 <p>Chaque frame est représentée par un vecteur de <strong>225 valeurs</strong> :

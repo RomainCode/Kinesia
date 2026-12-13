@@ -6,10 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation complète de l'architecture API en couches : Extraction géométrique (extract.py), Segmentation temporelle (segment.py), Reconnaissance multi-modèles (predict.py), Entraînement (train.py) et Calibration (tune.py)">
+        <meta name="description" content="Documentation complète du projet Kinesia (algorithme de reconnaissance en Langue des Signes).">
       
       
-        <meta name="author" content="Romain / LSF-prog Team">
+        <meta name="author" content="Pierre Bernard, Swann Bigot, Camille Dussech, Marie Caillaud, Romain Cortale, Abdessamad Houaf, Quentin Le Prince.">
       
       
       
@@ -25,7 +25,7 @@
     
     
       
-        <title>LSF-prog - IA pour la Langue des Signes</title>
+        <title>Kinesia</title>
       
     
     
@@ -50,6 +50,8 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="stylesheets/extra.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -76,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#lsf-prog-ia-pour-la-langue-des-signes" class="md-skip">
+        <a href="#kinesia-ia-pour-la-langue-des-signes" class="md-skip">
           Aller au contenu
         </a>
       
@@ -90,7 +92,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="En-tête">
-    <a href="." title="LSF-prog - IA pour la Langue des Signes" class="md-header__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="." title="Kinesia" class="md-header__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -104,7 +106,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            LSF-prog - IA pour la Langue des Signes
+            Kinesia
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -388,13 +390,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="." title="LSF-prog - IA pour la Langue des Signes" class="md-nav__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="." title="Kinesia" class="md-nav__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    LSF-prog - IA pour la Langue des Signes
+    Kinesia
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -531,6 +533,17 @@
     <span class="md-ellipsis">
       
         Plan de la documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auteurs-et-licence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auteurs et licence
       
     </span>
   </a>
@@ -1326,7 +1339,7 @@
   <span class="md-ellipsis">
     
   
-    Convertisseurs et scripts
+    Scripts utilitaires
   
 
     
@@ -1700,6 +1713,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#auteurs-et-licence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auteurs et licence
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1717,29 +1741,20 @@
 
 
 
-<h1 id="lsf-prog-ia-pour-la-langue-des-signes">LSF-prog : IA pour la langue des signes</h1>
-<p>Bienvenue sur la documentation de <strong>LSF-prog</strong>, une boîte à outils Python dédiée au traitement automatique de la langue des signes (LSF, LSFB et ASL).</p>
+<h1 id="kinesia-ia-pour-la-langue-des-signes">Kinesia : IA pour la langue des signes</h1>
+<p>Bienvenue sur la documentation de <strong>Kinesia</strong>, une boîte à outils Python dédiée au traitement automatique de la langue des signes (LSF, LSFB et ASL).</p>
 <p>Le projet est organisé en <strong>modules Python indépendants</strong> (un fichier <code>.py</code> par étape). Chaque couche communique directement en mémoire via des dictionnaires Python (<code>dict</code>) ou sur disque via des fichiers <code>.json</code>, <strong>sans nécessiter la découpe intermédiaire de clips vidéo <code>.mp4</code></strong>.</p>
 <hr />
 <h2 id="architecture-globale-du-pipeline">Architecture globale du pipeline</h2>
-<pre class="mermaid"><code>flowchart TD
-    V["Vidéo brute (.mp4)"] --&gt; E["extract.py&lt;br/&gt;Extraction géométrique MediaPipe Holistic&lt;br/&gt;• Corps 33 pts + mains 21 pts G/D (225 dims)&lt;br/&gt;• Trajectoires cinématiques 2D/3D"]
+<pre class="mermaid"><code>flowchart LR
+    V["Vidéo / Webcam"] --&gt; E["1. extract.py&lt;br/&gt;Squelette 3D"]
+    E --&gt; S["2. segment.py&lt;br/&gt;Découpage SLBD"]
+    S --&gt; P["3. predict.py&lt;br/&gt;Reconnaissance IA"]
+    P --&gt; OUT["Mots Top-K"]
 
-    E --&gt;|"dict ou coords.json&lt;br/&gt;(+ cache .landmarks.pkl)"| S["segment.py&lt;br/&gt;Segmentation temporelle (SLBD)&lt;br/&gt;• Énergie Savitzky-Golay et courbure 2D&lt;br/&gt;• Vallées d'épenthèse et élagage&lt;br/&gt;• Sans découpe .mp4 obligatoire"]
-
-    S --&gt;|"dict ou segments.json"| P["predict.py&lt;br/&gt;Inférence et reconnaissance (SLR)&lt;br/&gt;• Découpage matriciel direct [start-pad : end+pad]&lt;br/&gt;• Modèles d'IA interchangeables"]
-    E -.-&gt;|"features_225 (T, 225)"| P
-
-    subgraph "Modèles d'IA interchangeables (predict.py)"
-        M1["model='multistream'&lt;br/&gt;(12 flux : coordonnées, Héron, LDS)"]
-        M2["model='transformer'&lt;br/&gt;(Spatial-Temporal Transformer Pro)"]
-        M3["model='gru'&lt;br/&gt;(Bi-GRU résiduel + attention)"]
-    end
-
-    M1 &amp; M2 &amp; M3 -.-&gt; P
-    P --&gt;|"dict ou predictions.json"| OUT["Résultats Top-K&lt;br/&gt;• Mots prédits et scores de confiance"]
-
-    S -.-&gt; T["tune.py&lt;br/&gt;Évaluation et calibration multi-vidéos&lt;br/&gt;• Optimisation continue (F1, IoU, comptage)"]</code></pre>
+    TU["tune.py&lt;br/&gt;Calibration"] -.-&gt; S
+    TR["train.py&lt;br/&gt;Entraînement"] -.-&gt; P
+    P &lt;--&gt; WEB["server/app.py&lt;br/&gt;Web &amp; Avatar 3D"]</code></pre>
 <hr />
 <h2 id="les-modules-du-projet">Les modules du projet</h2>
 <table>
@@ -1791,7 +1806,7 @@
 <tr>
 <td style="text-align: center;"><strong>6. Serveur web</strong></td>
 <td style="text-align: left;"><a href="api/server/"><code>server/app.py</code></a></td>
-<td style="text-align: left;">Serveur Flask temps réel (MediaPipe client, chat, avatar <code>/poses</code>, quotas UUID)</td>
+<td style="text-align: left;">Serveur Flask temps réel (MediaPipe client, chat, avatar 3D <code>/poses</code>, statistiques UUID)</td>
 <td style="text-align: left;">Flux géométrique HTTP JSON</td>
 <td style="text-align: left;">Mots Top-K + fichiers <code>/poses</code></td>
 </tr>
@@ -1837,6 +1852,11 @@
 <li><a href="inference/pipeline/"><strong>Inférence (<code>predict.py</code>)</strong></a> : utilisation des modèles interchangeables et formats de sortie.</li>
 <li><a href="api/server/"><strong>Docu API</strong></a> : référence technique de <a href="api/server/"><code>server/app.py</code></a>, <a href="api/extract/"><code>extract.py</code></a>, <a href="api/segment/"><code>segment.py</code></a>, <a href="api/predict/"><code>predict.py</code></a>, <a href="api/train/"><code>train.py</code></a> et <a href="api/tune/"><code>tune.py</code></a>.</li>
 </ul>
+<hr />
+<h2 id="auteurs-et-licence">Auteurs et licence</h2>
+<p>Projet développé à <strong>IMT Atlantique</strong> par :
+<strong>Pierre Bernard, Swann Bigot, Camille Dussech, Marie Caillaud, Romain Cortale, Abdessamad Houaf, Quentin Le Prince.</strong></p>
+<p>Distribué sous licence <strong>GNU General Public License v3.0 (GPL-3.0)</strong>.</p>
 
 
 

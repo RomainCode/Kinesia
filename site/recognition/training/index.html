@@ -6,10 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation complète de l'architecture API en couches : Extraction géométrique (extract.py), Segmentation temporelle (segment.py), Reconnaissance multi-modèles (predict.py), Entraînement (train.py) et Calibration (tune.py)">
+        <meta name="description" content="Documentation complète du projet Kinesia (algorithme de reconnaissance en Langue des Signes).">
       
       
-        <meta name="author" content="Romain / LSF-prog Team">
+        <meta name="author" content="Pierre Bernard, Swann Bigot, Camille Dussech, Marie Caillaud, Romain Cortale, Abdessamad Houaf, Quentin Le Prince.">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>Module d'entraînement - LSF-prog - IA pour la Langue des Signes</title>
+        <title>Module d'entraînement - Kinesia</title>
       
     
     
@@ -52,6 +52,8 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="En-tête">
-    <a href="../.." title="LSF-prog - IA pour la Langue des Signes" class="md-header__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="../.." title="Kinesia" class="md-header__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -106,7 +108,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            LSF-prog - IA pour la Langue des Signes
+            Kinesia
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -390,13 +392,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="LSF-prog - IA pour la Langue des Signes" class="md-nav__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="../.." title="Kinesia" class="md-nav__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    LSF-prog - IA pour la Langue des Signes
+    Kinesia
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -936,13 +938,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-les-4-transformations-daugmentation-3d" class="md-nav__link">
+  <a href="#2-les-4-transformations-daugmentation-3d-et-le-reequilibrage-des-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Les 4 transformations d'augmentation 3D
+        2. Les 4 transformations d'augmentation 3D et le rééquilibrage des classes
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="2. Les 4 transformations d&#39;augmentation 3D et le rééquilibrage des classes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#taux-daugmentation-par-defaut-augment_factor-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Taux d'augmentation par défaut (augment_factor = 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chaine-des-4-transformations-3d-appliquees-sequentiellement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chaîne des 4 transformations 3D appliquées séquentiellement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reequilibrage-automatique-de-la-longue-traine-sample_weight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rééquilibrage automatique de la longue traîne (sample_weight)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1344,7 +1385,7 @@
   <span class="md-ellipsis">
     
   
-    Convertisseurs et scripts
+    Scripts utilitaires
   
 
     
@@ -1658,13 +1699,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-les-4-transformations-daugmentation-3d" class="md-nav__link">
+  <a href="#2-les-4-transformations-daugmentation-3d-et-le-reequilibrage-des-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Les 4 transformations d'augmentation 3D
+        2. Les 4 transformations d'augmentation 3D et le rééquilibrage des classes
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="2. Les 4 transformations d&#39;augmentation 3D et le rééquilibrage des classes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#taux-daugmentation-par-defaut-augment_factor-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Taux d'augmentation par défaut (augment_factor = 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chaine-des-4-transformations-3d-appliquees-sequentiellement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chaîne des 4 transformations 3D appliquées séquentiellement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reequilibrage-automatique-de-la-longue-traine-sample_weight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rééquilibrage automatique de la longue traîne (sample_weight)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1750,36 +1830,37 @@
 <p>Le module <a href="file:///c:/Users/romai/Documents/LSF-prog/train.py"><code>train.py</code></a> unifie l'entraînement de toutes les architectures de reconnaissance de signes (<code>multistream</code>, <code>multistream_paper</code>, <code>transformer</code>, <code>gru</code>). Il génère automatiquement le fichier modèle <code>.keras</code>, son vocabulaire <code>_classes.json</code> (utilisables directement par <a href="../../inference/pipeline/"><code>predict.py</code></a>) ainsi qu'un rapport d'entraînement sous forme de <code>dict</code> ou de fichier <code>.json</code>.</p>
 <hr />
 <h2 id="1-pipeline-dentrainement-et-daugmentation-3d">1. Pipeline d'entraînement et d'augmentation 3D</h2>
-<pre class="mermaid"><code>flowchart TD
-    DS["Dataset LSFB (test_LSFB/dataset)&lt;br/&gt;Corps 33 pts + main gauche 21 pts + main droite 21 pts"] --&gt; SPLIT["Séparation stricte train / test (80 % / 20 %)&lt;br/&gt;au niveau des vidéos (aucune fuite de données)"]
-
-    SPLIT --&gt; AUG["Augmentation géométrique 3D (train uniquement)&lt;br/&gt;• Distorsion temporelle (time warping)&lt;br/&gt;• Rotation 3D aléatoire SO(3)&lt;br/&gt;• Mise à l'échelle isotrope&lt;br/&gt;• Bruit gaussien"]
-
-    AUG --&gt; BUILD["Choix de l'architecture (train.py)"]
-
-    subgraph "Architectures disponibles"
-        BUILD --&gt; A1["model='multistream'&lt;br/&gt;12 flux : 6 LSTM + 6 MLP LDS + méta-apprenant"]
-        BUILD --&gt; A2["model='multistream_paper'&lt;br/&gt;8 flux : 12 joints corps + main dominante"]
-        BUILD --&gt; A3["model='transformer'&lt;br/&gt;Transformer Pro + masquage + warmup cosine"]
-        BUILD --&gt; A4["model='gru'&lt;br/&gt;Bi-GRU résiduel 3 couches + attention temporelle"]
-    end
-
-    A1 &amp; A2 &amp; A3 &amp; A4 --&gt; FIT["Entraînement et évaluation"]
-    FIT --&gt; SAVE["Sauvegarde automatique&lt;br/&gt;• Modèle compilé (.keras)&lt;br/&gt;• Vocabulaire (_classes.json)&lt;br/&gt;• Rapport dict / JSON (Top-1, Top-3)"]</code></pre>
+<pre class="mermaid"><code>flowchart LR
+    DS["Dataset LSFB"] --&gt; SP["Split 80 / 20&lt;br/&gt;(par vidéo)"]
+    SP --&gt; AUG["Augmentation 3D&lt;br/&gt;(train seul)"]
+    AUG --&gt; FIT["Entraînement&lt;br/&gt;(MS / TF / GRU)"]
+    FIT --&gt; OUT[".keras +&lt;br/&gt;_classes.json"]</code></pre>
 <hr />
-<h2 id="2-les-4-transformations-daugmentation-3d">2. Les 4 transformations d'augmentation 3D</h2>
-<p>Pour améliorer la généralisation sur de nouveaux signeurs sans surapprentissage, <a href="file:///c:/Users/romai/Documents/LSF-prog/train.py#L173-L216"><code>augment_skeleton_3d</code></a> génère des variations synthétiques uniquement sur l'ensemble d'entraînement :</p>
+<h2 id="2-les-4-transformations-daugmentation-3d-et-le-reequilibrage-des-classes">2. Les 4 transformations d'augmentation 3D et le rééquilibrage des classes</h2>
+<p>Pour améliorer la généralisation sur de nouveaux signeurs sans surapprentissage, <a href="file:///c:/Users/romai/Documents/LSF-prog/train.py#L187-L229"><code>augment_skeleton_3d</code></a> génère des variations synthétiques <strong>uniquement sur l'ensemble d'entraînement (80 %)</strong> après séparation stratifiée au niveau des vidéos (le jeu de test de 20 % reste strictement intact).</p>
+<h3 id="taux-daugmentation-par-defaut-augment_factor-2">Taux d'augmentation par défaut (<code>augment_factor = 2</code>)</h3>
+<ul>
+<li>Par défaut, <strong><code>augment_factor = 2</code></strong> : chaque vidéo d'entraînement produit <strong>1 séquence originale + (<code>augment_factor - 1</code>) = 1 variation synthétique 3D</strong>, ce qui double la taille du jeu d'entraînement (<code>augment_factor = 1</code> désactive l'augmentation).</li>
+<li><strong>Adaptation selon l'architecture</strong> : pour <code>multistream</code> et <code>multistream_paper</code>, les séquences sont rééchantillonnées à exactement <strong>48 frames</strong> lors de l'augmentation ; pour <code>transformer</code> et <code>gru</code>, elles conservent leur longueur native (<code>target_frames=None</code>) avant le padding à <code>max_frames = 100</code>.</li>
+</ul>
+<h3 id="chaine-des-4-transformations-3d-appliquees-sequentiellement">Chaîne des 4 transformations 3D appliquées séquentiellement</h3>
 <ol>
-<li><strong>Distorsion temporelle (<em>time warping</em>)</strong> : fait varier légèrement la vitesse d'exécution du geste avec un coefficient aléatoire <span class="arithmatex">\(\alpha \in [-\alpha_{\max}, +\alpha_{\max}]\)</span> :</li>
+<li><strong>Distorsion temporelle (<em>time warping</em>)</strong> : fait varier non linéairement la vitesse d'exécution du geste avec un coefficient aléatoire <span class="arithmatex">\(\alpha \in [-\alpha_{\max}, +\alpha_{\max}]\)</span> (défaut : <code>time_warp = 0.10</code>, soit <span class="arithmatex">\(\pm 10\,\%\)</span>) :</li>
 </ol>
 <div class="arithmatex">\[
 t' = \text{clip}\left(t + \alpha \sin(\pi t), 0, 1\right)
 \]</div>
 <ol>
-<li><strong>Rotation 3D dans <span class="arithmatex">\(SO(3)\)</span></strong> : applique une rotation tridimensionnelle d'angles faibles (<span class="arithmatex">\(\pm 5^\circ\)</span>) pour simuler différents angles de caméra.</li>
-<li><strong>Mise à l'échelle spatiale</strong> : multiplie les coordonnées par un facteur <span class="arithmatex">\(s \in [0.92, 1.08]\)</span> pour simuler différentes morphologies.</li>
-<li><strong>Bruit gaussien</strong> : ajoute un léger bruit <span class="arithmatex">\(\epsilon \sim \mathcal{N}(0, \sigma^2)\)</span> (<span class="arithmatex">\(\sigma = 0.008\)</span>) sur les articulations actives.</li>
+<li><strong>Rotation 3D dans <span class="arithmatex">\(SO(3)\)</span></strong> : applique une matrice de rotation tridimensionnelle <span class="arithmatex">\(R = R_z R_y R_x\)</span> d'angles faibles sur le corps (<span class="arithmatex">\(\pm \text{rot\_deg}\)</span>, défaut : <strong><span class="arithmatex">\(\pm 5^\circ\)</span></strong>) et des rotations indépendantes plus douces sur chaque main (<span class="arithmatex">\(\pm 0{,}8 \times \text{rot\_deg}\)</span>, défaut : <strong><span class="arithmatex">\(\pm 4^\circ\)</span></strong>) pour simuler les variations d'angle de caméra et d'orientation du poignet.</li>
+<li><strong>Mise à l'échelle spatiale isotrope</strong> : multiplie conjointement le corps et les deux mains par un même facteur aléatoire <span class="arithmatex">\(s \in [0{,}92, 1{,}08]\)</span> pour simuler différentes morphologies et distances à la caméra.</li>
+<li><strong>Bruit gaussien (<em>jittering</em> capteur)</strong> : ajoute un léger bruit <span class="arithmatex">\(\epsilon \sim \mathcal{N}(0, \sigma^2)\)</span> (défaut : <code>noise_std = 0.008</code>) uniquement sur les membres actifs (détectés non nuls).</li>
 </ol>
+<h3 id="reequilibrage-automatique-de-la-longue-traine-sample_weight">Rééquilibrage automatique de la longue traîne (<code>sample_weight</code>)</h3>
+<p>Pour les grands vocabulaires (200 à 500 classes) où les classes rares disposent de moins de vidéos que les classes fréquentes, <a href="file:///c:/Users/romai/Documents/LSF-prog/train.py#L1004-L1294"><code>train_model</code></a> conserve un facteur d'augmentation uniforme (évitant la duplication excessive et l'allongement des époques) et applique une <strong>pondération adoucie par racine carrée</strong> dans la fonction de coût :</p>
+<div class="arithmatex">\[
+w_c = \frac{\sqrt{N_{\max} / N_c}}{\frac{1}{C} \sum_{k=1}^{C} \sqrt{N_{\max} / N_k}}
+\]</div>
+<p>Chaque classe rare contribue ainsi équitablement au gradient sans temps de calcul supplémentaire.</p>
 <hr />
 <h2 id="3-choisir-une-liste-selective-de-mots-a-laide-du-csv-doccurrences">3. Choisir une liste sélective de mots à l'aide du CSV d'occurrences</h2>
 <h3 id="a-generer-et-consulter-le-fichier-lsfb_word_occurrencescsv">A. Générer et consulter le fichier <a href="file:///c:/Users/romai/Documents/LSF-prog/lsfb_word_occurrences.csv"><code>lsfb_word_occurrences.csv</code></a></h3>
@@ -1851,7 +1932,7 @@ t' = \text{clip}\left(t + \alpha \sin(\pi t), 0, 1\right)
    <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>train.py<span class="w"> </span>--model<span class="w"> </span>transformer<span class="w"> </span>--words_file<span class="w"> </span>ma_selection.csv<span class="w"> </span>--epochs<span class="w"> </span><span class="m">40</span>
 </span></code></pre></div></li>
 <li><strong>En Python avec <code>selected_words=...</code></strong> :
-   Passez une liste Python <code>["OUI", "NON", "MERCI"]</code> ou le chemin d'un fichier au paramètre <code>selected_words</code> de <a href="file:///c:/Users/romai/Documents/LSF-prog/train.py#L842-L970"><code>train.train_model</code></a>.</li>
+   Passez une liste Python <code>["OUI", "NON", "MERCI"]</code> ou le chemin d'un fichier au paramètre <code>selected_words</code> de <a href="file:///c:/Users/romai/Documents/LSF-prog/train.py#L1004-L1294"><code>train.train_model</code></a>.</li>
 </ol>
 <hr />
 <h2 id="4-utilisation-en-python">4. Utilisation en Python</h2>
@@ -1882,14 +1963,17 @@ t' = \text{clip}\left(t + \alpha \sin(\pi t), 0, 1\right)
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Lister les architectures entraînables</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python<span class="w"> </span>train.py<span class="w"> </span>--list_architectures
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Entraîner le modèle Multi-Stream (12 flux) sur 200 mots avec augmentation x2</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>python<span class="w"> </span>train.py<span class="w"> </span>--model<span class="w"> </span>multistream<span class="w"> </span>--top_n<span class="w"> </span><span class="m">200</span><span class="w"> </span>--max_samples<span class="w"> </span><span class="m">0</span><span class="w"> </span>--augment_factor<span class="w"> </span><span class="m">2</span><span class="w"> </span>--epochs<span class="w"> </span><span class="m">60</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Entraîner le modèle Multi-Stream (12 flux, sans bottleneck) sur 500 mots avec augmentation x2</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>python<span class="w"> </span>train.py<span class="w"> </span>--model<span class="w"> </span>multistream<span class="w"> </span>--top_n<span class="w"> </span><span class="m">500</span><span class="w"> </span>--max_samples<span class="w"> </span><span class="m">0</span><span class="w"> </span>--augment_factor<span class="w"> </span><span class="m">2</span><span class="w"> </span>--epochs<span class="w"> </span><span class="m">35</span><span class="w"> </span>--save_model<span class="w"> </span>test_LSFB/lsfb_multistream_500_nobottleneck.keras
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Entraîner le modèle Transformer Pro sur 50 mots</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>python<span class="w"> </span>train.py<span class="w"> </span>--model<span class="w"> </span>transformer<span class="w"> </span>--top_n<span class="w"> </span><span class="m">50</span><span class="w"> </span>--augment_factor<span class="w"> </span><span class="m">2</span><span class="w"> </span>--epochs<span class="w"> </span><span class="m">45</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Reprendre l'entraînement / fine-tuner un modèle déjà pré-entraîné (--resume)</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>python<span class="w"> </span>train.py<span class="w"> </span>--model<span class="w"> </span>multistream<span class="w"> </span>--resume<span class="w"> </span>test_LSFB/lsfb_multistream_500_nobottleneck.keras<span class="w"> </span>--epochs<span class="w"> </span><span class="m">15</span><span class="w"> </span>--lr<span class="w"> </span><span class="m">0</span>.00002
 </span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1"># Entraîner le modèle Bi-GRU résiduel sur 50 mots</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>python<span class="w"> </span>train.py<span class="w"> </span>--model<span class="w"> </span>gru<span class="w"> </span>--top_n<span class="w"> </span><span class="m">50</span><span class="w"> </span>--augment_factor<span class="w"> </span><span class="m">2</span><span class="w"> </span>--epochs<span class="w"> </span><span class="m">45</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1"># Entraîner le modèle Transformer Pro sur 50 mots</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>python<span class="w"> </span>train.py<span class="w"> </span>--model<span class="w"> </span>transformer<span class="w"> </span>--top_n<span class="w"> </span><span class="m">50</span><span class="w"> </span>--augment_factor<span class="w"> </span><span class="m">2</span><span class="w"> </span>--epochs<span class="w"> </span><span class="m">45</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="c1"># Entraîner le modèle Bi-GRU résiduel sur 50 mots</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>python<span class="w"> </span>train.py<span class="w"> </span>--model<span class="w"> </span>gru<span class="w"> </span>--top_n<span class="w"> </span><span class="m">50</span><span class="w"> </span>--augment_factor<span class="w"> </span><span class="m">2</span><span class="w"> </span>--epochs<span class="w"> </span><span class="m">45</span>
 </span></code></pre></div>
 
 

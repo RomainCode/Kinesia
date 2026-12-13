@@ -6,10 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation complète de l'architecture API en couches : Extraction géométrique (extract.py), Segmentation temporelle (segment.py), Reconnaissance multi-modèles (predict.py), Entraînement (train.py) et Calibration (tune.py)">
+        <meta name="description" content="Documentation complète du projet Kinesia (algorithme de reconnaissance en Langue des Signes).">
       
       
-        <meta name="author" content="Romain / LSF-prog Team">
+        <meta name="author" content="Pierre Bernard, Swann Bigot, Camille Dussech, Marie Caillaud, Romain Cortale, Abdessamad Houaf, Quentin Le Prince.">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>Convertisseurs et scripts - LSF-prog - IA pour la Langue des Signes</title>
+        <title>Scripts utilitaires - Kinesia</title>
       
     
     
@@ -52,6 +52,8 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -78,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#convertisseurs-et-scripts-utilitaires" class="md-skip">
+        <a href="#scripts-utilitaires" class="md-skip">
           Aller au contenu
         </a>
       
@@ -92,7 +94,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="En-tête">
-    <a href="../.." title="LSF-prog - IA pour la Langue des Signes" class="md-header__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="../.." title="Kinesia" class="md-header__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -106,13 +108,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            LSF-prog - IA pour la Langue des Signes
+            Kinesia
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Convertisseurs et scripts
+              Scripts utilitaires
             
           </span>
         </div>
@@ -390,13 +392,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="LSF-prog - IA pour la Langue des Signes" class="md-nav__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="../.." title="Kinesia" class="md-nav__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    LSF-prog - IA pour la Langue des Signes
+    Kinesia
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -1223,7 +1225,7 @@
   <span class="md-ellipsis">
     
   
-    Convertisseurs et scripts
+    Scripts utilitaires
   
 
     
@@ -1241,7 +1243,7 @@
   <span class="md-ellipsis">
     
   
-    Convertisseurs et scripts
+    Scripts utilitaires
   
 
     
@@ -1267,10 +1269,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-convertisseur-xml-signstream-convert_boston_xmlpy" class="md-nav__link">
+  <a href="#1-extracteur-geometrique-unifie-extractpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Convertisseur XML SignStream (convert_boston_xml.py)
+        1. Extracteur géométrique unifié (extract.py)
       
     </span>
   </a>
@@ -1278,21 +1280,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-extracteur-geometrique-unifie-extractpy" class="md-nav__link">
+  <a href="#2-lecteur-video-et-squelette-opencv-replay_mediapy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Extracteur géométrique unifié (extract.py)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-lecteur-video-et-squelette-opencv-replay_mediapy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Lecteur vidéo et squelette OpenCV (replay_media.py)
+        2. Lecteur vidéo et squelette OpenCV (replay_media.py)
       
     </span>
   </a>
@@ -1597,10 +1588,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-convertisseur-xml-signstream-convert_boston_xmlpy" class="md-nav__link">
+  <a href="#1-extracteur-geometrique-unifie-extractpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Convertisseur XML SignStream (convert_boston_xml.py)
+        1. Extracteur géométrique unifié (extract.py)
       
     </span>
   </a>
@@ -1608,21 +1599,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-extracteur-geometrique-unifie-extractpy" class="md-nav__link">
+  <a href="#2-lecteur-video-et-squelette-opencv-replay_mediapy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Extracteur géométrique unifié (extract.py)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-lecteur-video-et-squelette-opencv-replay_mediapy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Lecteur vidéo et squelette OpenCV (replay_media.py)
+        2. Lecteur vidéo et squelette OpenCV (replay_media.py)
       
     </span>
   </a>
@@ -1646,22 +1626,16 @@
 
 
 
-<h1 id="convertisseurs-et-scripts-utilitaires">Convertisseurs et scripts utilitaires</h1>
-<p>Ce répertoire regroupe les outils complémentaires de conversion d'annotations externes et de visualisation vidéo.</p>
+<h1 id="scripts-utilitaires">Scripts utilitaires</h1>
+<p>Cette section regroupe les outils complémentaires d'extraction de coordonnées et de visualisation vidéo.</p>
 <hr />
-<h2 id="1-convertisseur-xml-signstream-convert_boston_xmlpy">1. Convertisseur XML SignStream (<code>convert_boston_xml.py</code>)</h2>
-<p>Les corpus de l'université de Boston (ASLLRP) fournissent leurs annotations au format <strong>SignStream XML</strong> (<code>boston-la.xml</code>, <code>siblings.xml</code>).</p>
-<p>Le script <a href="file:///c:/Users/romai/Documents/LSF-prog/convert_boston_xml.py"><code>convert_boston_xml.py</code></a> lit ces fichiers XML et génère un fichier JSON de vérité terrain directement compatible avec <a href="../../segmentation/tuning/"><code>tune.py</code></a> :</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>convert_boston_xml.py<span class="w"> </span>boston-la.xml<span class="w"> </span>boston-la.mp4<span class="w"> </span>boston-la_ground_truth.json
-</span></code></pre></div>
-<hr />
-<h2 id="2-extracteur-geometrique-unifie-extractpy">2. Extracteur géométrique unifié (<code>extract.py</code>)</h2>
+<h2 id="1-extracteur-geometrique-unifie-extractpy">1. Extracteur géométrique unifié (<code>extract.py</code>)</h2>
 <p>Toutes les opérations d'extraction et de normalisation des coordonnées squelettiques sont réunies dans <a href="../../segmentation/engine/"><code>extract.py</code></a> :
 - Détection MediaPipe Holistic (33 points pour le corps et 42 points pour les deux mains).
 - Normalisation géométrique 3D centrée sur le cou.
 - Gestion automatique du cache binaire <code>.landmarks.pkl</code> et de l'export <code>.json</code>.</p>
 <hr />
-<h2 id="3-lecteur-video-et-squelette-opencv-replay_mediapy">3. Lecteur vidéo et squelette OpenCV (<code>replay_media.py</code>)</h2>
+<h2 id="2-lecteur-video-et-squelette-opencv-replay_mediapy">2. Lecteur vidéo et squelette OpenCV (<code>replay_media.py</code>)</h2>
 <p>Le script <a href="file:///c:/Users/romai/Documents/LSF-prog/replay_media.py"><code>replay_media.py</code></a> permet de relire un fichier JSON de coordonnées superposé à la vidéo correspondante dans une fenêtre OpenCV.</p>
 
 

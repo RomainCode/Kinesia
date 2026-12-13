@@ -6,10 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation complète de l'architecture API en couches : Extraction géométrique (extract.py), Segmentation temporelle (segment.py), Reconnaissance multi-modèles (predict.py), Entraînement (train.py) et Calibration (tune.py)">
+        <meta name="description" content="Documentation complète du projet Kinesia (algorithme de reconnaissance en Langue des Signes).">
       
       
-        <meta name="author" content="Romain / LSF-prog Team">
+        <meta name="author" content="Pierre Bernard, Swann Bigot, Camille Dussech, Marie Caillaud, Romain Cortale, Abdessamad Houaf, Quentin Le Prince.">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>Modèle Multi-Stream (12 flux) - LSF-prog - IA pour la Langue des Signes</title>
+        <title>Modèle Multi-Stream (12 flux) - Kinesia</title>
       
     
     
@@ -52,6 +52,8 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="En-tête">
-    <a href="../.." title="LSF-prog - IA pour la Langue des Signes" class="md-header__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="../.." title="Kinesia" class="md-header__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -106,7 +108,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            LSF-prog - IA pour la Langue des Signes
+            Kinesia
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -390,13 +392,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="LSF-prog - IA pour la Langue des Signes" class="md-nav__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="../.." title="Kinesia" class="md-nav__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    LSF-prog - IA pour la Langue des Signes
+    Kinesia
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -1316,7 +1318,7 @@
   <span class="md-ellipsis">
     
   
-    Convertisseurs et scripts
+    Scripts utilitaires
   
 
     
@@ -1700,31 +1702,17 @@
 <h2 id="1-organisation-des-12-flux">1. Organisation des 12 flux</h2>
 <p>Chaque séquence est rééchantillonnée à 48 frames, puis divisée en 6 flux spatiaux (traités par des couches LSTM) et 6 flux dynamiques LDS (traités par des couches denses) :</p>
 <pre class="mermaid"><code>flowchart TD
-    subgraph "Flux spatiaux (séquences de 48 frames -&gt; LSTM)"
-        S1["Flux 1 : coordonnées du corps"]
-        S2["Flux 2 : coordonnées main droite"]
-        S3["Flux 3 : coordonnées main gauche"]
-        S4["Flux 4 : distances de Héron corps"]
-        S5["Flux 5 : distances de Héron main droite"]
-        S6["Flux 6 : distances de Héron main gauche"]
-    end
+    IN["Séquence 48 frames (Corps + 2 mains)"] --&gt; SP["6 flux spatiaux (LSTM)&lt;br/&gt;3 coordonnées + 3 Héron"]
+    IN --&gt; TP["6 flux temporels (MLP)&lt;br/&gt;6 descripteurs LDS"]
 
-    subgraph "Flux temporels (descripteurs LDS -&gt; MLP)"
-        T1["Flux 7 : LDS coordonnées corps"]
-        T2["Flux 8 : LDS coordonnées main droite"]
-        T3["Flux 9 : LDS coordonnées main gauche"]
-        T4["Flux 10 : LDS distances corps"]
-        T5["Flux 11 : LDS distances main droite"]
-        T6["Flux 12 : LDS distances main gauche"]
-    end
+    SP --&gt; VOTE["Moyenne des 12 Softmax"]
+    TP --&gt; VOTE
 
-    S1 &amp; S2 &amp; S3 &amp; S4 &amp; S5 &amp; S6 --&gt; M1["Moyenne des 12 sorties Softmax"]
-    T1 &amp; T2 &amp; T3 &amp; T4 &amp; T5 &amp; T6 --&gt; M1
+    SP --&gt; META["Méta-apprenant&lt;br/&gt;Concat 12×128 → Dense"]
+    TP --&gt; META
 
-    S1 &amp; S2 &amp; S3 &amp; S4 &amp; S5 &amp; S6 --&gt; META["Méta-apprenant (concaténation 12x128 -&gt; Dense)"]
-    T1 &amp; T2 &amp; T3 &amp; T4 &amp; T5 &amp; T6 --&gt; META
-
-    M1 &amp; META --&gt; FUSION["Prédiction finale fusionnée"]</code></pre>
+    VOTE --&gt; OUT["Fusion 50 / 50"]
+    META --&gt; OUT</code></pre>
 <hr />
 <h2 id="2-distances-articulations-droites-formule-de-heron">2. Distances articulations-droites (formule de Héron)</h2>
 <p>En complément des coordonnées <span class="arithmatex">\((x, y, z)\)</span>, les flux 4, 5 et 6 calculent la distance orthogonale de chaque articulation <span class="arithmatex">\(J_1\)</span> à une série de segments osseux de référence <span class="arithmatex">\((J_2, J_3)\)</span> grâce à la <strong>formule de Héron</strong> :</p>

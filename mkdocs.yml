@@ -1,0 +1,97 @@
+site_name: "Kinesia"
+site_description: "Documentation complète du projet Kinesia (algorithme de reconnaissance en Langue des Signes)."
+site_author: "Pierre Bernard, Swann Bigot, Camille Dussech, Marie Caillaud, Romain Cortale, Abdessamad Houaf, Quentin Le Prince."
+# TODO: décommenter et renseigner l'URL réelle du dépôt GitHub dès publication
+# repo_url: "https://github.com/VOTRE-COMPTE/kinesia"
+# repo_name: "Kinesia (GitHub)"
+
+theme:
+  name: material
+  language: fr
+  palette:
+    # Mode clair
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: "Passer au mode sombre"
+    # Mode sombre
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: "Passer au mode clair"
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - tables
+  - attr_list
+  - md_in_html
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Accueil: index.md
+  - Guide de démarrage:
+      - Installation et prérequis: getting-started/installation.md
+      - Prise en main rapide: getting-started/quickstart.md
+  - Extraction:
+      - Module extract.py: segmentation/engine.md
+  - Segmentation:
+      - Théorie et principes: segmentation/overview.md
+      - Module segment.py: segmentation/segment_api.md
+      - Calibration et tuning: segmentation/tuning.md
+      - Benchmarks et analyse: segmentation/benchmarks.md
+  - Entraînement et modèles:
+      - Module d'entraînement: recognition/training.md
+      - Vue d'ensemble des architectures: recognition/models_overview.md
+      - Modèle Multi-Stream (12 flux): recognition/multistream.md
+      - Modèle Transformer Pro: recognition/transformers.md
+      - Modèle GRU et récurrent: recognition/gru.md
+      - Datasets et vocabulaires: recognition/datasets.md
+  - Inférence:
+      - Module predict.py: inference/pipeline.md
+      - Formats Dict / JSON: inference/formats.md
+  - Outils:
+      - Scripts utilitaires: tools/converters.md
+      - Replay 2D/3D et Web: tools/web_visualizers.md
+  - Docu API:
+      - server/app.py: api/server.md
+      - extract.py: api/extract.md
+      - segment.py: api/segment.md
+      - predict.py: api/predict.md
+      - train.py: api/train.md
+      - tune.py: api/tune.md

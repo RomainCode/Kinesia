@@ -6,10 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation complète de l'architecture API en couches : Extraction géométrique (extract.py), Segmentation temporelle (segment.py), Reconnaissance multi-modèles (predict.py), Entraînement (train.py) et Calibration (tune.py)">
+        <meta name="description" content="Documentation complète du projet Kinesia (algorithme de reconnaissance en Langue des Signes).">
       
       
-        <meta name="author" content="Romain / LSF-prog Team">
+        <meta name="author" content="Pierre Bernard, Swann Bigot, Camille Dussech, Marie Caillaud, Romain Cortale, Abdessamad Houaf, Quentin Le Prince.">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>server/app.py - LSF-prog - IA pour la Langue des Signes</title>
+        <title>server/app.py - Kinesia</title>
       
     
     
@@ -52,6 +52,8 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="En-tête">
-    <a href="../.." title="LSF-prog - IA pour la Langue des Signes" class="md-header__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="../.." title="Kinesia" class="md-header__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -106,7 +108,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            LSF-prog - IA pour la Langue des Signes
+            Kinesia
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -390,13 +392,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="LSF-prog - IA pour la Langue des Signes" class="md-nav__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="../.." title="Kinesia" class="md-nav__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    LSF-prog - IA pour la Langue des Signes
+    Kinesia
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -1209,7 +1211,7 @@
   <span class="md-ellipsis">
     
   
-    Convertisseurs et scripts
+    Scripts utilitaires
   
 
     
@@ -1404,22 +1406,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-quotas-par-uuid-et-regeneration-quotidienne" class="md-nav__link">
+  <a href="#3-suivi-des-statistiques-par-uuid-sans-limite" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Quotas par UUID et régénération quotidienne
+        3. Suivi des statistiques par UUID (sans limite)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Quotas par UUID et régénération quotidienne">
+    <nav class="md-nav" aria-label="3. Suivi des statistiques par UUID (sans limite)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#cout-par-service-service_costs" class="md-nav__link">
+  <a href="#services-suivis-service_weights" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Coût par service (SERVICE_COSTS)
+        Services suivis (SERVICE_WEIGHTS)
       
     </span>
   </a>
@@ -1444,10 +1446,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#get-apiinit_session-et-get-apiquota" class="md-nav__link">
+  <a href="#get-apiinit_session-et-get-apistats-alias-apiquota" class="md-nav__link">
     <span class="md-ellipsis">
       
-        GET /api/init_session et GET /api/quota
+        GET /api/init_session et GET /api/stats (alias /api/quota)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apimodels-et-post-apiselect_model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/models et POST /api/select_model
       
     </span>
   </a>
@@ -1470,6 +1483,17 @@
     <span class="md-ellipsis">
       
         GET /api/get_pose (ou GET /api/get_pose/&lt;mot&gt;)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-imagesfilename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /images/&lt;filename&gt;
       
     </span>
   </a>
@@ -1686,22 +1710,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-quotas-par-uuid-et-regeneration-quotidienne" class="md-nav__link">
+  <a href="#3-suivi-des-statistiques-par-uuid-sans-limite" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Quotas par UUID et régénération quotidienne
+        3. Suivi des statistiques par UUID (sans limite)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Quotas par UUID et régénération quotidienne">
+    <nav class="md-nav" aria-label="3. Suivi des statistiques par UUID (sans limite)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#cout-par-service-service_costs" class="md-nav__link">
+  <a href="#services-suivis-service_weights" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Coût par service (SERVICE_COSTS)
+        Services suivis (SERVICE_WEIGHTS)
       
     </span>
   </a>
@@ -1726,10 +1750,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#get-apiinit_session-et-get-apiquota" class="md-nav__link">
+  <a href="#get-apiinit_session-et-get-apistats-alias-apiquota" class="md-nav__link">
     <span class="md-ellipsis">
       
-        GET /api/init_session et GET /api/quota
+        GET /api/init_session et GET /api/stats (alias /api/quota)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apimodels-et-post-apiselect_model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/models et POST /api/select_model
       
     </span>
   </a>
@@ -1752,6 +1787,17 @@
     <span class="md-ellipsis">
       
         GET /api/get_pose (ou GET /api/get_pose/&lt;mot&gt;)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-imagesfilename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /images/&lt;filename&gt;
       
     </span>
   </a>
@@ -1781,42 +1827,33 @@
 
 
 <h1 id="serveur-flask-et-api-rest-serverapppy">Serveur Flask et API REST (<code>server/app.py</code>)</h1>
-<p>Le module <a href="file:///c:/Users/romai/Documents/LSF-prog/server/app.py"><code>server/app.py</code></a> expose le pipeline <strong>LSF-prog</strong> sous la forme d'un serveur web et d'une API REST temps réel.</p>
+<p>Le module <a href="file:///c:/Users/romai/Documents/LSF-prog/server/app.py"><code>server/app.py</code></a> expose le pipeline <strong>Kinesia</strong> sous la forme d'un serveur web et d'une API REST temps réel.</p>
 <p>Il assure quatre fonctions :
-1. <strong>Hébergement de l'interface web</strong> (<a href="file:///c:/Users/romai/Documents/LSF-prog/server/static/index.html"><code>server/static/index.html</code></a>) où <strong>MediaPipe Holistic tourne côté client</strong> dans le navigateur.
+1. <strong>Hébergement de l'interface web</strong> (<a href="file:///c:/Users/romai/Documents/LSF-prog/server/static/index.html"><code>server/static/index.html</code></a>) où <strong>MediaPipe Holistic tourne côté client</strong> dans le navigateur et où <strong>Three.js</strong> (<a href="file:///c:/Users/romai/Documents/LSF-prog/server/static/avatar3d.js"><code>server/static/avatar3d.js</code></a>) anime l'avatar 3D.
 2. <strong>Segmentation et inférence temps réel</strong> : réception des coordonnées géométriques 3D, découpage via <a href="../segment/"><code>segment.py</code></a> et classification via <a href="../predict/"><code>predict.py</code></a>.
 3. <strong>Distribution des animations d'avatar</strong> via la route <code>GET /api/get_pose</code> connectée au dossier <a href="file:///c:/Users/romai/Documents/LSF-prog/server/poses"><code>server/poses/</code></a>.
-4. <strong>Gestion des sessions par UUID et des quotas journaliers</strong> avec régénération automatique tous les jours à minuit.</p>
+4. <strong>Suivi statistique par UUID (sans blocage)</strong> : enregistrement des appels journaliers et cumulés par service dans <code>server/quotas_db.json</code>.</p>
 <hr />
 <h2 id="1-architecture-client-serveur">1. Architecture client ↔ serveur</h2>
 <pre class="mermaid"><code>sequenceDiagram
-    participant Browser as "Navigateur client (MediaPipe Holistic Web)"
-    participant Quota as "QuotaManager (UUID et quotas)"
-    participant Buffer as "ClientSignBuffer (fenêtre glissante)"
-    participant Seg as "segment.py (cinématique et SLBD)"
-    participant Pred as "predict.py (SignPredictor Keras)"
+    participant Web as Navigateur
+    participant API as Serveur Flask
+    participant IA as segment + predict
 
-    Browser-&gt;&gt;Quota: 1. GET /api/init_session
-    Quota--&gt;&gt;Browser: UUID et quota journalier
+    Web-&gt;&gt;API: GET /api/init_session
+    API--&gt;&gt;Web: UUID + liste des 6 modèles
 
-    loop Toutes les 5 frames (330 ms à 15 FPS)
-        Browser-&gt;&gt;Quota: 2. POST /api/stream_landmarks
-        Quota-&gt;&gt;Buffer: Ajout des frames au buffer
-        Buffer-&gt;&gt;Seg: compute_kinematics() + detect_sign_boundaries()
-        alt Nouveau signe terminé détecté
-            Seg-&gt;&gt;Quota: Vérification du quota d'inférence
-            Quota-&gt;&gt;Pred: predict_sequences([seq_225])
-            Pred--&gt;&gt;Browser: Mots détectés (affichés à gauche en blanc)
-        else Signe en cours ou repos
-            Seg--&gt;&gt;Browser: status listening (new_words vide)
-        end
+    loop Si mouvement détecté
+        Web-&gt;&gt;API: POST /api/stream_landmarks
+        API-&gt;&gt;IA: Segmentation + inférence
+        IA--&gt;&gt;Web: Mots reconnus (si signe valide)
     end
 
-    Browser-&gt;&gt;Quota: 3. GET /api/get_pose?word=BONJOUR&amp;uuid=...
-    Quota--&gt;&gt;Browser: Fichier d'animation (/poses/bonjour.glb)</code></pre>
+    Web-&gt;&gt;API: GET /api/get_pose?word=...
+    API--&gt;&gt;Web: Animation 3D (.glb)</code></pre>
 <hr />
 <h2 id="2-demarrage-du-serveur">2. Démarrage du serveur</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>server/app.py<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">5000</span><span class="w"> </span>--model<span class="w"> </span>multistream<span class="w"> </span>--daily_quota<span class="w"> </span><span class="m">1000</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>server/app.py<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">5000</span><span class="w"> </span>--model<span class="w"> </span>multistream_500
 </span></code></pre></div>
 <table>
 <thead>
@@ -1839,13 +1876,8 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>--model</code></td>
-<td style="text-align: left;">Modèle d'IA chargé par défaut (<code>multistream</code>, <code>transformer</code>, <code>gru</code>, <code>multistream_paper</code>)</td>
-<td style="text-align: center;"><code>multistream</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>--daily_quota</code></td>
-<td style="text-align: left;">Quota journalier de crédits attribué à chaque UUID</td>
-<td style="text-align: center;"><code>1000</code></td>
+<td style="text-align: left;">Modèle d'IA chargé par défaut (<code>multistream_500</code>, <code>multistream_50</code>, <code>transformer_500</code>, <code>transformer_50</code>, <code>gru_500</code>, <code>gru_50</code>)</td>
+<td style="text-align: center;"><code>multistream_500</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--debug</code></td>
@@ -1855,15 +1887,16 @@
 </tbody>
 </table>
 <hr />
-<h2 id="3-quotas-par-uuid-et-regeneration-quotidienne">3. Quotas par UUID et régénération quotidienne</h2>
+<h2 id="3-suivi-des-statistiques-par-uuid-sans-limite">3. Suivi des statistiques par UUID (sans limite)</h2>
 <p>Chaque client est identifié par un <strong>UUID</strong> transmis au choix via l'en-tête <code>X-Client-UUID</code>, le paramètre <code>?uuid=...</code>, le champ JSON <code>"uuid"</code> ou la session Flask.</p>
-<h3 id="cout-par-service-service_costs">Coût par service (<code>SERVICE_COSTS</code>)</h3>
+<p>Le gestionnaire <code>UsageStatsManager</code> enregistre les statistiques d'utilisation (appels et pondération indicative par service) <strong>sans jamais limiter ni bloquer les requêtes</strong>. Les compteurs journaliers (<code>services_usage_today</code>) sont remis à zéro automatiquement à minuit tandis que les cumuls globaux (<code>services_usage_lifetime</code>, <code>total_lifetime_calls</code>) sont conservés dans <code>server/quotas_db.json</code>.</p>
+<h3 id="services-suivis-service_weights">Services suivis (<code>SERVICE_WEIGHTS</code>)</h3>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Service</th>
 <th style="text-align: left;">Route</th>
-<th style="text-align: center;">Coût</th>
+<th style="text-align: center;">Pondération</th>
 <th style="text-align: left;">Description</th>
 </tr>
 </thead>
@@ -1871,60 +1904,53 @@
 <tr>
 <td style="text-align: left;"><code>init_session</code></td>
 <td style="text-align: left;"><code>GET /api/init_session</code></td>
-<td style="text-align: center;"><strong>0 crédit</strong></td>
+<td style="text-align: center;"><code>0</code></td>
 <td style="text-align: left;">Création ou récupération de l'UUID</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>quota</code></td>
-<td style="text-align: left;"><code>GET /api/quota</code></td>
-<td style="text-align: center;"><strong>0 crédit</strong></td>
-<td style="text-align: left;">Consultation en lecture seule du quota restant</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>status</code></td>
 <td style="text-align: left;"><code>GET /api/status</code></td>
-<td style="text-align: center;"><strong>1 crédit</strong></td>
+<td style="text-align: center;"><code>1</code></td>
 <td style="text-align: left;">État du serveur et liste des modèles disponibles</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>reset</code></td>
 <td style="text-align: left;"><code>POST /api/reset</code></td>
-<td style="text-align: center;"><strong>1 crédit</strong></td>
+<td style="text-align: center;"><code>1</code></td>
 <td style="text-align: left;">Réinitialisation du buffer temporel</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>get_pose</code></td>
+<td style="text-align: left;"><code>GET /api/get_pose</code></td>
+<td style="text-align: center;"><code>2</code></td>
+<td style="text-align: left;">Téléchargement d'un fichier d'animation dans <code>/poses</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>stream_landmarks</code></td>
 <td style="text-align: left;"><code>POST /api/stream_landmarks</code></td>
-<td style="text-align: center;"><strong>2 crédits</strong></td>
+<td style="text-align: center;"><code>2</code></td>
 <td style="text-align: left;">Réception d'un lot de frames géométriques + segmentation</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>inference_sign</code></td>
 <td style="text-align: left;"><code>POST /api/stream_landmarks</code></td>
-<td style="text-align: center;"><strong>+3 crédits / signe</strong></td>
+<td style="text-align: center;"><code>3</code></td>
 <td style="text-align: left;">Classification d'un signe isolé par le modèle de deep learning</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>get_pose</code></td>
-<td style="text-align: left;"><code>GET /api/get_pose</code></td>
-<td style="text-align: center;"><strong>5 crédits</strong></td>
-<td style="text-align: left;">Téléchargement d'un fichier d'animation dans <code>/poses</code></td>
 </tr>
 </tbody>
 </table>
-<p>Tous les quotas journaliers sont <strong>régénérés automatiquement chaque jour à minuit</strong> (via un thread démon en arrière-plan et une vérification à chaque requête). En cas d'épuisement du quota, l'API renvoie le code <strong><code>HTTP 429 Too Many Requests</code></strong>.</p>
 <hr />
 <h2 id="4-reference-des-routes-rest">4. Référence des routes REST</h2>
-<h3 id="get-apiinit_session-et-get-apiquota"><code>GET /api/init_session</code> et <code>GET /api/quota</code></h3>
-<p>Initialise l'UUID ou consulte l'état de sa consommation par service :
+<h3 id="get-apiinit_session-et-get-apistats-alias-apiquota"><code>GET /api/init_session</code> et <code>GET /api/stats</code> (alias <code>/api/quota</code>)</h3>
+<p>Initialise l'UUID ou consulte les statistiques journalières et cumulées par service :
 <div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"uuid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e5b848d3-cbb0-4e22-95af-bb5aac73bf12"</span><span class="p">,</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"quota"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">"daily_limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nt">"used_today"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="nt">"remaining_quota"</span><span class="p">:</span><span class="w"> </span><span class="mi">995</span><span class="p">,</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">"last_reset_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-11-30"</span><span class="p">,</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">"next_auto_reset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-01T00:00:00"</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"stats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">"current_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-07"</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nt">"calls_today"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="nt">"credits_today"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">"total_lifetime_calls"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">"total_lifetime_credits"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nt">"services_usage_today"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">      </span><span class="nt">"init_session"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"calls"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"credits"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">},</span>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">      </span><span class="nt">"stream_landmarks"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"calls"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"credits"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">},</span>
@@ -1933,27 +1959,38 @@
 </span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">  </span><span class="p">}</span>
 </span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="p">}</span>
 </span></code></pre></div></p>
-<h3 id="post-apistream_landmarks"><code>POST /api/stream_landmarks</code></h3>
-<p>Reçoit les coordonnées géométriques extraites côté client et retourne les nouveaux mots détectés :
-<div class="language-json highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"detected"</span><span class="p">,</span>
+<h3 id="get-apimodels-et-post-apiselect_model"><code>GET /api/models</code> et <code>POST /api/select_model</code></h3>
+<p>Permet à l'interface web (fenêtre <strong>Paramètres → Modèle IA</strong>) de lister les 6 modèles entraînés (50 à 500 mots) avec leurs précisions Top-1 / Top-3 mesurées, puis de changer dynamiquement le modèle actif pour l'UUID courant :
+<div class="language-json highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">// POST /api/select_model</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="p">{</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"uuid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e5b848d3-cbb0-4e22-95af-bb5aac73bf12"</span><span class="p">,</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"multistream"</span><span class="p">,</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">"new_words"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"BONJOUR"</span><span class="p">],</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">"predictions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="p">{</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="nt">"word"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BONJOUR"</span><span class="p">,</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">      </span><span class="nt">"confidence_pct"</span><span class="p">:</span><span class="w"> </span><span class="mf">94.2</span><span class="p">,</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">      </span><span class="nt">"start_time"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.72</span><span class="p">,</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">      </span><span class="nt">"end_time"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.24</span><span class="p">,</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">      </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.52</span><span class="p">,</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">      </span><span class="nt">"dominant_hand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"right"</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">  </span><span class="p">]</span>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">}</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gru_50"</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">}</span>
+</span></code></pre></div></p>
+<h3 id="post-apistream_landmarks"><code>POST /api/stream_landmarks</code></h3>
+<p>Reçoit les coordonnées géométriques extraites côté client (uniquement lorsqu'un mouvement réel des mains est détecté par le navigateur, avec pré-tampon circulaire de 6 frames afin de ne pas couper le début du geste) et retourne les nouveaux mots détectés.</p>
+<p>Côté serveur, la segmentation temps réel utilise <code>min_active_vel=0.18</code> ainsi qu'une validation cinématique stricte (<code>_is_valid_live_sign</code> : énergie pic <code>&gt;= 0,25</code>, énergie moyenne <code>&gt;= 0,08</code>, vitesse soutenue, amplitude spatiale <code>&gt;= 5,5 %</code> et présence effective de mains MediaPipe Hands) et une garde anti-recouvrement afin d'éviter toute prédiction parasite lorsque les mains sont immobiles :
+<div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"detected"</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">"uuid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e5b848d3-cbb0-4e22-95af-bb5aac73bf12"</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"multistream_500"</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="nt">"new_words"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"BONJOUR"</span><span class="p">],</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="nt">"predictions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="p">{</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="nt">"word"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BONJOUR"</span><span class="p">,</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">      </span><span class="nt">"confidence_pct"</span><span class="p">:</span><span class="w"> </span><span class="mf">94.2</span><span class="p">,</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">      </span><span class="nt">"start_time"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.72</span><span class="p">,</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">      </span><span class="nt">"end_time"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.24</span><span class="p">,</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">      </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.52</span><span class="p">,</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">      </span><span class="nt">"dominant_hand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"right"</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">  </span><span class="p">]</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="p">}</span>
 </span></code></pre></div></p>
 <h3 id="get-apiget_pose-ou-get-apiget_posemot"><code>GET /api/get_pose</code> (ou <code>GET /api/get_pose/&lt;mot&gt;</code>)</h3>
-<p>Retourne le fichier d'animation associé au mot s'il existe dans <a href="file:///c:/Users/romai/Documents/LSF-prog/server/poses"><code>server/poses/</code></a> (<code>.glb</code>, <code>.gltf</code>, <code>.json</code>, <code>.fbx</code>, <code>.bvh</code>, <code>.anim</code>, <code>.npy</code>), ou une erreur <code>404</code> si le mot est absent.</p>
+<p>Retourne le fichier d'animation associé au mot s'il existe dans <a href="file:///c:/Users/romai/Documents/LSF-prog/server/poses"><code>server/poses/</code></a> (<code>.glb</code>, <code>.gltf</code>, <code>.json</code>, <code>.fbx</code>, <code>.bvh</code>, <code>.anim</code>, <code>.npy</code>, correspondance insensible à la casse et aux accents), accompagné des en-têtes <code>X-Client-UUID</code>, <code>X-Pose-Filename</code>, <code>X-Calls-Today</code> et <code>X-Total-Calls</code>, ou une erreur <code>404</code> si le mot est absent. Lors de l'envoi d'un message dans le chat web, <a href="file:///c:/Users/romai/Documents/LSF-prog/server/static/avatar3d.js"><code>server/static/avatar3d.js</code></a> interroge automatiquement cette route pour chaque mot et joue les animations <code>.glb</code>/<code>.gltf</code> séquentiellement.</p>
+<h3 id="get-imagesfilename"><code>GET /images/&lt;filename&gt;</code></h3>
+<p>Sert les ressources graphiques de l'interface (ex. <code>logo.png</code>) depuis <code>server/static/images/</code>, <code>server/images/</code> ou <code>images/</code>.</p>
 
 
 

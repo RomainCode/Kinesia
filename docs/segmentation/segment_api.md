@@ -82,7 +82,7 @@ python segment.py bonjour-3.mp4 -o bonjour_segments.json --export_clips
 {
   "video_info": {
     "file_name": "bonjour-3.mp4",
-    "file_path": "c:\\Users\\romai\\Documents\\LSF-prog\\bonjour-3.mp4",
+    "file_path": "c:\\Users\\romai\\Documents\\Kinesia\\bonjour-3.mp4",
     "fps": 25.0,
     "total_frames": 324,
     "duration_sec": 12.96,

@@ -17,13 +17,12 @@ Contrairement à la parole où des silences séparent parfois les mots, la langu
 ## 2. Les 4 étapes de l'algorithme cinématique
 
 ```mermaid
-graph LR
-    A["Espace de signation"] --> E["Filtrage d'activité"]
-    B["Énergie cinétique E(t)<br/>et Savitzky-Golay"] --> F["Profil d'énergie"]
-    C["Courbure spatiale κ(t)<br/>des trajectoires"] --> G["Profil modulé"]
-    D["Vallées d'épenthèse<br/>et élagage"] --> H["Segments délimités"]
-    
-    E & F & G --> H
+flowchart LR
+    A["Espace gestuel"] --> D["Blocs actifs"]
+    B["Énergie lissée E(t)"] --> E["Découpage vallées<br/>+ élagage"]
+    C["Courbure κ(t)"] --> E
+    D --> E
+    E --> F["Signes isolés"]
 ```
 
 ### A. Délimitation de l'espace de signation

@@ -63,6 +63,7 @@ from sklearn.preprocessing import LabelEncoder
 
 from extract import NumpyEncoder
 from predict import (
+    CUSTOM_OBJECTS,
     ComputeMask,
     PositionalEmbedding,
     MaskedAveragePooling,
@@ -642,8 +643,81 @@ class WarmupCosineDecayCallback(tf.keras.callbacks.Callback):
             tf.keras.backend.set_value(self.model.optimizer.lr, lr)
 
 
+class CompactProgressCallback(tf.keras.callbacks.Callback):
+    """
+    Affiche une barre de progression compacte sur une seule ligne (< 100 caractères)
+    pour éviter le retour à la ligne intempestif dans PowerShell quand le modèle
+    possède 14 sorties (Multi-Stream).
+    """
+
+    def __init__(self, epochs: int, steps_per_epoch: int):
+        super().__init__()
+        self.epochs = epochs
+        self.steps_per_epoch = max(1, steps_per_epoch)
+        self.epoch_t0 = 0.0
+        self.current_epoch = 0
+
+    def on_epoch_begin(self, epoch: int, logs=None):
+        self.current_epoch = epoch + 1
+        self.epoch_t0 = time.time()
+        print(f"Epoch {self.current_epoch}/{self.epochs}")
+
+    def on_train_batch_end(self, batch: int, logs=None):
+        logs = logs or {}
+        step = batch + 1
+        # Rafraîchit tous les 10 steps ou au dernier step pour ne pas ralentir la console Windows
+        if step % 10 != 0 and step != self.steps_per_epoch:
+            return
+        elapsed = max(1e-3, time.time() - self.epoch_t0)
+        ms_per_step = (elapsed / step) * 1000.0
+        eta_sec = int(max(0.0, (self.steps_per_epoch - step) * (elapsed / step)))
+        eta_m, eta_s = divmod(eta_sec, 60)
+
+        acc = logs.get("final_output_accuracy", logs.get("accuracy", 0.0))
+        f_loss = logs.get("final_output_loss", logs.get("loss", 0.0))
+        tot_loss = logs.get("loss", 0.0)
+
+        bar_len = 18
+        filled = int(round(bar_len * step / self.steps_per_epoch))
+        bar = "=" * filled + "." * (bar_len - filled)
+
+        msg = (
+            f"\r  {step:4d}/{self.steps_per_epoch} [{bar}] "
+            f"ETA {eta_m:02d}:{eta_s:02d} ({ms_per_step:3.0f}ms/step) - "
+            f"acc: {acc:.4f} - final_loss: {f_loss:.4f} - total_loss: {tot_loss:.4f}"
+        )
+        print(msg, end="", flush=True)
+
+    def on_epoch_end(self, epoch: int, logs=None):
+        logs = logs or {}
+        elapsed = time.time() - self.epoch_t0
+        acc = logs.get("final_output_accuracy", logs.get("accuracy", 0.0))
+        val_acc = logs.get("val_final_output_accuracy", logs.get("val_accuracy", 0.0))
+        f_loss = logs.get("final_output_loss", logs.get("loss", 0.0))
+        val_f_loss = logs.get("val_final_output_loss", logs.get("val_loss", 0.0))
+        try:
+            lr_val = float(tf.keras.backend.get_value(self.model.optimizer.learning_rate))
+        except Exception:
+            lr_val = 0.0
+
+        msg = (
+            f"\r  {self.steps_per_epoch}/{self.steps_per_epoch} [{'=' * 18}] "
+            f"{elapsed:5.1f}s - acc: {acc:.4f} - loss: {f_loss:.4f} - "
+            f"val_acc: {val_acc:.4f} - val_loss: {val_f_loss:.4f} - lr: {lr_val:.1e}\n"
+        )
+        print(msg, end="", flush=True)
+
+
 def build_multistream_12_model(num_classes: int, T: int = 48) -> tf.keras.Model:
-    """Construit l'architecture Multi-Stream Bimanuelle à 12 flux + Meta-Learner."""
+    """
+    Construit l'architecture Multi-Stream Bimanuelle à 12 flux + Meta-Learner sans bottleneck.
+    - Chaque flux conserve une largeur rapide de 128 unités (`12 * 128 = 1536` caractéristiques concaténées)
+      afin de préserver la vitesse d'entraînement des 9 couches LSTM (~90s/époque sur 500 classes).
+    - Le goulot d'étranglement est supprimé dans le Meta-Learner, qui projette les 1536 caractéristiques
+      vers `meta_dim = max(128, min(1024, num_classes))` (ex: 500 neurones pour 500 classes) avant la sortie Softmax.
+    """
+    meta_dim = max(128, min(1024, num_classes)) if num_classes > 128 else 128
+
     in_bc = layers.Input(shape=(T, 99), name="in_body_coords")
     in_rhc = layers.Input(shape=(T, 63), name="in_rh_coords")
     in_lhc = layers.Input(shape=(T, 63), name="in_lh_coords")
@@ -696,8 +770,12 @@ def build_multistream_12_model(num_classes: int, T: int = 48) -> tf.keras.Model:
 
     avg_12 = layers.Average(name="avg_12_streams")([o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12])
     concat_feats = layers.Concatenate(name="concat_12_streams")([f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12])
-    meta_fc = layers.Dense(128, activation="relu")(concat_feats)
+
+    # Meta-Learner sans bottleneck (dimension >= num_classes) avec normalisation
+    meta_fc = layers.Dense(meta_dim, activation="relu", name="meta_dense")(concat_feats)
+    meta_fc = layers.LayerNormalization(name="meta_ln")(meta_fc)
     meta_fc = layers.Dropout(0.3)(meta_fc)
+
     out_meta = layers.Dense(num_classes, activation="softmax", name="out_meta")(meta_fc)
     final_output = layers.Average(name="final_output")([avg_12, out_meta])
 
@@ -712,7 +790,9 @@ def build_multistream_12_model(num_classes: int, T: int = 48) -> tf.keras.Model:
 
 
 def build_multistream_8_model(num_classes: int, T: int = 48) -> tf.keras.Model:
-    """Construit l'architecture Multi-Stream Papier à 8 flux."""
+    """Construit l'architecture Multi-Stream Papier à 8 flux (Meta-Learner sans bottleneck)."""
+    meta_dim = max(128, min(1024, num_classes)) if num_classes > 128 else 128
+
     in_bc = layers.Input(shape=(T, 36), name="in_body_coords")
     in_hc = layers.Input(shape=(T, 63), name="in_hand_coords")
     in_bd = layers.Input(shape=(T, 84), name="in_body_dist")
@@ -752,7 +832,9 @@ def build_multistream_8_model(num_classes: int, T: int = 48) -> tf.keras.Model:
 
     avg_8 = layers.Average(name="avg_8_streams")([o1, o2, o3, o4, o5, o6, o7, o8])
     concat_feats = layers.Concatenate(name="concat_8_streams")([f1, f2, f3, f4, f5, f6, f7, f8])
-    meta_fc = layers.Dropout(0.3)(layers.Dense(128, activation="relu")(concat_feats))
+    meta_fc = layers.Dense(meta_dim, activation="relu", name="meta_dense")(concat_feats)
+    meta_fc = layers.LayerNormalization(name="meta_ln")(meta_fc)
+    meta_fc = layers.Dropout(0.3)(meta_fc)
     out_meta = layers.Dense(num_classes, activation="softmax", name="out_meta")(meta_fc)
     final_output = layers.Average(name="final_output")([avg_8, out_meta])
 
@@ -847,11 +929,84 @@ def build_bigru_attention_model(
 # 5. API PRINCIPALE D'ENTRAÎNEMENT (train_model)
 # =====================================================================
 
+def load_pretrained_weights_smart(
+    new_model: tf.keras.Model,
+    pretrained_path: str,
+    verbose: bool = True
+) -> Dict[str, Any]:
+    """
+    Charge un modèle `.keras` pré-entraîné et transfère ses poids dans `new_model` :
+    - Si la structure et le nombre de classes sont identiques (`exact_match`), copie tous les poids directement.
+    - Si le nombre de classes a changé (`transfer_backbone`), transfère les poids de toutes les couches
+      extractrices (LSTM, GRU, Attention, Dense intermédiaires) ayant les mêmes dimensions et réinitialise
+      uniquement les têtes de classification Softmax finales.
+    """
+    if not os.path.isfile(pretrained_path):
+        raise FileNotFoundError(f"Modèle pré-entraîné introuvable : '{pretrained_path}'")
+
+    try:
+        old_model = tf.keras.models.load_model(pretrained_path, custom_objects=CUSTOM_OBJECTS, compile=False)
+    except Exception:
+        old_model = tf.keras.models.load_model(pretrained_path, compile=False)
+
+    # Cas 1 : Même architecture et exactement les mêmes formes pour toutes les couches
+    try:
+        new_model.set_weights(old_model.get_weights())
+        if verbose:
+            print(f"  > [Reprise exacte] 100 % des poids chargés depuis '{pretrained_path}'")
+        return {
+            "pretrained_path": pretrained_path,
+            "mode": "exact_match",
+            "transferred_layers": len(new_model.layers),
+            "skipped_layers": 0,
+        }
+    except Exception:
+        pass
+
+    # Cas 2 : Transfer learning couche par couche (quand le nombre de classes change)
+    transferred = 0
+    skipped = 0
+    old_layers_by_name = {layer.name: layer for layer in old_model.layers}
+
+    for i, new_layer in enumerate(new_model.layers):
+        new_w = new_layer.get_weights()
+        if not new_w:
+            continue
+
+        candidate_layer = old_layers_by_name.get(new_layer.name)
+        if candidate_layer is None and i < len(old_model.layers):
+            candidate_layer = old_model.layers[i]
+
+        if candidate_layer is not None:
+            old_w = candidate_layer.get_weights()
+            if len(old_w) == len(new_w) and all(ow.shape == nw.shape for ow, nw in zip(old_w, new_w)):
+                new_layer.set_weights(old_w)
+                transferred += 1
+            else:
+                skipped += 1
+        else:
+            skipped += 1
+
+    if verbose:
+        print(
+            f"  > [Transfer Learning] {transferred} couches transférées depuis '{pretrained_path}' "
+            f"({skipped} couches de sortie réinitialisées pour le nouveau vocabulaire)."
+        )
+
+    return {
+        "pretrained_path": pretrained_path,
+        "mode": "transfer_backbone",
+        "transferred_layers": transferred,
+        "skipped_layers": skipped,
+    }
+
+
 def train_model(
     architecture: str = "multistream",
     dataset_dir: str = "dataset",
     top_n_classes: int = 10,
     selected_words: Optional[Union[List[str], str]] = None,
+    resume_from: Optional[str] = None,
     max_samples_per_class: Optional[int] = 100,
     augment_factor: int = 2,
     epochs: int = 30,
@@ -868,15 +1023,24 @@ def train_model(
 ) -> Dict[str, Any]:
     """
     API d'entraînement unifiée : prépare le dataset LSFB (sur les `selected_words` choisis
-    ou les `top_n_classes` les plus fréquents), construit et entraîne le modèle choisi,
-    évalue la précision Top-1 et Top-3 sur le jeu de test, sauvegarde le fichier `.keras`
-    et le fichier `_classes.json`, et retourne un `dict` complet.
+    ou les `top_n_classes` les plus fréquents), construit ou reprend un modèle pré-entraîné
+    (`resume_from`), évalue la précision Top-1 et Top-3 sur le jeu de test, sauvegarde le fichier
+    `.keras` et le fichier `_classes.json`, et retourne un `dict` complet.
     """
     t0 = time.time()
     arch = resolve_architecture(architecture)
     spec = TRAINABLE_ARCHITECTURES[arch]
     lr = learning_rate if learning_rate is not None else spec["default_lr"]
     target_model_path = save_model_path or spec["default_output_model"]
+
+    # Si on reprend un modèle pré-entraîné sans avoir spécifié de mots, on recharge automatiquement
+    # son fichier `_classes.json` associé s'il existe afin de conserver exactement le même vocabulaire
+    if resume_from and selected_words is None:
+        assoc_classes = os.path.splitext(resume_from)[0] + "_classes.json"
+        if os.path.isfile(assoc_classes):
+            selected_words = assoc_classes
+            if verbose:
+                print(f"Vocabulaire rechargé depuis le modèle pré-entraîné : '{assoc_classes}'")
 
     # 1. Chargement et augmentation des données
     X_train, y_train, X_test, y_test, class_names, data_stats = load_training_dataset(
@@ -898,7 +1062,6 @@ def train_model(
     callbacks = []
     if arch == "multistream":
         model = build_multistream_12_model(num_classes=num_classes, T=48)
-        out_names = [o.name.split("/")[0].split(":")[0] for o in model.outputs]
         stream_names = [
             "out_body_coords", "out_rh_coords", "out_lh_coords",
             "out_body_dist", "out_rh_dist", "out_lh_dist",
@@ -906,16 +1069,33 @@ def train_model(
             "out_lds_bd", "out_lds_rhd", "out_lds_lhd",
         ]
         losses = {"final_output": "categorical_crossentropy", "out_meta": "categorical_crossentropy"}
-        loss_weights = {"final_output": 1.0, "out_meta": 0.2}
+        loss_weights = {"final_output": 1.0, "out_meta": 0.35}
         for s_name in stream_names:
             losses[s_name] = "categorical_crossentropy"
             loss_weights[s_name] = 0.08
         model.compile(
-            optimizer=tf.keras.optimizers.Adam(learning_rate=lr),
+            optimizer=tf.keras.optimizers.Adam(learning_rate=lr, clipnorm=1.0),
             loss=losses,
             loss_weights=loss_weights,
             metrics={"final_output": "accuracy"},
         )
+        callbacks.extend([
+            ReduceLROnPlateau(
+                monitor="val_final_output_accuracy",
+                mode="max",
+                factor=0.5,
+                patience=3,
+                min_lr=1e-6,
+                verbose=int(verbose),
+            ),
+            EarlyStopping(
+                monitor="val_final_output_accuracy",
+                mode="max",
+                patience=8,
+                restore_best_weights=True,
+                verbose=int(verbose),
+            ),
+        ])
         y_train_fit = {k: y_train for k in losses.keys()}
         y_test_fit = {k: y_test for k in losses.keys()}
 
@@ -926,16 +1106,33 @@ def train_model(
             "out_lds_bc", "out_lds_hc", "out_lds_bd", "out_lds_hd",
         ]
         losses = {"final_output": "categorical_crossentropy", "out_meta": "categorical_crossentropy"}
-        loss_weights = {"final_output": 1.0, "out_meta": 0.2}
+        loss_weights = {"final_output": 1.0, "out_meta": 0.35}
         for s_name in stream_names:
             losses[s_name] = "categorical_crossentropy"
             loss_weights[s_name] = 0.125
         model.compile(
-            optimizer=tf.keras.optimizers.Adam(learning_rate=lr),
+            optimizer=tf.keras.optimizers.Adam(learning_rate=lr, clipnorm=1.0),
             loss=losses,
             loss_weights=loss_weights,
             metrics={"final_output": "accuracy"},
         )
+        callbacks.extend([
+            ReduceLROnPlateau(
+                monitor="val_final_output_accuracy",
+                mode="max",
+                factor=0.5,
+                patience=3,
+                min_lr=1e-6,
+                verbose=int(verbose),
+            ),
+            EarlyStopping(
+                monitor="val_final_output_accuracy",
+                mode="max",
+                patience=8,
+                restore_best_weights=True,
+                verbose=int(verbose),
+            ),
+        ])
         y_train_fit = {k: y_train for k in losses.keys()}
         y_test_fit = {k: y_test for k in losses.keys()}
 
@@ -971,18 +1168,51 @@ def train_model(
         ])
         y_train_fit, y_test_fit = y_train, y_test
 
+    # 2b. Chargement des poids pré-entraînés si `resume_from` est spécifié
+    resume_info = None
+    if resume_from:
+        resume_info = load_pretrained_weights_smart(model, resume_from, verbose=verbose)
+
+    # 2c. Pondération équilibrée des échantillons (sample_weight) pour compenser la longue traîne
+    # sans dupliquer les vidéos ni rallonger la durée des époques
+    train_cls_idx = np.argmax(y_train, axis=-1)
+    cls_counts = np.bincount(train_cls_idx, minlength=num_classes).astype(np.float32)
+    cls_counts = np.maximum(cls_counts, 1.0)
+    # Adoucissement en racine carrée : rééquilibre les classes rares sans déstabiliser le gradient
+    cls_weights = np.sqrt(np.max(cls_counts) / cls_counts)
+    cls_weights = cls_weights / np.mean(cls_weights)
+    sample_weights_vec = cls_weights[train_cls_idx].astype(np.float32)
+
+    # Sous Keras 3, `model.output_names` donne l'ordre exact des couches de sortie dans `model.outputs`
+    if isinstance(y_train_fit, dict):
+        out_layer_names = list(getattr(model, "output_names", [o._keras_history.operation.name for o in model.outputs]))
+        y_train_fit = [y_train_fit[name] for name in out_layer_names]
+        y_test_fit = [y_test_fit[name] for name in out_layer_names]
+        sample_weight_fit: Any = [sample_weights_vec for _ in out_layer_names]
+    else:
+        sample_weight_fit = sample_weights_vec
+
     # 3. Entraînement
+    n_train_samples = len(y_train)
+    steps_per_epoch = int(np.ceil(n_train_samples / batch_size))
     if verbose:
-        print(f"\nLancement de l'entraînement ({epochs} époques, batch_size={batch_size}, lr={lr})...")
+        print(f"\nLancement de l'entraînement ({epochs} époques, {steps_per_epoch} steps/époque, batch_size={batch_size}, lr={lr})...")
+
+    fit_verbose = 1 if verbose else 0
+    if verbose and arch in ("multistream", "multistream_paper"):
+        # Remplace la barre Keras de 380 caractères (14 sorties) par une barre compacte sur 1 ligne
+        callbacks.insert(0, CompactProgressCallback(epochs=epochs, steps_per_epoch=steps_per_epoch))
+        fit_verbose = 0
 
     history = model.fit(
         X_train,
         y_train_fit,
+        sample_weight=sample_weight_fit,
         validation_data=(X_test, y_test_fit),
         epochs=epochs,
         batch_size=batch_size,
         callbacks=callbacks,
-        verbose=1 if verbose else 0,
+        verbose=fit_verbose,
     )
 
     # 4. Évaluation sur le jeu de test
@@ -1023,6 +1253,7 @@ def train_model(
             "batch_size": batch_size,
             "learning_rate": lr,
             "augment_factor": augment_factor,
+            "resumed_from": resume_info,
             "elapsed_sec": elapsed_sec,
         },
         "dataset_stats": data_stats,
@@ -1099,6 +1330,8 @@ def main():
                         help="Angle max de rotation 3D aléatoire en degrés (défaut: 5.0)")
     parser.add_argument("--time_warp", type=float, default=0.10,
                         help="Intensité du Time Warping (défaut: 0.10)")
+    parser.add_argument("--resume", default=None,
+                        help="Chemin vers un modèle .keras déjà pré-entraîné pour reprendre l'entraînement ou faire du fine-tuning")
     parser.add_argument("--save_model", default=None,
                         help="Chemin de sauvegarde du modèle .keras compilé")
     parser.add_argument("-o", "--output", default=None,
@@ -1137,6 +1370,7 @@ def main():
         dataset_dir=args.dataset_dir,
         top_n_classes=args.top_n,
         selected_words=chosen_words,
+        resume_from=args.resume,
         max_samples_per_class=max_samples,
         augment_factor=args.augment_factor,
         epochs=args.epochs,

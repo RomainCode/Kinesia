@@ -11,20 +11,11 @@ Il repose sur deux principes :
 ## 1. Schéma du pipeline d'inférence
 
 ```mermaid
-flowchart TD
-    S["Dict / JSON de segmentation<br/>(segment.py)"] --> SL["Découpage matriciel en mémoire<br/>features_225[start - pad : end + pad]"]
-    C["Dict / JSON de coordonnées<br/>(extract.py)"] --> SL
-    
-    SL --> SP["SignPredictor (adaptateur universel)"]
-    
-    subgraph "Modèles d'IA interchangeables (MODEL_REGISTRY)"
-        SP --> M1["model='multistream'<br/>12 flux : corps 33 + 2 mains + Héron + LDS"]
-        SP --> M2["model='multistream_paper'<br/>8 flux : haut du corps 12 + main dom."]
-        SP --> M3["model='transformer' / 'transformer_base'<br/>Séquence masquée (100, 225)"]
-        SP --> M4["model='gru'<br/>Bi-GRU résiduel + TemporalAttention"]
-    end
-    
-    M1 & M2 & M3 & M4 --> OUT["Dict Python et export JSON<br/>Prédictions Top-K et scores de confiance"]
+flowchart LR
+    S["Segments<br/>(segment.py)"] --> SL["Découpage<br/>en mémoire"]
+    C["Coordonnées<br/>(extract.py)"] --> SL
+    SL --> SP["SignPredictor<br/>(Multi-Stream / Transformer / GRU)"]
+    SP --> OUT["Prédictions Top-K"]
 ```
 
 ---

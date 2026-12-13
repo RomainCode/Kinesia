@@ -62,8 +62,11 @@ def detect_sign_boundaries(
     min_peak_thresh: float = 0.2372,
     min_split_ratio: float = 1.6121,
     epenthesis_trim_ratio: float = 0.2542,
-    curvature_weight: float = 0.3956
+    curvature_weight: float = 0.3956,
+    min_active_vel: float = 0.0
 ) -> Dict[str, Any]
 ```
 
 Segmente le profil cinématique en signes élémentaires et intervalles de repos.
+
+Le paramètre optionnel `min_active_vel` (défaut : `0.0` hors ligne) permet en flux webcam temps réel (ex. `min_active_vel=0.18` dans `server/app.py`) d'exiger une vitesse minimale des mains dans l'espace gestuel afin que des mains immobiles devant la caméra n'ouvrent pas de segment actif.

@@ -1,6 +1,6 @@
 # Formats dict et JSON
 
-Chaque module de **LSF-prog** retourne un dictionnaire Python (`dict`) lorsqu'il est appelé comme librairie et exporte exactement la même structure au format `.json`.
+Chaque module de **Kinesia** retourne un dictionnaire Python (`dict`) lorsqu'il est appelé comme librairie et exporte exactement la même structure au format `.json`.
 
 ---
 
@@ -12,7 +12,7 @@ Retourné par `extract.extract_coordinates(...)` :
 {
   "video_info": {
     "file_name": "bonjour-3.mp4",
-    "file_path": "C:\\Users\\romai\\Documents\\LSF-prog\\bonjour-3.mp4",
+    "file_path": "C:\\Users\\romai\\Documents\\Kinesia\\bonjour-3.mp4",
     "fps": 25.0,
     "total_frames": 324,
     "duration_sec": 12.96,
@@ -42,7 +42,7 @@ Retourné par `segment.segment_video(...)` :
 {
   "video_info": {
     "file_name": "bonjour-3.mp4",
-    "file_path": "C:\\Users\\romai\\Documents\\LSF-prog\\bonjour-3.mp4",
+    "file_path": "C:\\Users\\romai\\Documents\\Kinesia\\bonjour-3.mp4",
     "fps": 25.0,
     "total_frames": 324,
     "duration_sec": 12.96,
@@ -105,7 +105,7 @@ Retourné par `predict.predict_signs(...)` :
 {
   "video_info": {
     "file_name": "bonjour-3.mp4",
-    "file_path": "C:\\Users\\romai\\Documents\\LSF-prog\\bonjour-3.mp4",
+    "file_path": "C:\\Users\\romai\\Documents\\Kinesia\\bonjour-3.mp4",
     "fps": 25.0,
     "total_frames": 324,
     "duration_sec": 12.96,

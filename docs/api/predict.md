@@ -23,7 +23,7 @@ def predict_signs(
 ### Paramètres
 - **`segmentation_source`** (`Union[Dict[str, Any], str]`) : dictionnaire retourné par `segment.segment_video(...)`, chemin vers un JSON de segmentation ou chemin vers une vidéo.
 - **`coordinates_source`** (`Optional[Union[Dict[str, Any], str]]`, défaut : `None`) : dictionnaire retourné par `extract.extract_coordinates(...)` ou chemin vers le fichier JSON / `.pkl` de coordonnées.
-- **`model`** (`str`, défaut : `"multistream"`) : clé du modèle dans `MODEL_REGISTRY` (`"multistream"`, `"multistream_paper"`, `"transformer"`, `"transformer_base"`, `"gru"`) ou chemin vers un fichier `.keras`.
+- **`model`** (`str`, défaut : `"multistream"`) : clé du modèle dans `MODEL_REGISTRY` (`"multistream_500"`, `"multistream_50"`, `"transformer_500"`, `"transformer_50"`, `"gru_500"`, `"gru_50"`, ainsi que les alias `"multistream"`, `"transformer"`, `"gru"`) ou chemin vers un fichier `.keras`.
 - **`classes_path`** (`Optional[str]`, défaut : `None`) : fichier JSON des classes (résolu automatiquement si `None`).
 - **`padding_frames`** (`int`, défaut : `5`) : nombre de frames de contexte ajoutées avant `start_frame` et après `end_frame` lors du découpage de `features_225`.
 - **`top_k`** (`int`, défaut : `3`) : nombre de prédictions les plus probables retournées par signe.
@@ -51,7 +51,7 @@ class SignPredictor:
     ) -> np.ndarray
 ```
 
-Adaptateur universel qui charge n'importe quel modèle Keras enregistré et convertit à la volée une liste de matrices `(T_i, 225)` vers le format requis par l'architecture.
+Adaptateur universel qui charge n'importe quel modèle Keras enregistré, convertit à la volée une liste de matrices `(T_i, 225)` vers le format requis par l'architecture et exécute l'inférence via un graphe TensorFlow compilé (`@tf.function(reduce_retracing=True)`) afin de réduire la latence par signe de **×3,5 à ×78** (environ 63 ms en Multi-Stream 500 et 8,4 ms en Transformer).
 
 ---
 

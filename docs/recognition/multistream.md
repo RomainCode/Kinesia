@@ -13,31 +13,17 @@ Chaque séquence est rééchantillonnée à 48 frames, puis divisée en 6 flux s
 
 ```mermaid
 flowchart TD
-    subgraph "Flux spatiaux (séquences de 48 frames -> LSTM)"
-        S1["Flux 1 : coordonnées du corps"]
-        S2["Flux 2 : coordonnées main droite"]
-        S3["Flux 3 : coordonnées main gauche"]
-        S4["Flux 4 : distances de Héron corps"]
-        S5["Flux 5 : distances de Héron main droite"]
-        S6["Flux 6 : distances de Héron main gauche"]
-    end
+    IN["Séquence 48 frames (Corps + 2 mains)"] --> SP["6 flux spatiaux (LSTM)<br/>3 coordonnées + 3 Héron"]
+    IN --> TP["6 flux temporels (MLP)<br/>6 descripteurs LDS"]
 
-    subgraph "Flux temporels (descripteurs LDS -> MLP)"
-        T1["Flux 7 : LDS coordonnées corps"]
-        T2["Flux 8 : LDS coordonnées main droite"]
-        T3["Flux 9 : LDS coordonnées main gauche"]
-        T4["Flux 10 : LDS distances corps"]
-        T5["Flux 11 : LDS distances main droite"]
-        T6["Flux 12 : LDS distances main gauche"]
-    end
+    SP --> VOTE["Moyenne des 12 Softmax"]
+    TP --> VOTE
 
-    S1 & S2 & S3 & S4 & S5 & S6 --> M1["Moyenne des 12 sorties Softmax"]
-    T1 & T2 & T3 & T4 & T5 & T6 --> M1
-    
-    S1 & S2 & S3 & S4 & S5 & S6 --> META["Méta-apprenant (concaténation 12x128 -> Dense)"]
-    T1 & T2 & T3 & T4 & T5 & T6 --> META
-    
-    M1 & META --> FUSION["Prédiction finale fusionnée"]
+    SP --> META["Méta-apprenant<br/>Concat 12×128 → Dense"]
+    TP --> META
+
+    VOTE --> OUT["Fusion 50 / 50"]
+    META --> OUT
 ```
 
 ---

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinesia — IMT Atlantique</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Three.js pour l'avatar 3D -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <!-- MediaPipe Holistic Web (traitement côté client) -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <a href="/" class="brand-link" title="Kinesia — Accueil">
+                <img src="images/logo.png" alt="IMT Atlantique" class="logo">
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-name">Kinesia</span>
+            </a>
+
+            <nav class="top-actions" aria-label="Navigation principale">
+                <a href="#presentation" class="nav-link">À propos</a>
+                <!-- TODO: remplacer href par l'URL réelle du dépôt GitHub -->
+                <a href="https://github.com/VOTRE-COMPTE/kinesia" class="nav-action-btn" target="_blank" rel="noopener noreferrer" title="Dépôt GitHub" aria-label="Ouvrir le dépôt GitHub">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+                    </svg>
+                    <span class="nav-action-label">GitHub</span>
+                </a>
+                <button id="openSettingsBtn" class="nav-action-btn" type="button" title="Paramètres" aria-label="Ouvrir les paramètres">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span class="nav-action-label">Paramètres</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Fenêtre Paramètres (2 colonnes : onglets à gauche, réglages à droite) -->
+    <div id="settingsModal" class="settings-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" aria-hidden="true">
+        <div class="settings-modal">
+            <aside class="settings-sidebar">
+                <div id="settingsModalTitle" class="settings-sidebar-title">Paramètres</div>
+                <nav class="settings-nav" role="tablist" aria-orientation="vertical">
+                    <button type="button" class="settings-nav-item active" data-tab="model" role="tab" aria-selected="true">Modèle de prédiction</button>
+                    <button type="button" class="settings-nav-item" data-tab="other" role="tab" aria-selected="false">Autre</button>
+                </nav>
+            </aside>
+
+            <div class="settings-content">
+                <button id="closeSettingsBtn" class="settings-close-btn" type="button" title="Fermer" aria-label="Fermer">&times;</button>
+
+                <!-- Onglet Modèle IA -->
+                <div id="settingsTabModel" class="settings-tab-pane active" role="tabpanel">
+                    <div id="modelOptionsList" class="model-radio-list">
+                        <div class="models-loading-placeholder">
+                            <span class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                            <span>Chargement des modèles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglet Autre -->
+                <div id="settingsTabOther" class="settings-tab-pane" role="tabpanel">
+                    <div class="other-settings-list">
+                        <label class="other-setting-row">
+                            <span>Synthèse vocale automatique</span>
+                            <input type="checkbox" id="settingsSpeechToggle" checked>
+                        </label>
+                        <div class="other-setting-row">
+                            <span>Buffer de reconnaissance</span>
+                            <button id="settingsResetBufferBtn" type="button" class="settings-action-btn">Réinitialiser</button>
+                        </div>
+                        <div class="other-setting-row">
+                            <span>Historique de discussion</span>
+                            <button id="settingsClearChatBtn" type="button" class="settings-action-btn">Effacer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-content-footer">
+                    <span id="settingsLoadingDots" class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="settingsStatusText" class="settings-status-text">Chargement</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-container">
+        <!-- Panneau gauche : Avatar 3D & Caméra -->
+        <section class="left-panel" aria-label="Avatar 3D et capture vidéo">
+            <div class="avatar-area" id="avatarContainer">
+                <!-- Le canvas Three.js est monté ici par avatar3d.js -->
+            </div>
+
+            <div id="stageLoadingOverlay" class="stage-loading-overlay" aria-live="polite">
+                <span class="loading-dots loading-dots-md" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span id="stageLoadingText" class="stage-loading-text">Initialisation de la reconnaissance</span>
+            </div>
+
+            <div class="camera-container">
+                <video id="videoElement" autoplay playsinline muted></video>
+                <div id="cameraPlaceholder" class="camera-placeholder">
+                    <span id="cameraLoadingDots" class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="camera-label" id="cameraLabel">Chargement caméra</span>
+                </div>
+
+                <button id="switchCameraBtn" class="switch-camera-btn" type="button" title="Changer de caméra" aria-label="Changer de caméra">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 2v6h-6"></path>
+                        <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+                        <path d="M3 22v-6h6"></path>
+                        <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sign-area">
+                <div class="sign-status-group">
+                    <span id="signStatusDot" class="status-dot loading" aria-hidden="true"></span>
+                    <span id="signStatusText">Initialisation de la détection</span>
+                    <span id="signStatusDots" class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                </div>
+                <button id="activeModelShortcut" class="active-model-btn" type="button" title="Changer de modèle">
+                    —
+                </button>
+            </div>
+        </section>
+
+        <!-- Panneau droit : Discussion -->
+        <section class="right-panel" aria-label="Discussion et saisie de texte">
+            <div class="chat-header">
+                <h1 class="chat-header-title">Discussion</h1>
+                <button id="clearChatBtn" class="chat-clear-btn" type="button" title="Effacer la discussion">Effacer</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div id="chatEmptyState" class="chat-empty-state">
+                    <span id="chatLoadingDots" class="loading-dots loading-dots-md" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <p id="chatEmptyText">Préparation de la reconnaissance en cours, merci de patienter quelques secondes.</p>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Écrire un message…" autocomplete="off">
+
+                <button id="audioBtn" class="audio-btn" type="button" title="Couper ou réactiver la synthèse vocale" aria-label="Synthèse vocale" aria-pressed="true">
+                    <svg class="icon-sound-on" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg class="icon-sound-off" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+
+                <button id="submitBtn" class="send-icon-btn" type="button" title="Envoyer" aria-label="Envoyer le message">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Présentation générale du projet -->
+    <section id="presentation" class="project-presentation" aria-labelledby="presentationHeading">
+        <div class="presentation-inner">
+            <div class="presentation-heading-col">
+                <h2 id="presentationHeading" class="presentation-title">À propos du projet</h2>
+                <p class="presentation-meta">IMT Atlantique · Traduction bidirectionnelle en langue des signes</p>
+            </div>
+
+            <div class="presentation-body">
+                <p>
+                    <strong>Kinesia</strong> est un projet réalisé à <strong>IMT Atlantique</strong> autour de la
+                    traduction entre la langue des signes et le français. Il a été pensé pour fonctionner directement
+                    dans un navigateur web avec une simple caméra, sans capteur spécifique ni installation préalable.
+                </p>
+
+                <p>
+                    L'application couvre les deux sens de communication. Lorsque vous signez face à votre écran, les
+                    mouvements des mains et du haut du corps sont détectés en temps réel et transcrits sous forme de
+                    messages dans la discussion, avec une lecture vocale activable ou non. Dans l'autre sens, chaque
+                    message saisi dans le champ texte déclenche les animations correspondantes sur l'avatar 3D.
+                </p>
+
+                <p>
+                    Le repérage vidéo s'effectue localement sur votre appareil : le flux de la caméra n'est pas
+                    enregistré. Les paramètres permettent par ailleurs de changer de modèle de reconnaissance selon le
+                    vocabulaire souhaité, de 50 à 500 signes, en affichant les performances mesurées de chacun. Pour le moment l'application reconnaît très partiellement la LSFB. 
+                </p>
+
+                <p>
+                    Distribué en logiciel libre, Kinesia s'enrichit progressivement de nouveaux mots et de nouvelles
+                    animations afin de rester simple à prendre en main et facile à faire évoluer.
+                    Le code source et la documentation sont accessibles sur le
+                    <!-- TODO: remplacer href par l'URL réelle du dépôt GitHub -->
+                    <a href="https://github.com/VOTRE-COMPTE/kinesia" class="inline-link" target="_blank" rel="noopener noreferrer">dépôt GitHub du projet</a>.
+                </p>
+
+                <div class="presentation-credits">
+                    <span class="credits-label">Auteurs</span>
+                    <p class="credits-names">
+                        Pierre Bernard, Swann Bigot, Camille Dussech, Marie Caillaud, Romain Cortale, Abdessamad Houaf, Quentin Le Prince.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page & Licence GNU GPL v3.0 -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong>Kinesia</strong> — IMT Atlantique ·
+                <!-- TODO: remplacer href par l'URL réelle du dépôt GitHub -->
+                <a href="https://github.com/VOTRE-COMPTE/kinesia" target="_blank" rel="noopener noreferrer">Code source (GitHub)</a>
+            </div>
+            <div class="footer-license">
+                Distribué sous licence
+                <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">
+                    GNU General Public License v3.0 (GPL-3.0)
+                </a>
+                — Logiciel libre, fourni sans garantie.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="avatar3d.js"></script>
+</body>
+</html>

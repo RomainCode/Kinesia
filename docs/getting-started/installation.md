@@ -1,6 +1,6 @@
 # Installation et prérequis
 
-Ce guide détaille l'environnement requis, l'installation des dépendances Python et les fichiers nécessaires au fonctionnement de **LSF-prog**.
+Ce guide détaille l'environnement requis, l'installation des dépendances Python et les fichiers nécessaires au fonctionnement de **Kinesia**.
 
 ---
 
@@ -44,7 +44,7 @@ pip install mkdocs mkdocs-material
 Assurez-vous que le fichier `holistic_landmarker.task` est présent à la racine du projet :
 
 ```text
-LSF-prog/
+Kinesia/
 ├── holistic_landmarker.task   # Modèle MediaPipe Holistic
 ├── extract.py                 # Extraction géométrique 3D
 ├── segment.py                 # Segmentation temporelle

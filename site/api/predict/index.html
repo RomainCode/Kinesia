@@ -6,10 +6,10 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation complète de l'architecture API en couches : Extraction géométrique (extract.py), Segmentation temporelle (segment.py), Reconnaissance multi-modèles (predict.py), Entraînement (train.py) et Calibration (tune.py)">
+        <meta name="description" content="Documentation complète du projet Kinesia (algorithme de reconnaissance en Langue des Signes).">
       
       
-        <meta name="author" content="Romain / LSF-prog Team">
+        <meta name="author" content="Pierre Bernard, Swann Bigot, Camille Dussech, Marie Caillaud, Romain Cortale, Abdessamad Houaf, Quentin Le Prince.">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>predict.py - LSF-prog - IA pour la Langue des Signes</title>
+        <title>predict.py - Kinesia</title>
       
     
     
@@ -52,6 +52,8 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="En-tête">
-    <a href="../.." title="LSF-prog - IA pour la Langue des Signes" class="md-header__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="../.." title="Kinesia" class="md-header__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -106,7 +108,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            LSF-prog - IA pour la Langue des Signes
+            Kinesia
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -390,13 +392,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="LSF-prog - IA pour la Langue des Signes" class="md-nav__button md-logo" aria-label="LSF-prog - IA pour la Langue des Signes" data-md-component="logo">
+    <a href="../.." title="Kinesia" class="md-nav__button md-logo" aria-label="Kinesia" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    LSF-prog - IA pour la Langue des Signes
+    Kinesia
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -1209,7 +1211,7 @@
   <span class="md-ellipsis">
     
   
-    Convertisseurs et scripts
+    Scripts utilitaires
   
 
     
@@ -1722,7 +1724,7 @@
 <ul>
 <li><strong><code>segmentation_source</code></strong> (<code>Union[Dict[str, Any], str]</code>) : dictionnaire retourné par <code>segment.segment_video(...)</code>, chemin vers un JSON de segmentation ou chemin vers une vidéo.</li>
 <li><strong><code>coordinates_source</code></strong> (<code>Optional[Union[Dict[str, Any], str]]</code>, défaut : <code>None</code>) : dictionnaire retourné par <code>extract.extract_coordinates(...)</code> ou chemin vers le fichier JSON / <code>.pkl</code> de coordonnées.</li>
-<li><strong><code>model</code></strong> (<code>str</code>, défaut : <code>"multistream"</code>) : clé du modèle dans <code>MODEL_REGISTRY</code> (<code>"multistream"</code>, <code>"multistream_paper"</code>, <code>"transformer"</code>, <code>"transformer_base"</code>, <code>"gru"</code>) ou chemin vers un fichier <code>.keras</code>.</li>
+<li><strong><code>model</code></strong> (<code>str</code>, défaut : <code>"multistream"</code>) : clé du modèle dans <code>MODEL_REGISTRY</code> (<code>"multistream_500"</code>, <code>"multistream_50"</code>, <code>"transformer_500"</code>, <code>"transformer_50"</code>, <code>"gru_500"</code>, <code>"gru_50"</code>, ainsi que les alias <code>"multistream"</code>, <code>"transformer"</code>, <code>"gru"</code>) ou chemin vers un fichier <code>.keras</code>.</li>
 <li><strong><code>classes_path</code></strong> (<code>Optional[str]</code>, défaut : <code>None</code>) : fichier JSON des classes (résolu automatiquement si <code>None</code>).</li>
 <li><strong><code>padding_frames</code></strong> (<code>int</code>, défaut : <code>5</code>) : nombre de frames de contexte ajoutées avant <code>start_frame</code> et après <code>end_frame</code> lors du découpage de <code>features_225</code>.</li>
 <li><strong><code>top_k</code></strong> (<code>int</code>, défaut : <code>3</code>) : nombre de prédictions les plus probables retournées par signe.</li>
@@ -1745,7 +1747,7 @@
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">16</span>
 </span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
 </span></code></pre></div>
-<p>Adaptateur universel qui charge n'importe quel modèle Keras enregistré et convertit à la volée une liste de matrices <code>(T_i, 225)</code> vers le format requis par l'architecture.</p>
+<p>Adaptateur universel qui charge n'importe quel modèle Keras enregistré, convertit à la volée une liste de matrices <code>(T_i, 225)</code> vers le format requis par l'architecture et exécute l'inférence via un graphe TensorFlow compilé (<code>@tf.function(reduce_retracing=True)</code>) afin de réduire la latence par signe de <strong>×3,5 à ×78</strong> (environ 63 ms en Multi-Stream 500 et 8,4 ms en Transformer).</p>
 <hr />
 <h2 id="list_available_models"><code>list_available_models</code></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">list_available_models</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span>

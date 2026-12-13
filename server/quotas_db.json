@@ -1,0 +1,447 @@
+{
+  "updated_at": "2026-12-13T19:53:29.679899",
+  "users": {
+    "1eadf946-0f89-4b82-8f74-3b15dad07df3": {
+      "uuid": "1eadf946-0f89-4b82-8f74-3b15dad07df3",
+      "created_at": "2026-11-30T08:40:06.456155",
+      "services_usage_today": {
+        "init_session": {
+          "calls": 0,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 0,
+          "credits": 0
+        },
+        "get_pose": {
+          "calls": 0,
+          "credits": 0
+        },
+        "stream_landmarks": {
+          "calls": 0,
+          "credits": 0
+        },
+        "inference_sign": {
+          "calls": 0,
+          "credits": 0
+        }
+      },
+      "total_lifetime_calls": 3,
+      "total_lifetime_credits": 10,
+      "current_date": "2026-12-13",
+      "calls_today": 0,
+      "credits_today": 0
+    },
+    "4acf9d94-d275-4c9e-bdec-37b91bbc3dba": {
+      "uuid": "4acf9d94-d275-4c9e-bdec-37b91bbc3dba",
+      "created_at": "2026-12-03T08:33:11.059733",
+      "services_usage_today": {
+        "init_session": {
+          "calls": 1,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 0,
+          "credits": 0
+        },
+        "get_pose": {
+          "calls": 2,
+          "credits": 4
+        },
+        "stream_landmarks": {
+          "calls": 0,
+          "credits": 0
+        },
+        "inference_sign": {
+          "calls": 0,
+          "credits": 0
+        }
+      },
+      "total_lifetime_calls": 620,
+      "total_lifetime_credits": 1408,
+      "current_date": "2026-12-13",
+      "calls_today": 3,
+      "credits_today": 4,
+      "services_usage_lifetime": {
+        "init_session": {
+          "calls": 1,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 0,
+          "credits": 0
+        },
+        "get_pose": {
+          "calls": 2,
+          "credits": 4
+        },
+        "stream_landmarks": {
+          "calls": 0,
+          "credits": 0
+        },
+        "inference_sign": {
+          "calls": 0,
+          "credits": 0
+        }
+      },
+      "last_activity_at": "2026-12-13T19:42:30.762952"
+    },
+    "c8d04402-4e8a-4294-97ff-9d1fc40e054c": {
+      "uuid": "c8d04402-4e8a-4294-97ff-9d1fc40e054c",
+      "created_at": "2026-12-03T09:36:32.589455",
+      "services_usage_today": {
+        "init_session": {
+          "calls": 28,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 2,
+          "credits": 2
+        },
+        "get_pose": {
+          "calls": 9,
+          "credits": 18
+        },
+        "stream_landmarks": {
+          "calls": 3394,
+          "credits": 6788
+        },
+        "inference_sign": {
+          "calls": 388,
+          "credits": 1164
+        }
+      },
+      "total_lifetime_calls": 4563,
+      "total_lifetime_credits": 9523,
+      "credits_today": 7972,
+      "current_date": "2026-12-13",
+      "calls_today": 3821,
+      "services_usage_lifetime": {
+        "init_session": {
+          "calls": 28,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 2,
+          "credits": 2
+        },
+        "get_pose": {
+          "calls": 9,
+          "credits": 18
+        },
+        "stream_landmarks": {
+          "calls": 3394,
+          "credits": 6788
+        },
+        "inference_sign": {
+          "calls": 388,
+          "credits": 1164
+        }
+      },
+      "last_activity_at": "2026-12-13T19:53:29.679877"
+    },
+    "test-avatar": {
+      "uuid": "test-avatar",
+      "created_at": "2026-12-03T09:42:42.488158",
+      "services_usage_today": {
+        "init_session": {
+          "calls": 0,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 0,
+          "credits": 0
+        },
+        "get_pose": {
+          "calls": 0,
+          "credits": 0
+        },
+        "stream_landmarks": {
+          "calls": 0,
+          "credits": 0
+        },
+        "inference_sign": {
+          "calls": 0,
+          "credits": 0
+        }
+      },
+      "total_lifetime_calls": 3,
+      "total_lifetime_credits": 6,
+      "current_date": "2026-12-13",
+      "calls_today": 0,
+      "credits_today": 0
+    },
+    "test_idle_1": {
+      "uuid": "test_idle_1",
+      "created_at": "2026-12-13T15:16:53.346546",
+      "last_activity_at": "2026-12-13T15:17:27.782155",
+      "current_date": "2026-12-13",
+      "calls_today": 60,
+      "credits_today": 120,
+      "services_usage_today": {
+        "init_session": {
+          "calls": 0,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 0,
+          "credits": 0
+        },
+        "get_pose": {
+          "calls": 0,
+          "credits": 0
+        },
+        "stream_landmarks": {
+          "calls": 60,
+          "credits": 120
+        },
+        "inference_sign": {
+          "calls": 0,
+          "credits": 0
+        }
+      },
+      "services_usage_lifetime": {
+        "init_session": {
+          "calls": 0,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 0,
+          "credits": 0
+        },
+        "get_pose": {
+          "calls": 0,
+          "credits": 0
+        },
+        "stream_landmarks": {
+          "calls": 60,
+          "credits": 120
+        },
+        "inference_sign": {
+          "calls": 0,
+          "credits": 0
+        }
+      },
+      "total_lifetime_calls": 60,
+      "total_lifetime_credits": 120
+    },
+    "test_idle_2": {
+      "uuid": "test_idle_2",
+      "created_at": "2026-12-13T15:16:53.587926",
+      "last_activity_at": "2026-12-13T15:17:27.895297",
+      "current_date": "2026-12-13",
+      "calls_today": 40,
+      "credits_today": 80,
+      "services_usage_today": {
+        "init_session": {
+          "calls": 0,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 0,
+          "credits": 0
+        },
+        "get_pose": {
+          "calls": 0,
+          "credits": 0
+        },
+        "stream_landmarks": {
+          "calls": 40,
+          "credits": 80
+        },
+        "inference_sign": {
+          "calls": 0,
+          "credits": 0
+        }
+      },
+      "services_usage_lifetime": {
+        "init_session": {
+          "calls": 0,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 0,
+          "credits": 0
+        },
+        "get_pose": {
+          "calls": 0,
+          "credits": 0
+        },
+        "stream_landmarks": {
+          "calls": 40,
+          "credits": 80
+        },
+        "inference_sign": {
+          "calls": 0,
+          "credits": 0
+        }
+      },
+      "total_lifetime_calls": 40,
+      "total_lifetime_credits": 80
+    },
+    "test_real_sign": {
+      "uuid": "test_real_sign",
+      "created_at": "2026-12-13T15:16:53.714547",
+      "last_activity_at": "2026-12-13T15:17:27.987091",
+      "current_date": "2026-12-13",
+      "calls_today": 35,
+      "credits_today": 73,
+      "services_usage_today": {
+        "init_session": {
+          "calls": 0,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 0,
+          "credits": 0
+        },
+        "get_pose": {
+          "calls": 0,
+          "credits": 0
+        },
+        "stream_landmarks": {
+          "calls": 32,
+          "credits": 64
+        },
+        "inference_sign": {
+          "calls": 3,
+          "credits": 9
+        }
+      },
+      "services_usage_lifetime": {
+        "init_session": {
+          "calls": 0,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 0,
+          "credits": 0
+        },
+        "get_pose": {
+          "calls": 0,
+          "credits": 0
+        },
+        "stream_landmarks": {
+          "calls": 32,
+          "credits": 64
+        },
+        "inference_sign": {
+          "calls": 3,
+          "credits": 9
+        }
+      },
+      "total_lifetime_calls": 35,
+      "total_lifetime_credits": 73
+    },
+    "f9c47d62-45d2-4bee-a948-aa72688e861a": {
+      "uuid": "f9c47d62-45d2-4bee-a948-aa72688e861a",
+      "created_at": "2026-12-13T18:32:39.213912",
+      "last_activity_at": "2026-12-13T18:32:39.215577",
+      "current_date": "2026-12-13",
+      "calls_today": 1,
+      "credits_today": 2,
+      "services_usage_today": {
+        "init_session": {
+          "calls": 0,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 0,
+          "credits": 0
+        },
+        "get_pose": {
+          "calls": 1,
+          "credits": 2
+        },
+        "stream_landmarks": {
+          "calls": 0,
+          "credits": 0
+        },
+        "inference_sign": {
+          "calls": 0,
+          "credits": 0
+        }
+      },
+      "services_usage_lifetime": {
+        "init_session": {
+          "calls": 0,
+          "credits": 0
+        },
+        "status": {
+          "calls": 0,
+          "credits": 0
+        },
+        "reset": {
+          "calls": 0,
+          "credits": 0
+        },
+        "get_pose": {
+          "calls": 1,
+          "credits": 2
+        },
+        "stream_landmarks": {
+          "calls": 0,
+          "credits": 0
+        },
+        "inference_sign": {
+          "calls": 0,
+          "credits": 0
+        }
+      },
+      "total_lifetime_calls": 1,
+      "total_lifetime_credits": 2
+    }
+  }
+}

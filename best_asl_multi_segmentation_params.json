@@ -1,0 +1,94 @@
+{
+  "optimization_mode": "continuous_bounded_differential_evolution_and_powell",
+  "dimensions": 10,
+  "parameter_bounds": {
+    "min_sign_sec": [
+      0.15,
+      0.55
+    ],
+    "prominence": [
+      0.04,
+      0.45
+    ],
+    "velocity_thresh": [
+      0.25,
+      1.1
+    ],
+    "signing_space_margin": [
+      0.05,
+      0.38
+    ],
+    "gap_max_sec": [
+      0.1,
+      0.55
+    ],
+    "valley_rel_depth": [
+      0.15,
+      0.65
+    ],
+    "min_peak_thresh": [
+      0.1,
+      0.65
+    ],
+    "min_split_ratio": [
+      1.2,
+      2.2
+    ],
+    "epenthesis_trim_ratio": [
+      0.0,
+      0.45
+    ],
+    "curvature_weight": [
+      0.0,
+      0.5
+    ]
+  },
+  "total_evaluations": 361,
+  "training_videos_count": 2,
+  "training_videos": [
+    "boston-la.mp4",
+    "siblings_1066_small_0.mp4"
+  ],
+  "total_gt_signs": 1233,
+  "global_macro_score": 0.7177,
+  "macro_metrics": {
+    "macro_f1": 0.9437,
+    "macro_iou": 0.3528,
+    "macro_count_accuracy": 0.9954,
+    "total_predicted_signs": 1241,
+    "total_gt_signs": 1233
+  },
+  "per_video_breakdown": [
+    {
+      "video": "boston-la.mp4",
+      "f1": 0.9354,
+      "mean_iou": 0.3534,
+      "count_accuracy": 0.9909,
+      "predicted_count": 883,
+      "gt_count": 875,
+      "score": 0.7137
+    },
+    {
+      "video": "siblings_1066_small_0.mp4",
+      "f1": 0.952,
+      "mean_iou": 0.3522,
+      "count_accuracy": 1.0,
+      "predicted_count": 358,
+      "gt_count": 358,
+      "score": 0.7217
+    }
+  ],
+  "best_parameters": {
+    "min_sign_sec": 0.3032,
+    "prominence": 0.0616,
+    "velocity_thresh": 0.4784,
+    "signing_space_margin": 0.176,
+    "gap_max_sec": 0.2941,
+    "valley_rel_depth": 0.496,
+    "min_peak_thresh": 0.2372,
+    "min_split_ratio": 1.6121,
+    "epenthesis_trim_ratio": 0.2542,
+    "curvature_weight": 0.3956,
+    "enable_sub_split": true
+  }
+}

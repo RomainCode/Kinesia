@@ -9,17 +9,12 @@ Elle constitue une alternative légère, rapide à entraîner et très stable su
 ## 1. Schéma de l'architecture Bi-GRU
 
 ```mermaid
-flowchart TD
-    IN["Séquence squelettique (T x 225)"] --> MASK["Couche Masking (ignore les frames nulles 0.0)"]
-    MASK --> GRU1["Bidirectional GRU 1 (128 unités -> 256 dims) + LayerNorm"]
-    
-    GRU1 --> GRU2["Bidirectional GRU 2 (128 unités -> 256 dims) + LayerNorm"]
-    GRU2 --> RES["Connexion résiduelle (Add GRU1 + GRU2)"]
-    
-    RES --> GRU3["Bidirectional GRU 3 (64 unités -> 128 dims) + LayerNorm"]
-    GRU3 --> ATT["TemporalAttention (pondération apprise des instants clés)"]
-    
-    ATT --> MLP["Tête de classification Dense (256 -> 128) + Softmax"]
+flowchart LR
+    IN["Entrée<br/>(T × 225)"] --> M["Masking"]
+    M --> G1["Bi-GRU 1 & 2<br/>(résiduel)"]
+    G1 --> G3["Bi-GRU 3<br/>(128 dims)"]
+    G3 --> ATT["Temporal<br/>Attention"]
+    ATT --> OUT["Dense +<br/>Softmax"]
 ```
 
 ---

@@ -9,19 +9,11 @@ Contrairement aux réseaux récurrents (LSTM ou GRU), elle met en relation simul
 ## 1. Schéma de l'architecture
 
 ```mermaid
-flowchart TD
-    IN["Séquence squelettique (T x 225)"] --> PROJ["Projection linéaire Dense (128 dims)"]
-    PROJ --> PE["PositionalEmbedding (encodage de la position temporelle)"]
-    
-    subgraph "Bloc Transformer (empilé N fois)"
-        PE --> MHA["MultiHeadAttention (4 têtes, masque de padding)"]
-        MHA --> ADD1["Connexion résiduelle + LayerNormalization"]
-        ADD1 --> FFN["Réseau Feed-Forward (ReLU + Dropout 0.2)"]
-        FFN --> ADD2["Connexion résiduelle + LayerNormalization"]
-    end
-    
-    ADD2 --> POOL["MaskedAveragePooling (moyenne sur les frames non nulles)"]
-    POOL --> DENSE["Dropout (0.3) + couche Dense Softmax"]
+flowchart LR
+    IN["Entrée<br/>(T × 225)"] --> P["Dense 128 +<br/>PositionalEmb"]
+    P --> B["3× Bloc Transformer<br/>(MHA + FFN)"]
+    B --> POOL["Masked Avg<br/>Pooling"]
+    POOL --> OUT["Dense +<br/>Softmax"]
 ```
 
 ---
