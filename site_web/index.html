@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interface IMT Atlantique</title>
+    <!-- Chemin corrigé (fichier à la racine) -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- INTÉGRATION THREE.JS -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+</head>
+
+<body>
+
+    <header class="top-bar">
+        <div class="logo-container">
+            <a href="index.html" title="Retour à la page principale">
+                <!-- Chemin de l'image corrigé -->
+                <img src="images/logo.png" alt="Logo" class="logo">
+            </a>
+        </div>
+        
+        <div class="user-actions">
+            <button class="btn-connexion">connexion</button>
+            
+            <div class="profile-wrapper">
+                <button id="profileBtn" class="profile-btn" title="Profil">
+                    <!-- Chemin de l'image corrigé -->
+                    <img src="images/profil.png" alt="Profile Icon" class="profile-img">
+                </button>
+
+                <div id="profileDropdown" class="profile-dropdown">
+                    <a href="profil.html" class="dropdown-item">Mon profil</a>
+                    <a href="QuiSommesNous.html" class="dropdown-item">Qui sommes nous?</a>
+                    <a href="deconnexion.html" class="dropdown-item">Déconnexion</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Panneau de gauche (Avatar et Caméra) -->
+        <section class="left-panel">
+            <div class="avatar-area" id="avatarContainer">
+                <!-- Le canvas 3D viendra se créer ici -->
+            </div>
+            
+            <!-- Conteneur vidéo -->
+            <div class="camera-container">
+                <video id="videoElement" autoplay playsinline></video>
+                <span class="camera-label" id="cameraLabel">retour caméra</span>
+                
+                <button id="switchCameraBtn" class="switch-camera-btn" title="Changer de caméra">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 2v6h-6"></path>
+                        <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+                        <path d="M3 22v-6h6"></path>
+                        <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sign-area">
+                <span>veuillez signer ici</span>
+            </div>
+        </section>
+
+        <!-- Panneau de droite (Chat) -->
+        <section class="right-panel">
+            <div class="chat-messages" id="chatMessages">
+                <!-- Les messages générés dynamiquement apparaîtront ici -->
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="veuillez saisir votre texte ici">
+                
+                <button id="audioBtn" class="audio-btn" title="Muter / Démuter">
+                    <!-- Chemin de l'image corrigé -->
+                    <img src="images/son.png" alt="Son">
+                </button>
+                
+                <button id="submitBtn" class="send-icon-btn" title="Envoyer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chemins des scripts corrigés (fichiers à la racine) -->
+    <script src="script.js"></script>
+    <script type="module" src="avatar3d.js"></script>
+</body>
+</html>
