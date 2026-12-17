@@ -1,172 +1,162 @@
-# Traduction LSF
+# Kinesia — Traduction bidirectionnelle en Langue des Signes
 
-Pipeline de vision par ordinateur en temps réel pour l'extraction, la visualisation, la normalisation spatiale et l'enregistrement de squelettes 3D (haut du corps, mains, repères faciaux et expressions) dédiés à la reconnaissance de la **Langue des Signes Française (LSF)**.
+**Kinesia** est une boîte à outils Python et une application web temps réel dédiées à la traduction bidirectionnelle entre la **Langue des Signes** (LSF / LSFB / ASL) et le **français**, développée à **IMT Atlantique**.
 
----
-
-## Fonctionnalités
-
-* **Détection holistique asynchrone (`SkeletonDetector`) :** Utilise `MediaPipe HolisticLandmarker` en mode `LIVE_STREAM` (non bloquant) cadencé à **25 FPS** pour extraire simultanément la posture, les mains et le visage.
-* **Sélection de repères pertinents pour la LSF :** Conserve le haut du corps, les 21 articulations par main, les contours expressifs du visage (yeux, sourcils, nez, bouche) ainsi que **16 *blendshapes*** (expressions faciales essentielles à la grammaire de la LSF).
-* **Normalisation spatiale (`SkeletonNormalizer`) :** Rend les coordonnées invariantes à la position du signeur dans le cadre et à sa distance par rapport à la caméra :
-  * **Translation :** Centrage de tous les points 3D autour du cou (`neck`, origine $(0, 0, 0)$).
-  * **Mise à l'échelle :** Division par la distance inter-épaules ($\Vert{}\vec{P}_{\text{épaule\_G}} - \vec{P}_{\text{épaule\_D}}\Vert{}_2$).
-  * **Gestion des occultations :** Les parties non détectées restent à `[0.0, 0.0, 0.0]` sans fausser la normalisation, et les *blendshapes* (déjà invariants d'échelle) sont conservés tels quels.
-* **Outils de constitution de dataset & visualisation :**
-  * Affichage en temps réel du squelette 2D superposé à l'image (corps en bleu/vert, main gauche en orange, main droite en magenta, visage en jaune).
-  * Extraction automatisée depuis des vidéos existantes (`.mp4`, `.avi`, etc.) avec rééchantillonnage temporel à **25 FPS**.
-  * Capture interactive via webcam avec déclenchement manuel de l'enregistrement et export structuré au format **JSON**.
-* **Vectorisation prête pour le Machine Learning :** Convertit chaque image traitée en un vecteur 1D `float32` de **271 caractéristiques**.
+> **Documentation en ligne :** **[https://romaincode.github.io/Kinesia/](https://romaincode.github.io/Kinesia/)**
+>
+> **Accès rapide :**
+> [Installation](https://romaincode.github.io/Kinesia/getting-started/installation/) · [Prise en main rapide](https://romaincode.github.io/Kinesia/getting-started/quickstart/) · [API Serveur Flask](https://romaincode.github.io/Kinesia/api/server/) · [API Inférence](https://romaincode.github.io/Kinesia/api/predict/) · [Manuel complet HTML](docs/manuel_complet.html)
 
 ---
 
-## Architecture du projet
+## Présentation du projet
+
+Kinesia couvre les deux sens de communication, directement depuis un navigateur équipé d'une simple webcam ou via des modules Python indépendants :
+
+- **Signes → Texte & Voix :** extraction squelettique 3D (**MediaPipe Holistic**, 225 dimensions normalisées), segmentation temporelle automatique des gestes (SLBD) et reconnaissance par réseaux profonds interchangeables (**Multi-Stream 12 flux**, **Transformer Pro**, **Bi-GRU Attention**, vocabulaires de 50 à 500 signes).
+- **Texte → Avatar 3D :** saisie d'un message dans la discussion pour enchaîner les animations de l'avatar **Three.js** à partir des modèles `.glb` centralisés dans `server/poses/`.
+- **Architecture modulaire sans découpe vidéo :** chaque brique communique directement en mémoire (`dict`) ou par fichiers `.json`, sans générer de clips `.mp4` intermédiaires.
+
+```mermaid
+flowchart LR
+    V["Vidéo / Webcam"] --> E["1. extract.py<br/>Squelette 3D (225D)"]
+    E --> S["2. segment.py<br/>Segmentation SLBD"]
+    S --> P["3. predict.py<br/>Modèles IA (50-500 mots)"]
+    P --> OUT["Mots Top-K & Voix"]
+
+    TU["tune.py<br/>Calibration"] -.-> S
+    TR["train.py<br/>Entraînement"] -.-> P
+    P <--> WEB["server/app.py<br/>Interface Web & Avatar 3D"]
+```
+
+---
+
+## Premiers pas
+
+### 1. Prérequis & installation
+
+- **Python 3.10 à 3.14** (Windows, Linux ou macOS)
+- Une webcam pour l'interface temps réel (optionnel pour l'utilisation hors ligne sur vidéos)
+
+```bash
+# Cloner le dépôt
+git clone https://gitlab-df.imt-atlantique.fr/r25corta/traduction-lsf.git
+cd traduction-lsf
+
+# Créer et activer un environnement virtuel
+python -m venv venv
+# Windows :
+venv\Scripts\activate
+# Linux / macOS :
+source venv/bin/activate
+
+# Installer les dépendances
+pip install tensorflow>=2.15.0 mediapipe>=0.10.14
+pip install opencv-python numpy scipy pandas scikit-learn matplotlib flask
+pip install mkdocs mkdocs-material
+```
+
+Vérifiez que les modèles `.keras` (placés dans `test_LSFB/`) sont bien détectés :
+
+```bash
+python predict.py --list_models
+```
+
+> Les modèles MediaPipe (`holistic_landmarker.task`) sont requis à la racine pour `extract.py`. Si nécessaire, consultez le [guide d'installation détaillé](https://romaincode.github.io/Kinesia/getting-started/installation/).
+
+### 2. Lancer l'application web temps réel
+
+```bash
+python server/app.py
+```
+
+Ouvrez ensuite **[http://127.0.0.1:5000](http://127.0.0.1:5000)** dans votre navigateur :
+- **Panneau gauche :** webcam avec MediaPipe Holistic côté client et avatar 3D Three.js.
+- **Panneau droit :** discussion temps réel (mots reconnus + synthèse vocale) et saisie texte pour animer l'avatar.
+- **Paramètres :** changement de modèle IA à la volée (50 à 500 mots), synthèse vocale, activation/désactivation de la détection de mouvement côté navigateur (ou flux continu vers le serveur).
+
+### 3. Utiliser le pipeline en ligne de commande ou en Python
+
+**En ligne de commande :**
+```bash
+# 1. Extraire les coordonnées 3D (225 dimensions)
+python extract.py ma_video.mp4 -o coords.json
+
+# 2. Segmenter les signes
+python segment.py coords.json -o segments.json
+
+# 3. Reconnaître les signes (multistream_500, multistream_50, transformer_500, gru_50, etc.)
+python predict.py segments.json --coords coords.json --model multistream_500 -o predictions.json
+```
+
+**En Python (100 % en mémoire) :**
+```python
+import extract
+import segment
+import predict
+
+coords = extract.extract_coordinates("ma_video.mp4")
+seg = segment.segment_video(coords)
+preds = predict.predict_signs(seg, coords, model="multistream_500", top_k=3)
+
+for item in preds["predictions"]:
+    top1 = item["top_predictions"][0]
+    print(f"#{item['sign_id']} [{item['start_time']}s -> {item['end_time']}s] : {top1['sign']} ({top1['confidence_pct']}%)")
+```
+
+---
+
+## Documentation complète
+
+Toute la documentation technique (théorie, architectures, benchmarks, formats de données et références API) est publiée en ligne sur **[https://romaincode.github.io/Kinesia/](https://romaincode.github.io/Kinesia/)**.
+
+### Consulter la documentation
+
+- **En ligne (recommandé) :** **[https://romaincode.github.io/Kinesia/](https://romaincode.github.io/Kinesia/)**
+- **En local via MkDocs :**
+  ```bash
+  python -m mkdocs serve
+  ```
+  Puis ouvrez **[http://127.0.0.1:8000](http://127.0.0.1:8000)**.
+- **Directement hors ligne :** ouvrez [`docs/manuel_complet.html`](docs/manuel_complet.html) ou le site généré [`site/index.html`](site/index.html) dans votre navigateur.
+
+### Sommaire rapide
+
+| Section | Liens (en ligne) |
+| :--- | :--- |
+| **Démarrage** | [Installation et prérequis](https://romaincode.github.io/Kinesia/getting-started/installation/) · [Prise en main rapide](https://romaincode.github.io/Kinesia/getting-started/quickstart/) |
+| **Pipeline & Algorithmes** | [Extraction (`extract.py`)](https://romaincode.github.io/Kinesia/segmentation/engine/) · [Segmentation SLBD](https://romaincode.github.io/Kinesia/segmentation/overview/) · [Calibration (`tune.py`)](https://romaincode.github.io/Kinesia/segmentation/tuning/) |
+| **Modèles & Entraînement** | [Vue d'ensemble des modèles](https://romaincode.github.io/Kinesia/recognition/models_overview/) · [Entraînement (`train.py`)](https://romaincode.github.io/Kinesia/recognition/training/) · [Inférence (`predict.py`)](https://romaincode.github.io/Kinesia/inference/pipeline/) |
+| **Références API** | [`server/app.py`](https://romaincode.github.io/Kinesia/api/server/) · [`extract.py`](https://romaincode.github.io/Kinesia/api/extract/) · [`segment.py`](https://romaincode.github.io/Kinesia/api/segment/) · [`predict.py`](https://romaincode.github.io/Kinesia/api/predict/) · [`train.py`](https://romaincode.github.io/Kinesia/api/train/) · [`tune.py`](https://romaincode.github.io/Kinesia/api/tune/) |
+| **Outils** | [Scripts utilitaires (`replay_media.py`)](https://romaincode.github.io/Kinesia/tools/converters/) · [Visualiseurs web](https://romaincode.github.io/Kinesia/tools/web_visualizers/) |
+
+---
+
+## Structure du dépôt
 
 ```text
 traduction-lsf/
-├── models/
-│   └── holistic_landmarker.task   # Modèle pré-entraîné Google MediaPipe
-├── skeleton_detector.py           # Détection MediaPipe et vectorisation (271D)
-├── skeleton_normalizer.py         # Centrage sur le cou et mise à l'échelle inter-épaules
-├── test_video.py               # Extraction de landmarks depuis une vidéo locale (.mp4)
-├── test_webcam.py               # Enregistrement interactif d'un dataset via webcam
-└── README.md
+├── extract.py                 # Extraction squelettique 3D MediaPipe Holistic (225D)
+├── segment.py                 # Segmentation temporelle des signes (SLBD)
+├── predict.py                 # Inférence batch / temps réel multi-modèles
+├── train.py                   # Entraînement et augmentation 3D (Multi-Stream, Transformer, Bi-GRU)
+├── tune.py                    # Évaluation et calibration multi-vidéos de la segmentation
+├── replay_media.py            # Relecture OpenCV 2D des landmarks JSON
+├── server/
+│   ├── app.py                 # Serveur Flask & API REST temps réel
+│   ├── poses/                 # Modèles et animations 3D (.glb) centralisés
+│   └── static/                # Interface web (HTML/CSS/JS, MediaPipe Web, Three.js)
+├── test_LSFB/                 # Modèles Keras entraînés (.keras) et vocabulaires (_classes.json)
+├── docs/                      # Sources Markdown de la documentation MkDocs
+├── site/                      # Site de documentation statique généré
+└── mkdocs.yml                 # Configuration MkDocs Material
 ```
 
 ---
 
-## Structure du vecteur de caractéristiques (271 dimensions)
+## Auteurs et licence
 
-La méthode `frame_to_vector()` concatène les données normalisées dans l'ordre suivant :
+Projet développé à **IMT Atlantique** par :
+**Pierre Bernard, Swann Bigot, Camille Dussech, Marie Caillaud, Romain Cortale, Abdessamad Houaf, Quentin Le Prince.**
 
-| Composante | Détail des points extraits | Coordonnées / Valeurs | Dimensions |
-| :--- | :--- | :---: | :---: |
-| **Haut du corps (`body`)** | Cou (calculé), épaules, coudes, poignets, hanches (9 points) | $9 \times (x, y, z)$ | **27** |
-| **Main gauche (`left_hand`)** | 21 articulations de la main | $21 \times (x, y, z)$ | **63** |
-| **Main droite (`right_hand`)** | 21 articulations de la main | $21 \times (x, y, z)$ | **63** |
-| **Visage (`face`)** | Nez (5), yeux (8), sourcils (10), bouche (11) — 34 points | $34 \times (x, y, z)$ | **102** |
-| **Expressions (`blendshapes`)** | Haussement/froncement sourcils, clignements, sourires, ouverture mâchoire, etc. | 16 scores $[0, 1]$ | **16** |
-| **Total** | | | **271** |
-
----
-
-## Installation
-
-### 1. Prérequis
-* Python 3.9 ou supérieur
-* Une webcam fonctionnelle (pour la capture en direct)
-
-### 2. Cloner le dépôt et installer les dépendances
-```bash
-git clone [https://gitlab-df.imt-atlantique.fr/r25corta/traduction-lsf.git](https://gitlab-df.imt-atlantique.fr/r25corta/traduction-lsf.git)
-cd traduction-lsf
-pip install opencv-python numpy mediapipe
-```
-
-### 3. Ajouter le modèle MediaPipe
-Téléchargez le modèle pré-entraîné **`holistic_landmarker.task`** depuis la documentation officielle Google MediaPipe et placez-le dans le dossier `models/` à la racine du projet (`models/holistic_landmarker.task`).
-
----
-
-## Utilisation
-
-### 1. Extraire les repères depuis une vidéo existante
-Placez votre vidéo source à la racine du projet (par défaut `bapteme.mp4` dans `VIDEO_PATH`), puis lancez le script :
-
-```bash
-python test_video.py
-```
-
-* Le script échantillonne la vidéo à **25 FPS** en se basant sur l'horodatage réel (`CAP_PROP_POS_MSEC`), affiche le squelette détecté en direct et génère automatiquement le fichier `<nom_video>_landmarks.json` (ex. `bapteme_landmarks.json`).
-* Appuyez sur **`q`** à tout moment pour interrompre l'analyse et sauvegarder les frames déjà traitées.
-
-### 2. Enregistrer un dataset via la webcam
-Lancez l'interface de capture interactive :
-
-```bash
-python test_webcam.py
-```
-
-* **Mode ATTENTE :** La webcam s'ouvre avec la superposition du squelette pour vous permettre de vérifier votre cadrage.
-* **Appuyer sur `a` :** Démarre l'enregistrement des repères normalisés à **25 FPS** (`[REC] Enregistrement en cours...`).
-* **Appuyer sur `q` :** Arrête la capture et sauvegarde la séquence dans `sign_language_record.json`.
-
-### 3. Tester la détection brute et la vectorisation
-Pour vérifier uniquement l'acquisition MediaPipe et la taille du vecteur généré :
-
-```bash
-python skeleton_detector.py
-```
-
-### 4. Utilisation dans un script Python
-```python
-import cv2
-from skeleton_detector import SkeletonDetector
-from skeleton_normalizer import SkeletonNormalizer
-
-detector = SkeletonDetector()
-normalizer = SkeletonNormalizer()
-
-cap = cv2.VideoCapture(0)
-ret, frame = cap.read()
-
-if ret:
-    # 1. Extraction des points clés bruts
-    raw_data = detector.process_frame(frame)
-    
-    # 2. Normalisation (centrage sur le cou + mise à l'échelle par les épaules)
-    norm_data = normalizer.normalize_frame(raw_data)
-    
-    # 3. Conversion en vecteur 1D de taille (271,)
-    feature_vector = detector.frame_to_vector(norm_data)
-    print("Shape du vecteur :", feature_vector.shape)
-
-cap.release()
-```
-
----
-
-## Format des données JSON exportées
-
-Les scripts `test_video.py` et `test_webcam.py` produisent une liste chronologique d'objets JSON structurés comme suit :
-
-```json
-[
-    {
-        "frame_index": 0,
-        "timestamp_ms": 40,
-        "landmarks": {
-            "body": {
-                "neck": [0.0, 0.0, 0.0],
-                "left_shoulder": [0.5, 0.02, -0.04],
-                "right_shoulder": [-0.5, -0.02, 0.04]
-            },
-            "left_hand": [[...]],
-            "right_hand": [[...]],
-            "face": {
-                "nose": [[...]],
-                "left_eye": [[...]],
-                "right_eye": [[...]],
-                "left_eyebrow": [[...]],
-                "right_eyebrow": [[...]],
-                "mouth": [[...]],
-                "blendshapes": {
-                    "browInnerUp": 0.12,
-                    "jawOpen": 0.04
-                }
-            },
-            "normalization": {
-                "origin": "neck",
-                "scale": 0.284
-            }
-        }
-    }
-]
-```
-
----
-
-
-## Auteurs et contexte
-
-Projet développé dans le cadre d'un projet académique à **IMT Atlantique**.
+Distribué sous licence **GNU General Public License v3.0 (GPL-3.0)** — voir [`LICENCE.txt`](LICENCE.txt).
