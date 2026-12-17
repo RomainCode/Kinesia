@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const settingsTabModel = document.getElementById('settingsTabModel');
     const settingsTabOther = document.getElementById('settingsTabOther');
     const settingsSpeechToggle = document.getElementById('settingsSpeechToggle');
+    const settingsMotionDetectToggle = document.getElementById('settingsMotionDetectToggle');
     const settingsResetBufferBtn = document.getElementById('settingsResetBufferBtn');
     const settingsClearChatBtn = document.getElementById('settingsClearChatBtn');
 
@@ -62,6 +63,11 @@ document.addEventListener('DOMContentLoaded', () => {
     let inactiveFramesCount = 0;
     let activeMotionStreak = 0;
     let isStreamingActive = false;
+    const savedMotionDetectPref = localStorage.getItem('kinesia_client_motion_detect');
+    let isClientMotionDetectionEnabled = savedMotionDetectPref === null ? true : savedMotionDetectPref !== 'false';
+    if (settingsMotionDetectToggle) {
+        settingsMotionDetectToggle.checked = isClientMotionDetectionEnabled;
+    }
 
     let prevRightHand = null;
     let prevLeftHand = null;
@@ -458,6 +464,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    if (settingsMotionDetectToggle) {
+        settingsMotionDetectToggle.addEventListener('change', () => {
+            isClientMotionDetectionEnabled = settingsMotionDetectToggle.checked;
+            localStorage.setItem('kinesia_client_motion_detect', String(isClientMotionDetectionEnabled));
+            activeMotionStreak = 0;
+            inactiveFramesCount = 0;
+
+            if (!isClientMotionDetectionEnabled) {
+                if (preRollFrames.length > 0) {
+                    pendingFrames.push(...preRollFrames);
+                    preRollFrames = [];
+                }
+                isStreamingActive = true;
+                if (isMediaPipeReady) {
+                    lastDisplayedActive = 'continuous';
+                    setSignStatus('Flux continu vers le serveur…', 'signing');
+                }
+                setSettingsStatus('Détection de mouvement désactivée (flux continu actif).');
+            } else {
+                isStreamingActive = false;
+                preRollFrames = [];
+                if (pendingFrames.length > 0) {
+                    sendGeometricBatch(true);
+                }
+                if (isMediaPipeReady) {
+                    lastDisplayedActive = false;
+                    setSignStatus('Prêt : signez devant la caméra', 'ready');
+                }
+                setSettingsStatus('Détection de mouvement côté navigateur activée.');
+            }
+        });
+    }
+
     if (clearChatBtn) {
         clearChatBtn.addEventListener('click', clearChatHistory);
     }
@@ -473,13 +512,19 @@ document.addEventListener('DOMContentLoaded', () => {
         settingsResetBufferBtn.addEventListener('click', async () => {
             pendingFrames = [];
             preRollFrames = [];
-            isStreamingActive = false;
+            isStreamingActive = !isClientMotionDetectionEnabled;
             activeMotionStreak = 0;
             inactiveFramesCount = 0;
             prevRightHand = null;
             prevLeftHand = null;
             if (isMediaPipeReady) {
-                setSignStatus('Prêt : signez devant la caméra', 'ready');
+                if (isClientMotionDetectionEnabled) {
+                    lastDisplayedActive = false;
+                    setSignStatus('Prêt : signez devant la caméra', 'ready');
+                } else {
+                    lastDisplayedActive = 'continuous';
+                    setSignStatus('Flux continu vers le serveur…', 'signing');
+                }
             }
             try {
                 await fetch('/api/reset', {
@@ -708,8 +753,13 @@ document.addEventListener('DOMContentLoaded', () => {
             if (cameraPlaceholder) cameraPlaceholder.style.display = 'none';
             setStageLoading(false);
             setChatStartupReady(true);
-            setSignStatus('Prêt : signez devant la caméra', 'ready');
-            lastDisplayedActive = false;
+            if (isClientMotionDetectionEnabled) {
+                setSignStatus('Prêt : signez devant la caméra', 'ready');
+                lastDisplayedActive = false;
+            } else {
+                setSignStatus('Flux continu vers le serveur…', 'signing');
+                lastDisplayedActive = 'continuous';
+            }
         }
 
         const now = performance.now();
@@ -717,6 +767,21 @@ document.addEventListener('DOMContentLoaded', () => {
         lastCaptureTs = now;
 
         const { frameData, isSigningActive } = extractGeometricFrame(results);
+
+        if (!isClientMotionDetectionEnabled) {
+            isStreamingActive = true;
+            activeMotionStreak = 0;
+            inactiveFramesCount = 0;
+            if (lastDisplayedActive !== 'continuous') {
+                lastDisplayedActive = 'continuous';
+                setSignStatus('Flux continu vers le serveur…', 'signing');
+            }
+            pendingFrames.push(frameData);
+            if (pendingFrames.length >= BATCH_SEND_SIZE) {
+                sendGeometricBatch(false);
+            }
+            return;
+        }
 
         if (isSigningActive) {
             activeMotionStreak++;

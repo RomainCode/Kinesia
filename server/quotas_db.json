@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T19:53:29.679899",
+  "updated_at": "2026-12-17T09:51:59.524380",
   "users": {
     "1eadf946-0f89-4b82-8f74-3b15dad07df3": {
       "uuid": "1eadf946-0f89-4b82-8f74-3b15dad07df3",
@@ -32,7 +32,7 @@
       },
       "total_lifetime_calls": 3,
       "total_lifetime_credits": 10,
-      "current_date": "2026-12-13",
+      "current_date": "2026-12-17",
       "calls_today": 0,
       "credits_today": 0
     },
@@ -41,43 +41,43 @@
       "created_at": "2026-12-03T08:33:11.059733",
       "services_usage_today": {
         "init_session": {
-          "calls": 1,
+          "calls": 5,
           "credits": 0
         },
         "status": {
-          "calls": 0,
-          "credits": 0
+          "calls": 8,
+          "credits": 8
         },
         "reset": {
           "calls": 0,
           "credits": 0
         },
         "get_pose": {
-          "calls": 2,
-          "credits": 4
-        },
-        "stream_landmarks": {
           "calls": 0,
           "credits": 0
+        },
+        "stream_landmarks": {
+          "calls": 56,
+          "credits": 112
         },
         "inference_sign": {
           "calls": 0,
           "credits": 0
         }
       },
-      "total_lifetime_calls": 620,
-      "total_lifetime_credits": 1408,
-      "current_date": "2026-12-13",
-      "calls_today": 3,
-      "credits_today": 4,
+      "total_lifetime_calls": 689,
+      "total_lifetime_credits": 1528,
+      "current_date": "2026-12-17",
+      "calls_today": 69,
+      "credits_today": 120,
       "services_usage_lifetime": {
         "init_session": {
-          "calls": 1,
+          "calls": 6,
           "credits": 0
         },
         "status": {
-          "calls": 0,
-          "credits": 0
+          "calls": 8,
+          "credits": 8
         },
         "reset": {
           "calls": 0,
@@ -88,22 +88,22 @@
           "credits": 4
         },
         "stream_landmarks": {
-          "calls": 0,
-          "credits": 0
+          "calls": 56,
+          "credits": 112
         },
         "inference_sign": {
           "calls": 0,
           "credits": 0
         }
       },
-      "last_activity_at": "2026-12-13T19:42:30.762952"
+      "last_activity_at": "2026-12-17T09:51:59.524369"
     },
     "c8d04402-4e8a-4294-97ff-9d1fc40e054c": {
       "uuid": "c8d04402-4e8a-4294-97ff-9d1fc40e054c",
       "created_at": "2026-12-03T09:36:32.589455",
       "services_usage_today": {
         "init_session": {
-          "calls": 28,
+          "calls": 0,
           "credits": 0
         },
         "status": {
@@ -111,30 +111,30 @@
           "credits": 0
         },
         "reset": {
-          "calls": 2,
-          "credits": 2
+          "calls": 0,
+          "credits": 0
         },
         "get_pose": {
-          "calls": 9,
-          "credits": 18
+          "calls": 0,
+          "credits": 0
         },
         "stream_landmarks": {
-          "calls": 3394,
-          "credits": 6788
+          "calls": 0,
+          "credits": 0
         },
         "inference_sign": {
-          "calls": 388,
-          "credits": 1164
+          "calls": 0,
+          "credits": 0
         }
       },
-      "total_lifetime_calls": 4563,
+      "total_lifetime_calls": 4566,
       "total_lifetime_credits": 9523,
-      "credits_today": 7972,
-      "current_date": "2026-12-13",
-      "calls_today": 3821,
+      "credits_today": 0,
+      "current_date": "2026-12-17",
+      "calls_today": 0,
       "services_usage_lifetime": {
         "init_session": {
-          "calls": 28,
+          "calls": 31,
           "credits": 0
         },
         "status": {
@@ -158,7 +158,7 @@
           "credits": 1164
         }
       },
-      "last_activity_at": "2026-12-13T19:53:29.679877"
+      "last_activity_at": "2026-12-14T08:43:12.117558"
     },
     "test-avatar": {
       "uuid": "test-avatar",
@@ -191,7 +191,7 @@
       },
       "total_lifetime_calls": 3,
       "total_lifetime_credits": 6,
-      "current_date": "2026-12-13",
+      "current_date": "2026-12-17",
       "calls_today": 0,
       "credits_today": 0
     },
@@ -199,9 +199,9 @@
       "uuid": "test_idle_1",
       "created_at": "2026-12-13T15:16:53.346546",
       "last_activity_at": "2026-12-13T15:17:27.782155",
-      "current_date": "2026-12-13",
-      "calls_today": 60,
-      "credits_today": 120,
+      "current_date": "2026-12-17",
+      "calls_today": 0,
+      "credits_today": 0,
       "services_usage_today": {
         "init_session": {
           "calls": 0,
@@ -220,8 +220,8 @@
           "credits": 0
         },
         "stream_landmarks": {
-          "calls": 60,
-          "credits": 120
+          "calls": 0,
+          "credits": 0
         },
         "inference_sign": {
           "calls": 0,
@@ -261,9 +261,9 @@
       "uuid": "test_idle_2",
       "created_at": "2026-12-13T15:16:53.587926",
       "last_activity_at": "2026-12-13T15:17:27.895297",
-      "current_date": "2026-12-13",
-      "calls_today": 40,
-      "credits_today": 80,
+      "current_date": "2026-12-17",
+      "calls_today": 0,
+      "credits_today": 0,
       "services_usage_today": {
         "init_session": {
           "calls": 0,
@@ -282,8 +282,8 @@
           "credits": 0
         },
         "stream_landmarks": {
-          "calls": 40,
-          "credits": 80
+          "calls": 0,
+          "credits": 0
         },
         "inference_sign": {
           "calls": 0,
@@ -323,9 +323,9 @@
       "uuid": "test_real_sign",
       "created_at": "2026-12-13T15:16:53.714547",
       "last_activity_at": "2026-12-13T15:17:27.987091",
-      "current_date": "2026-12-13",
-      "calls_today": 35,
-      "credits_today": 73,
+      "current_date": "2026-12-17",
+      "calls_today": 0,
+      "credits_today": 0,
       "services_usage_today": {
         "init_session": {
           "calls": 0,
@@ -344,12 +344,12 @@
           "credits": 0
         },
         "stream_landmarks": {
-          "calls": 32,
-          "credits": 64
+          "calls": 0,
+          "credits": 0
         },
         "inference_sign": {
-          "calls": 3,
-          "credits": 9
+          "calls": 0,
+          "credits": 0
         }
       },
       "services_usage_lifetime": {
@@ -385,9 +385,9 @@
       "uuid": "f9c47d62-45d2-4bee-a948-aa72688e861a",
       "created_at": "2026-12-13T18:32:39.213912",
       "last_activity_at": "2026-12-13T18:32:39.215577",
-      "current_date": "2026-12-13",
-      "calls_today": 1,
-      "credits_today": 2,
+      "current_date": "2026-12-17",
+      "calls_today": 0,
+      "credits_today": 0,
       "services_usage_today": {
         "init_session": {
           "calls": 0,
@@ -402,8 +402,8 @@
           "credits": 0
         },
         "get_pose": {
-          "calls": 1,
-          "credits": 2
+          "calls": 0,
+          "credits": 0
         },
         "stream_landmarks": {
           "calls": 0,

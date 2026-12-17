@@ -13,6 +13,14 @@ Toutes les opérations d'extraction et de normalisation des coordonnées squelet
 
 ---
 
-## 2. Lecteur vidéo et squelette OpenCV (`replay_media.py`)
+## 2. Lecteur de landmarks OpenCV (`replay_media.py`)
 
-Le script [`replay_media.py`](file:///c:/Users/romai/Documents/LSF-prog/replay_media.py) permet de relire un fichier JSON de coordonnées superposé à la vidéo correspondante dans une fenêtre OpenCV.
+Le script `replay_media.py` permet de relire les landmarks 2D/3D des mains dans une fenêtre OpenCV avec cadrage automatique (`calculate_auto_framing`). Il prend en charge les trois formats JSON utilisés dans le projet :
+- dictionnaire `{"frames": [{"timestamp_ms", "left_hand", "right_hand"}]}` ;
+- liste de frames `[{"timestamp_ms", "landmarks": {"left_hand", "right_hand"}}]` (ex. `sign_video_landmarks.json`) ;
+- sortie JSON d'`extract.py` (`video_info` + `features_225`).
+
+```bash
+python replay_media.py                       # sélectionne le JSON de landmarks valide le plus récent
+python replay_media.py sign_video_landmarks.json
+```

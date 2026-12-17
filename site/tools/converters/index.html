@@ -1280,10 +1280,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-lecteur-video-et-squelette-opencv-replay_mediapy" class="md-nav__link">
+  <a href="#2-lecteur-de-landmarks-opencv-replay_mediapy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Lecteur vidéo et squelette OpenCV (replay_media.py)
+        2. Lecteur de landmarks OpenCV (replay_media.py)
       
     </span>
   </a>
@@ -1599,10 +1599,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-lecteur-video-et-squelette-opencv-replay_mediapy" class="md-nav__link">
+  <a href="#2-lecteur-de-landmarks-opencv-replay_mediapy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Lecteur vidéo et squelette OpenCV (replay_media.py)
+        2. Lecteur de landmarks OpenCV (replay_media.py)
       
     </span>
   </a>
@@ -1635,8 +1635,14 @@
 - Normalisation géométrique 3D centrée sur le cou.
 - Gestion automatique du cache binaire <code>.landmarks.pkl</code> et de l'export <code>.json</code>.</p>
 <hr />
-<h2 id="2-lecteur-video-et-squelette-opencv-replay_mediapy">2. Lecteur vidéo et squelette OpenCV (<code>replay_media.py</code>)</h2>
-<p>Le script <a href="file:///c:/Users/romai/Documents/LSF-prog/replay_media.py"><code>replay_media.py</code></a> permet de relire un fichier JSON de coordonnées superposé à la vidéo correspondante dans une fenêtre OpenCV.</p>
+<h2 id="2-lecteur-de-landmarks-opencv-replay_mediapy">2. Lecteur de landmarks OpenCV (<code>replay_media.py</code>)</h2>
+<p>Le script <code>replay_media.py</code> permet de relire les landmarks 2D/3D des mains dans une fenêtre OpenCV avec cadrage automatique (<code>calculate_auto_framing</code>). Il prend en charge les trois formats JSON utilisés dans le projet :
+- dictionnaire <code>{"frames": [{"timestamp_ms", "left_hand", "right_hand"}]}</code> ;
+- liste de frames <code>[{"timestamp_ms", "landmarks": {"left_hand", "right_hand"}}]</code> (ex. <code>sign_video_landmarks.json</code>) ;
+- sortie JSON d'<code>extract.py</code> (<code>video_info</code> + <code>features_225</code>).</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>replay_media.py<span class="w">                       </span><span class="c1"># sélectionne le JSON de landmarks valide le plus récent</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>replay_media.py<span class="w"> </span>sign_video_landmarks.json
+</span></code></pre></div>
 
 
 

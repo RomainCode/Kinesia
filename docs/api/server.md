@@ -5,7 +5,7 @@ Le module [`server/app.py`](file:///c:/Users/romai/Documents/LSF-prog/server/app
 Il assure quatre fonctions :
 1. **Hébergement de l'interface web** ([`server/static/index.html`](file:///c:/Users/romai/Documents/LSF-prog/server/static/index.html)) où **MediaPipe Holistic tourne côté client** dans le navigateur et où **Three.js** ([`server/static/avatar3d.js`](file:///c:/Users/romai/Documents/LSF-prog/server/static/avatar3d.js)) anime l'avatar 3D.
 2. **Segmentation et inférence temps réel** : réception des coordonnées géométriques 3D, découpage via [`segment.py`](segment.md) et classification via [`predict.py`](predict.md).
-3. **Distribution des animations d'avatar** via la route `GET /api/get_pose` connectée au dossier [`server/poses/`](file:///c:/Users/romai/Documents/LSF-prog/server/poses).
+3. **Distribution des modèles et animations 3D d'avatar** : tous les fichiers `.glb` du projet sont centralisés exclusivement dans `server/poses/` et servis via `GET /poses/<filename>` (alias rétrocompatible `GET /avatar/<filename>`) ainsi que `GET /api/get_pose`.
 4. **Suivi statistique par UUID (sans blocage)** : enregistrement des appels journaliers et cumulés par service dans `server/quotas_db.json`.
 
 ---
@@ -124,6 +124,9 @@ Côté serveur, la segmentation temps réel utilise `min_active_vel=0.18` ainsi 
 
 ### `GET /api/get_pose` (ou `GET /api/get_pose/<mot>`)
 Retourne le fichier d'animation associé au mot s'il existe dans [`server/poses/`](file:///c:/Users/romai/Documents/LSF-prog/server/poses) (`.glb`, `.gltf`, `.json`, `.fbx`, `.bvh`, `.anim`, `.npy`, correspondance insensible à la casse et aux accents), accompagné des en-têtes `X-Client-UUID`, `X-Pose-Filename`, `X-Calls-Today` et `X-Total-Calls`, ou une erreur `404` si le mot est absent. Lors de l'envoi d'un message dans le chat web, [`server/static/avatar3d.js`](file:///c:/Users/romai/Documents/LSF-prog/server/static/avatar3d.js) interroge automatiquement cette route pour chaque mot et joue les animations `.glb`/`.gltf` séquentiellement.
+
+### `GET /poses/<filename>` (alias `GET /avatar/<filename>`)
+Sert directement les modèles 3D `.glb` / `.gltf` centralisés exclusivement dans `server/poses/` (notamment `/poses/bonjour.glb`, chargé par défaut comme personnage 3D par `server/static/avatar3d.js`). L'alias rétrocompatible `/avatar/personnage_bonjour.glb` redirige automatiquement vers `server/poses/bonjour.glb`.
 
 ### `GET /images/<filename>`
 Sert les ressources graphiques de l'interface (ex. `logo.png`) depuis `server/static/images/`, `server/images/` ou `images/`.

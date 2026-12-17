@@ -1836,8 +1836,8 @@ python<span class="w"> </span>predict.py<span class="w"> </span>bonjour_segments
 - Normalisation géométrique 3D centrée sur le cou.
 - Gestion automatique du cache binaire <code>.landmarks.pkl</code> et de l'export <code>.json</code>.</p>
 <hr />
-<h2>3. Lecteur vidéo et squelette OpenCV (<code>replay_media.py</code>)</h2>
-<p>Le script <a href="file:///c:/Users/romai/Documents/LSF-prog/replay_media.py"><code>replay_media.py</code></a> permet de relire un fichier JSON de coordonnées superposé à la vidéo correspondante dans une fenêtre OpenCV.</p></article><article class="chapter-article" id="page-6-2"><div class="chapter-meta">Outils — 6.2</div><h1>Visualiseurs web 2D/3D et capture</h1>
+<h2>3. Lecteur de landmarks OpenCV (<code>replay_media.py</code>)</h2>
+<p>Le script <code>replay_media.py</code> permet de relire les landmarks 2D/3D des mains dans une fenêtre OpenCV avec cadrage automatique. Il prend en charge les trois formats JSON du projet (dictionnaire <code>frames</code>, liste <code>landmarks</code> telle que <code>sign_video_landmarks.json</code>, et sortie <code>extract.py</code>) et sélectionne automatiquement le fichier valide le plus récent.</p></article><article class="chapter-article" id="page-6-2"><div class="chapter-meta">Outils — 6.2</div><h1>Visualiseurs web 2D/3D et capture</h1>
 <p>Le projet inclut plusieurs pages HTML autonomes permettant d'inspecter les coordonnées squelettiques directement dans un navigateur web.</p>
 <hr />
 <h2>1. Interface web temps réel (<code>server/</code>)</h2>
@@ -2024,7 +2024,9 @@ sequenceDiagram
 <span class="p">}</span>
 </code></pre></div></p>
 <h3><code>GET /api/get_pose</code> (ou <code>GET /api/get_pose/&lt;mot&gt;</code>)</h3>
-<p>Retourne le fichier d'animation associé au mot s'il existe dans <a href="file:///c:/Users/romai/Documents/LSF-prog/server/poses"><code>server/poses/</code></a> (<code>.glb</code>, <code>.gltf</code>, <code>.json</code>, <code>.fbx</code>, <code>.bvh</code>, <code>.anim</code>, <code>.npy</code>, correspondance insensible à la casse et aux accents), accompagné des en-têtes <code>X-Client-UUID</code>, <code>X-Pose-Filename</code>, <code>X-Calls-Today</code> et <code>X-Total-Calls</code>, ou une erreur <code>404</code> si le mot est absent. Lors de l'envoi d'un message dans le chat web, <a href="file:///c:/Users/romai/Documents/LSF-prog/server/static/avatar3d.js"><code>server/static/avatar3d.js</code></a> interroge automatiquement cette route pour chaque mot et joue les animations <code>.glb</code>/<code>.gltf</code> séquentiellement.</p></article><article class="chapter-article" id="page-7-2"><div class="chapter-meta">Docu API — 7.2</div><h1>Référence API : <code>extract.py</code></h1>
+<p>Retourne le fichier d'animation associé au mot s'il existe dans <code>server/poses/</code> (<code>.glb</code>, <code>.gltf</code>, <code>.json</code>, <code>.fbx</code>, <code>.bvh</code>, <code>.anim</code>, <code>.npy</code>, correspondance insensible à la casse et aux accents), accompagné des en-têtes <code>X-Client-UUID</code>, <code>X-Pose-Filename</code>, <code>X-Calls-Today</code> et <code>X-Total-Calls</code>, ou une erreur <code>404</code> si le mot est absent. Lors de l'envoi d'un message dans le chat web, <code>server/static/avatar3d.js</code> interroge automatiquement cette route pour chaque mot et joue les animations <code>.glb</code>/<code>.gltf</code> séquentiellement.</p>
+<h3><code>GET /poses/&lt;filename&gt;</code> (alias <code>GET /avatar/&lt;filename&gt;</code>)</h3>
+<p>Sert directement tous les modèles 3D <code>.glb</code>/<code>.gltf</code> centralisés exclusivement dans <code>server/poses/</code> (notamment <code>/poses/bonjour.glb</code> utilisé par défaut par <code>server/static/avatar3d.js</code>). L'alias rétrocompatible <code>/avatar/personnage_bonjour.glb</code> redirige vers <code>server/poses/bonjour.glb</code>.</p></article><article class="chapter-article" id="page-7-2"><div class="chapter-meta">Docu API — 7.2</div><h1>Référence API : <code>extract.py</code></h1>
 <p>Module d'extraction des coordonnées géométriques 3D (MediaPipe Holistic) et de gestion du cache <code>.landmarks.pkl</code>.</p>
 <hr />
 <h2><code>extract_coordinates</code></h2>

@@ -45,16 +45,16 @@ from extract import load_coordinates, NumpyEncoder
 # 1. HYPERPARAMETRES
 # =====================================================================
 DEFAULT_PARAMS: Dict[str, Any] = {
-    "min_sign_sec": 0.285,
-    "prominence": 0.123,
-    "velocity_thresh": 0.586,
-    "signing_space_margin": 0.194,
-    "gap_max_sec": 0.311,
-    "valley_rel_depth": 0.317,
-    "min_peak_thresh": 0.284,
-    "min_split_ratio": 1.61,
-    "epenthesis_trim_ratio": 0.29,
-    "curvature_weight": 0.16,
+    "min_sign_sec": 0.3032,
+    "prominence": 0.0616,
+    "velocity_thresh": 0.4784,
+    "signing_space_margin": 0.176,
+    "gap_max_sec": 0.2941,
+    "valley_rel_depth": 0.496,
+    "min_peak_thresh": 0.2372,
+    "min_split_ratio": 1.6121,
+    "epenthesis_trim_ratio": 0.2542,
+    "curvature_weight": 0.3956,
     "enable_sub_split": True
 }
 
@@ -90,15 +90,16 @@ def load_segmentation_parameters(params: Optional[Union[dict, str]] = None) -> D
         merged.update(cfg)
         return merged
 
-    here_dir = os.path.dirname(os.path.abspath(__file__)) # loads automatically DEFAULT_PARAMS_FILE if no correct params
-    candidate_path = os.path.join(here_dir, DEFAULT_PARAMS_FILE)
-    if os.path.exists(candidate_path):
-        with open(candidate_path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        cfg = data.get("best_parameters", data)
-        merged = DEFAULT_PARAMS.copy()
-        merged.update(cfg)
-        return merged
+    if DEFAULT_PARAMS_FILE:
+        here_dir = os.path.dirname(os.path.abspath(__file__)) # loads automatically DEFAULT_PARAMS_FILE if no correct params
+        candidate_path = os.path.join(here_dir, DEFAULT_PARAMS_FILE)
+        if os.path.isfile(candidate_path):
+            with open(candidate_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            cfg = data.get("best_parameters", data)
+            merged = DEFAULT_PARAMS.copy()
+            merged.update(cfg)
+            return merged
 
     return DEFAULT_PARAMS.copy()
 
@@ -252,17 +253,18 @@ def compute_kinematics(coords_data: Dict[str, Any]) -> Dict[str, Any]:
 
 def detect_sign_boundaries(
     kinematics: Dict[str, Any],
-    min_sign_sec: float = 0.285,
-    prominence: float = 0.123,
-    velocity_thresh: float = 0.586,
-    signing_space_margin: float = 0.194,
-    gap_max_sec: float = 0.311,
-    valley_rel_depth: float = 0.317,
+    min_sign_sec: float = 0.3032,
+    prominence: float = 0.0616,
+    velocity_thresh: float = 0.4784,
+    signing_space_margin: float = 0.176,
+    gap_max_sec: float = 0.2941,
+    valley_rel_depth: float = 0.496,
     enable_sub_split: bool = True,
-    min_peak_thresh: float = 0.284,
-    min_split_ratio: float = 1.61,
-    epenthesis_trim_ratio: float = 0.29,
-    curvature_weight: float = 0.16
+    min_peak_thresh: float = 0.2372,
+    min_split_ratio: float = 1.6121,
+    epenthesis_trim_ratio: float = 0.2542,
+    curvature_weight: float = 0.3956,
+    min_active_vel: float = 0.0
 ) -> Dict[str, Any]:
     """
     Exécute la segmentation temporelle à partir des données cinématiques.
@@ -294,7 +296,13 @@ def detect_sign_boundaries(
     in_space_L = is_valid_L & (wr_L_2d[:, 1] < (sh_y + signing_space_margin)) & (wr_L_2d[:, 1] > 0.10)
     in_signing_space = in_space_R | in_space_L # left OR right hand in space
 
-    is_active_frame = (is_valid_R | is_valid_L) & (in_signing_space | (v_max_smooth > velocity_thresh)) # at least one hand in space and moving frame * N
+    if min_active_vel > 0.0:
+        is_moving_R = is_valid_R & (v_R_smooth > min_active_vel)
+        is_moving_L = is_valid_L & (v_L_smooth > min_active_vel)
+        active_in_space = (in_space_R & is_moving_R) | (in_space_L & is_moving_L)
+        is_active_frame = (is_valid_R | is_valid_L) & (active_in_space | (v_max_smooth > velocity_thresh))
+    else:
+        is_active_frame = (is_valid_R | is_valid_L) & (in_signing_space | (v_max_smooth > velocity_thresh)) # at least one hand in space and moving frame * N
 
     # 2. Fermeture morphologique
     gap_max_frames = int(gap_max_sec * fps)

@@ -58,34 +58,140 @@ from segment import segment_video
 # =====================================================================
 
 MODEL_REGISTRY: Dict[str, Dict[str, Any]] = {
+    "multistream_500": {
+        "path": "test_LSFB/lsfb_multi_500_nobottleneck.keras",
+        "classes": "test_LSFB/lsfb_multi_500_nobottleneck_classes.json",
+        "label": "Multi-Stream (500 mots)",
+        "family": "Multi-Stream",
+        "num_classes": 500,
+        "top1_pct": 54.3,
+        "top3_pct": 72.0,
+        "web_selectable": True,
+        "description": "Multi-Stream 12 flux (500 mots)"
+    },
+    "multistream_50": {
+        "path": "test_LSFB/lsfb_multistream_50_nobottleneck.keras",
+        "classes": "test_LSFB/lsfb_multistream_50_nobottleneck_classes.json",
+        "label": "Multi-Stream v1 (50 mots)",
+        "family": "Multi-Stream",
+        "num_classes": 50,
+        "top1_pct": 56.2,
+        "top3_pct": 77.1,
+        "web_selectable": True,
+        "description": "Multi-Stream 12 flux (50 mots, 20 époques)"
+    },
+    "transformer_500": {
+        "path": "test_LSFB/lsfb_trans_500_nobottleneck.keras",
+        "classes": "test_LSFB/lsfb_trans_500_nobottleneck_classes.json",
+        "label": "Transformer (500 mots)",
+        "family": "Transformer",
+        "num_classes": 500,
+        "top1_pct": 51.0,
+        "top3_pct": 69.6,
+        "web_selectable": True,
+        "description": "Transformer Pro (500 mots)"
+    },
+    "transformer_50": {
+        "path": "test_LSFB/lsfb_trans_50_nobottleneck.keras",
+        "classes": "test_LSFB/lsfb_trans_50_nobottleneck_classes.json",
+        "label": "Multi-Stream v2 (50 mots)",
+        "family": "Multi-Stream",
+        "num_classes": 50,
+        "top1_pct": 70.1,
+        "top3_pct": 87.6,
+        "web_selectable": True,
+        "description": "Multi-Stream 12 flux (50 mots, lsfb_trans_50_nobottleneck)"
+    },
+    "gru_500": {
+        "path": "test_LSFB/lsfb_gru_500_nobottleneck.keras",
+        "classes": "test_LSFB/lsfb_gru_500_nobottleneck_classes.json",
+        "label": "GRU (500 mots)",
+        "family": "GRU",
+        "num_classes": 500,
+        "top1_pct": 44.1,
+        "top3_pct": 64.4,
+        "web_selectable": True,
+        "description": "GRU Attention (500 mots)"
+    },
+    "gru_50": {
+        "path": "test_LSFB/lsfb_gru_50_nobottleneck.keras",
+        "classes": "test_LSFB/lsfb_gru_50_nobottleneck_classes.json",
+        "label": "GRU (50 mots)",
+        "family": "GRU",
+        "num_classes": 50,
+        "top1_pct": 64.3,
+        "top3_pct": 82.7,
+        "web_selectable": True,
+        "description": "GRU Attention (50 mots)"
+    },
+    "multistream_500_nobottleneck": {
+        "path": "test_LSFB/lsfb_multistream_500_nobottleneck.keras",
+        "classes": "test_LSFB/lsfb_multistream_500_nobottleneck_classes.json",
+        "label": "Multi-Stream 500 (archive v1)",
+        "family": "Multi-Stream",
+        "num_classes": 500,
+        "web_selectable": False,
+        "description": "Multi-Stream Bimanuel 12 flux sans bottleneck (500 classes, v1)"
+    },
     "multistream": {
         "path": "test_LSFB/lsfb_multistream_both_hands_model.keras",
         "classes": "test_LSFB/classes_200.json",
+        "label": "Multi-Stream Bimanuel (historique)",
+        "family": "Multi-Stream",
+        "num_classes": 500,
+        "web_selectable": False,
         "description": "Multi-Stream Bimanuel 12 flux"
     },
     "multistream_paper": {
         "path": "test_LSFB/lsfb_multistream_paper_model.keras",
         "classes": "test_LSFB/classes_50.json",
+        "label": "Multi-Stream Papier 8 flux",
+        "family": "Multi-Stream",
+        "num_classes": 50,
+        "web_selectable": False,
         "description": "Multi-Stream Papier 8 flux"
     },
     "transformer": {
         "path": "test_LSFB/lsfb_transformer_pro_model.keras",
         "classes": "test_LSFB/classes_50.json",
+        "label": "Spatial-Temporal Transformer Pro",
+        "family": "Transformer",
+        "num_classes": 500,
+        "web_selectable": False,
         "description": "Spatial-Temporal Transformer Pro"
     },
     "transformer_base": {
         "path": "test_LSFB/lsfb_transformer_model.keras",
         "classes": "test_LSFB/classes_10.json",
+        "label": "Transformer Standard (10 mots)",
+        "family": "Transformer",
+        "num_classes": 10,
+        "web_selectable": False,
         "description": "Transformer Standard"
     },
     "gru": {
         "path": "test_LSFB/lsfb_gru_model.keras",
         "classes": "test_LSFB/classes_50.json",
+        "label": "Bi-GRU Résiduel (historique)",
+        "family": "Bi-GRU",
+        "num_classes": 50,
+        "web_selectable": False,
         "description": "Bidirectional GRU Résiduel avec LayerNorm"
     }
 }
 
 MODEL_ALIASES: Dict[str, str] = {
+    "multi_500": "multistream_500",
+    "nobottleneck": "multistream_500",
+    "lsfb_multi_500_nobottleneck": "multistream_500",
+    "lsfb_multistream_500_nobottleneck": "multistream_500_nobottleneck",
+    "lsfb_multistream_50_nobottleneck": "multistream_50",
+    "trans_500": "transformer_500",
+    "lsfb_trans_500_nobottleneck": "transformer_500",
+    "trans_50": "transformer_50",
+    "lsfb_trans_50_nobottleneck": "transformer_50",
+    "lsfb_gru_500_nobottleneck": "gru_500",
+    "lsfb_gru_50_nobottleneck": "gru_50",
     "multistream_12": "multistream",
     "both_hands": "multistream",
     "multistream_8": "multistream_paper",
@@ -102,6 +208,12 @@ def list_available_models() -> Dict[str, Dict[str, Any]]:
         exists = os.path.exists(spec["path"])
         info[key] = {
             "model_key": key,
+            "label": spec.get("label", key),
+            "family": spec.get("family", ""),
+            "num_classes": spec.get("num_classes"),
+            "top1_pct": spec.get("top1_pct"),
+            "top3_pct": spec.get("top3_pct"),
+            "web_selectable": bool(spec.get("web_selectable", False)),
             "path": spec["path"],
             "available": exists,
             "default_classes": spec["classes"],
@@ -282,8 +394,11 @@ def resample_sequence(data: np.ndarray, target_frames: int = 48) -> np.ndarray:
 
 
 def compute_lds_descriptor(sequence: np.ndarray, descriptor_dim: int = 128) -> np.ndarray:
-    """Calcule le descripteur dynamique LDS sur une pyramide temporelle à 7 segments."""
-    T, _ = sequence.shape
+    """
+    Calcule le descripteur dynamique LDS sur une pyramide temporelle à 7 segments
+    en agrégeant l'intégralité des articulations (au lieu de tronquer aux 4 premières coordonnées).
+    """
+    T, D = sequence.shape
     segments = [
         sequence,
         sequence[:T // 2],
@@ -293,6 +408,14 @@ def compute_lds_descriptor(sequence: np.ndarray, descriptor_dim: int = 128) -> n
         sequence[T // 2:3 * T // 4],
         sequence[3 * T // 4:]
     ]
+
+    def _pool_dim(vec: np.ndarray, k: int = 4) -> np.ndarray:
+        """Agrège uniformément toutes les dimensions `D` en `k` sous-groupes articulaires."""
+        if len(vec) <= k:
+            return np.pad(vec, (0, k - len(vec))).astype(np.float32)
+        splits = np.array_split(vec, k)
+        return np.array([float(np.mean(s)) for s in splits], dtype=np.float32)
+
     features = []
     for seg in segments:
         if len(seg) < 2:
@@ -308,7 +431,13 @@ def compute_lds_descriptor(sequence: np.ndarray, descriptor_dim: int = 128) -> n
             top_sv = s[:4] if len(s) >= 4 else np.pad(s, (0, 4 - len(s)))
         except np.linalg.LinAlgError:
             top_sv = np.zeros(4, dtype=np.float32)
-        features.extend([mean_val[:4], std_val[:4], vel_mean[:4], vel_std[:4], top_sv])
+        features.extend([
+            _pool_dim(mean_val, 4),
+            _pool_dim(std_val, 4),
+            _pool_dim(vel_mean, 4),
+            _pool_dim(vel_std, 4),
+            top_sv.astype(np.float32),
+        ])
 
     if not features:
         return np.zeros(descriptor_dim, dtype=np.float32)
@@ -470,11 +599,38 @@ class SignPredictor:
             num_classes=self.num_classes
         )
 
+        # Graphe compilé TensorFlow pour inférence temps réel basse latence
+        # (évite la surcharge de création de tf.data.Dataset de keras_model.predict() sur petits batchs)
+        self._input_names = [inp.name.split(":")[0] for inp in self.keras_model.inputs] if self.is_multistream else []
+
+        @tf.function(reduce_retracing=True)
+        def _fast_forward(x):
+            out = self.keras_model(x, training=False)
+            if isinstance(out, (list, tuple)):
+                return out[0]
+            return out
+
+        self._fast_forward = _fast_forward
+
+    def _run_forward_batched(self, x_data: Union[Dict[str, np.ndarray], np.ndarray], n_samples: int, batch_size: int) -> np.ndarray:
+        """Exécute l'inférence via le graphe compilé `_fast_forward` par lots de `batch_size`."""
+        chunks: List[np.ndarray] = []
+        for start in range(0, n_samples, batch_size):
+            end = min(n_samples, start + batch_size)
+            if isinstance(x_data, dict):
+                batch_in = [tf.convert_to_tensor(x_data[name][start:end], dtype=tf.float32) for name in self._input_names]
+            else:
+                batch_in = tf.convert_to_tensor(x_data[start:end], dtype=tf.float32)
+            probs = self._fast_forward(batch_in).numpy()
+            chunks.append(np.asarray(probs, dtype=np.float32))
+        return chunks[0] if len(chunks) == 1 else np.concatenate(chunks, axis=0)
+
     def predict_sequences(self, sequences_225: List[np.ndarray], batch_size: int = 16) -> np.ndarray:
-        """Exécute l'inférence batch sur une liste de séquences `(T_i, 225)`."""
+        """Exécute l'inférence batch basse latence sur une liste de séquences `(T_i, 225)`."""
         if not sequences_225:
             return np.zeros((0, self.num_classes), dtype=np.float32)
 
+        n_samples = len(sequences_225)
         if self.is_multistream:
             if self.num_inputs == 12:
                 streams_list = [extract_multistream_12_features(seq) for seq in sequences_225]
@@ -487,8 +643,7 @@ class SignPredictor:
                 k: np.array([s[k] for s in streams_list], dtype=np.float32)
                 for k in streams_list[0].keys()
             }
-            raw_preds = self.keras_model.predict(X_inputs, batch_size=batch_size, verbose=0)
-            return raw_preds[0] if isinstance(raw_preds, list) else raw_preds
+            return self._run_forward_batched(X_inputs, n_samples=n_samples, batch_size=batch_size)
 
         # Modèle séquentiel (Transformer / Transformer Pro / Bi-GRU)
         X = pad_sequences(
@@ -498,8 +653,7 @@ class SignPredictor:
             padding="post",
             truncating="post"
         )
-        raw_preds = self.keras_model.predict(X, batch_size=batch_size, verbose=0)
-        return raw_preds[0] if isinstance(raw_preds, list) else raw_preds
+        return self._run_forward_batched(X, n_samples=n_samples, batch_size=batch_size)
 
 
 # =====================================================================

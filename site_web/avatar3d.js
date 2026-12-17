@@ -37,9 +37,9 @@ let currentAction = null;
 // 7. Chargement du modèle .glb
 const loader = new GLTFLoader();
 
-// VOTRE FICHIER main2.glb :
+// Fichier centralisé dans server/poses/ :
 loader.load(
-    'avatar/main_animation_colle.glb',
+    '../server/poses/main_animation_colle.glb',
     (gltf) => {
         const model = gltf.scene;
 

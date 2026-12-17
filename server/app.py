@@ -444,6 +444,24 @@ def serve_images(filename: str):
     return jsonify({"error": f"Image introuvable : {filename}"}), 404
 
 
+@app.route("/poses/<path:filename>")
+@app.route("/avatar/<path:filename>")
+def serve_poses(filename: str):
+    """Sert les modèles 3D (.glb/.gltf) centralisés dans `server/poses/` (avec alias rétrocompatible /avatar/)."""
+    safe_name = os.path.basename(filename)
+    full_path = os.path.join(POSES_DIR, safe_name)
+    if os.path.isfile(full_path):
+        return send_from_directory(POSES_DIR, safe_name)
+
+    # Alias rétrocompatible : personnage_bonjour.glb -> bonjour.glb (même fichier dédupliqué)
+    if safe_name.lower() == "personnage_bonjour.glb":
+        fallback = os.path.join(POSES_DIR, "bonjour.glb")
+        if os.path.isfile(fallback):
+            return send_from_directory(POSES_DIR, "bonjour.glb")
+
+    return jsonify({"error": f"Modèle 3D introuvable dans server/poses/ : {safe_name}"}), 404
+
+
 @app.route("/api/init_session", methods=["GET", "POST"])
 def api_init_session():
     """
@@ -598,11 +616,7 @@ def api_get_pose(word_param: Optional[str] = None):
     stem_lower = word_stem.lower()
     stem_norm = _strip_accents(word_stem)
 
-    candidate_dirs = [
-        POSES_DIR,
-        os.path.join(STATIC_DIR, "poses"),
-        os.path.join(ROOT_DIR, "poses"),
-    ]
+    candidate_dirs = [POSES_DIR]
 
     preferred_exts = [".glb", ".gltf", ".json", ".fbx", ".bvh", ".anim", ".npy"]
 

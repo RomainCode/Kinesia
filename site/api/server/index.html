@@ -1490,6 +1490,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-posesfilename-alias-get-avatarfilename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /poses/&lt;filename&gt; (alias GET /avatar/&lt;filename&gt;)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#get-imagesfilename" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1794,6 +1805,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-posesfilename-alias-get-avatarfilename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /poses/&lt;filename&gt; (alias GET /avatar/&lt;filename&gt;)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#get-imagesfilename" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1831,7 +1853,7 @@
 <p>Il assure quatre fonctions :
 1. <strong>Hébergement de l'interface web</strong> (<a href="file:///c:/Users/romai/Documents/LSF-prog/server/static/index.html"><code>server/static/index.html</code></a>) où <strong>MediaPipe Holistic tourne côté client</strong> dans le navigateur et où <strong>Three.js</strong> (<a href="file:///c:/Users/romai/Documents/LSF-prog/server/static/avatar3d.js"><code>server/static/avatar3d.js</code></a>) anime l'avatar 3D.
 2. <strong>Segmentation et inférence temps réel</strong> : réception des coordonnées géométriques 3D, découpage via <a href="../segment/"><code>segment.py</code></a> et classification via <a href="../predict/"><code>predict.py</code></a>.
-3. <strong>Distribution des animations d'avatar</strong> via la route <code>GET /api/get_pose</code> connectée au dossier <a href="file:///c:/Users/romai/Documents/LSF-prog/server/poses"><code>server/poses/</code></a>.
+3. <strong>Distribution des modèles et animations 3D d'avatar</strong> : tous les fichiers <code>.glb</code> du projet sont centralisés exclusivement dans <code>server/poses/</code> et servis via <code>GET /poses/&lt;filename&gt;</code> (alias rétrocompatible <code>GET /avatar/&lt;filename&gt;</code>) ainsi que <code>GET /api/get_pose</code>.
 4. <strong>Suivi statistique par UUID (sans blocage)</strong> : enregistrement des appels journaliers et cumulés par service dans <code>server/quotas_db.json</code>.</p>
 <hr />
 <h2 id="1-architecture-client-serveur">1. Architecture client ↔ serveur</h2>
@@ -1989,6 +2011,8 @@
 </span></code></pre></div></p>
 <h3 id="get-apiget_pose-ou-get-apiget_posemot"><code>GET /api/get_pose</code> (ou <code>GET /api/get_pose/&lt;mot&gt;</code>)</h3>
 <p>Retourne le fichier d'animation associé au mot s'il existe dans <a href="file:///c:/Users/romai/Documents/LSF-prog/server/poses"><code>server/poses/</code></a> (<code>.glb</code>, <code>.gltf</code>, <code>.json</code>, <code>.fbx</code>, <code>.bvh</code>, <code>.anim</code>, <code>.npy</code>, correspondance insensible à la casse et aux accents), accompagné des en-têtes <code>X-Client-UUID</code>, <code>X-Pose-Filename</code>, <code>X-Calls-Today</code> et <code>X-Total-Calls</code>, ou une erreur <code>404</code> si le mot est absent. Lors de l'envoi d'un message dans le chat web, <a href="file:///c:/Users/romai/Documents/LSF-prog/server/static/avatar3d.js"><code>server/static/avatar3d.js</code></a> interroge automatiquement cette route pour chaque mot et joue les animations <code>.glb</code>/<code>.gltf</code> séquentiellement.</p>
+<h3 id="get-posesfilename-alias-get-avatarfilename"><code>GET /poses/&lt;filename&gt;</code> (alias <code>GET /avatar/&lt;filename&gt;</code>)</h3>
+<p>Sert directement les modèles 3D <code>.glb</code> / <code>.gltf</code> centralisés exclusivement dans <code>server/poses/</code> (notamment <code>/poses/bonjour.glb</code>, chargé par défaut comme personnage 3D par <code>server/static/avatar3d.js</code>). L'alias rétrocompatible <code>/avatar/personnage_bonjour.glb</code> redirige automatiquement vers <code>server/poses/bonjour.glb</code>.</p>
 <h3 id="get-imagesfilename"><code>GET /images/&lt;filename&gt;</code></h3>
 <p>Sert les ressources graphiques de l'interface (ex. <code>logo.png</code>) depuis <code>server/static/images/</code>, <code>server/images/</code> ou <code>images/</code>.</p>
 
