@@ -85,6 +85,7 @@ nav:
   - Inférence:
       - Module predict.py: inference/pipeline.md
       - Formats Dict / JSON: inference/formats.md
+      - Reformulation par LLM (étude): inference/llm_reformulation.md
   - Outils:
       - Scripts utilitaires: tools/converters.md
       - Replay 2D/3D et Web: tools/web_visualizers.md

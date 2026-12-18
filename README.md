@@ -5,7 +5,7 @@
 > **Documentation en ligne :** **[https://romaincode.github.io/Kinesia/](https://romaincode.github.io/Kinesia/)**
 >
 > **Accès rapide :**
-> [Installation](https://romaincode.github.io/Kinesia/getting-started/installation/) · [Prise en main rapide](https://romaincode.github.io/Kinesia/getting-started/quickstart/) · [API Serveur Flask](https://romaincode.github.io/Kinesia/api/server/) · [API Inférence](https://romaincode.github.io/Kinesia/api/predict/) · [Manuel complet HTML](docs/manuel_complet.html)
+> [Installation](https://romaincode.github.io/Kinesia/getting-started/installation/) · [Prise en main rapide](https://romaincode.github.io/Kinesia/getting-started/quickstart/) · [API Serveur Flask](https://romaincode.github.io/Kinesia/api/server/) · [API Inférence](https://romaincode.github.io/Kinesia/api/predict/)
 
 ---
 
@@ -118,7 +118,7 @@ Toute la documentation technique (théorie, architectures, benchmarks, formats d
   python -m mkdocs serve
   ```
   Puis ouvrez **[http://127.0.0.1:8000](http://127.0.0.1:8000)**.
-- **Directement hors ligne :** ouvrez [`docs/manuel_complet.html`](docs/manuel_complet.html) ou le site généré [`site/index.html`](site/index.html) dans votre navigateur.
+- **Directement hors ligne :** ouvrez le site généré [`site/index.html`](site/index.html) dans votre navigateur.
 
 ### Sommaire rapide
 
@@ -126,7 +126,7 @@ Toute la documentation technique (théorie, architectures, benchmarks, formats d
 | :--- | :--- |
 | **Démarrage** | [Installation et prérequis](https://romaincode.github.io/Kinesia/getting-started/installation/) · [Prise en main rapide](https://romaincode.github.io/Kinesia/getting-started/quickstart/) |
 | **Pipeline & Algorithmes** | [Extraction (`extract.py`)](https://romaincode.github.io/Kinesia/segmentation/engine/) · [Segmentation SLBD](https://romaincode.github.io/Kinesia/segmentation/overview/) · [Calibration (`tune.py`)](https://romaincode.github.io/Kinesia/segmentation/tuning/) |
-| **Modèles & Entraînement** | [Vue d'ensemble des modèles](https://romaincode.github.io/Kinesia/recognition/models_overview/) · [Entraînement (`train.py`)](https://romaincode.github.io/Kinesia/recognition/training/) · [Inférence (`predict.py`)](https://romaincode.github.io/Kinesia/inference/pipeline/) |
+| **Modèles & Entraînement** | [Vue d'ensemble des modèles](https://romaincode.github.io/Kinesia/recognition/models_overview/) · [Entraînement (`train.py`)](https://romaincode.github.io/Kinesia/recognition/training/) · [Inférence (`predict.py`)](https://romaincode.github.io/Kinesia/inference/pipeline/) · [Reformulation LLM (étude)](https://romaincode.github.io/Kinesia/inference/llm_reformulation/) |
 | **Références API** | [`server/app.py`](https://romaincode.github.io/Kinesia/api/server/) · [`extract.py`](https://romaincode.github.io/Kinesia/api/extract/) · [`segment.py`](https://romaincode.github.io/Kinesia/api/segment/) · [`predict.py`](https://romaincode.github.io/Kinesia/api/predict/) · [`train.py`](https://romaincode.github.io/Kinesia/api/train/) · [`tune.py`](https://romaincode.github.io/Kinesia/api/tune/) |
 | **Outils** | [Scripts utilitaires (`replay_media.py`)](https://romaincode.github.io/Kinesia/tools/converters/) · [Visualiseurs web](https://romaincode.github.io/Kinesia/tools/web_visualizers/) |
 

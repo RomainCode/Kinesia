@@ -79,7 +79,7 @@ python predict.py bonjour_segments.json --coords bonjour_coords.json --model mul
 - [**Extraction (`extract.py`)**](segmentation/engine.md) : extraction 3D normalisée (225 dimensions) et cache `.landmarks.pkl`.
 - [**Segmentation (`segment.py` et `tune.py`)**](segmentation/overview.md) : algorithme cinématique, calibration continue et analyse de l'IoU.
 - [**Entraînement et modèles (`train.py`)**](recognition/training.md) : sélection des mots, augmentation 3D et architectures (Multi-Stream, Transformer Pro, Bi-GRU).
-- [**Inférence (`predict.py`)**](inference/pipeline.md) : utilisation des modèles interchangeables et formats de sortie.
+- [**Inférence (`predict.py`)**](inference/pipeline.md) : utilisation des modèles interchangeables, formats de sortie et [étude de reformulation par LLM](inference/llm_reformulation.md) *(non implémentée)*.
 - [**Docu API**](api/server.md) : référence technique de [`server/app.py`](api/server.md), [`extract.py`](api/extract.md), [`segment.py`](api/segment.md), [`predict.py`](api/predict.md), [`train.py`](api/train.md) et [`tune.py`](api/tune.md).
 
 ---
