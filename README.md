@@ -125,8 +125,8 @@ Toute la documentation technique (théorie, architectures, benchmarks, formats d
 | Section | Liens (en ligne) |
 | :--- | :--- |
 | **Démarrage** | [Installation et prérequis](https://romaincode.github.io/Kinesia/getting-started/installation/) · [Prise en main rapide](https://romaincode.github.io/Kinesia/getting-started/quickstart/) |
-| **Pipeline & Algorithmes** | [Extraction (`extract.py`)](https://romaincode.github.io/Kinesia/segmentation/engine/) · [Segmentation SLBD](https://romaincode.github.io/Kinesia/segmentation/overview/) · [Calibration (`tune.py`)](https://romaincode.github.io/Kinesia/segmentation/tuning/) |
-| **Modèles & Entraînement** | [Vue d'ensemble des modèles](https://romaincode.github.io/Kinesia/recognition/models_overview/) · [Entraînement (`train.py`)](https://romaincode.github.io/Kinesia/recognition/training/) · [Inférence (`predict.py`)](https://romaincode.github.io/Kinesia/inference/pipeline/) · [Reformulation LLM (étude)](https://romaincode.github.io/Kinesia/inference/llm_reformulation/) |
+| **Pipeline & Algorithmes** | [Extraction (`extract.py`)](https://romaincode.github.io/Kinesia/segmentation/engine/) · [Extraction V2 (271D & NPZ)](https://romaincode.github.io/Kinesia/segmentation/extraction_v2/) · [Segmentation SLBD](https://romaincode.github.io/Kinesia/segmentation/overview/) · [Calibration (`tune.py`)](https://romaincode.github.io/Kinesia/segmentation/tuning/) |
+| **Modèles & Entraînement** | [Vue d'ensemble des modèles](https://romaincode.github.io/Kinesia/recognition/models_overview/) · [Entraînement (`train.py`)](https://romaincode.github.io/Kinesia/recognition/training/) · [Approche V2 (`detection_coup`)](https://romaincode.github.io/Kinesia/recognition/detection_coup_v2/) · [Inférence (`predict.py`)](https://romaincode.github.io/Kinesia/inference/pipeline/) · [Reformulation LLM (étude)](https://romaincode.github.io/Kinesia/inference/llm_reformulation/) |
 | **Références API** | [`server/app.py`](https://romaincode.github.io/Kinesia/api/server/) · [`extract.py`](https://romaincode.github.io/Kinesia/api/extract/) · [`segment.py`](https://romaincode.github.io/Kinesia/api/segment/) · [`predict.py`](https://romaincode.github.io/Kinesia/api/predict/) · [`train.py`](https://romaincode.github.io/Kinesia/api/train/) · [`tune.py`](https://romaincode.github.io/Kinesia/api/tune/) |
 | **Outils** | [Scripts utilitaires (`replay_media.py`)](https://romaincode.github.io/Kinesia/tools/converters/) · [Visualiseurs web](https://romaincode.github.io/Kinesia/tools/web_visualizers/) |
 
@@ -147,6 +147,7 @@ traduction-lsf/
 │   ├── poses/                 # Modèles et animations 3D (.glb) centralisés
 │   └── static/                # Interface web (HTML/CSS/JS, MediaPipe Web, Three.js)
 ├── test_LSFB/                 # Modèles Keras entraînés (.keras) et vocabulaires (_classes.json)
+├── test_LSFB_detection_coup/  # Chaîne V2 étudiée par l'équipe (271D visage+blendshapes, NPZ, split par signeur, webcam causale)
 ├── docs/                      # Sources Markdown de la documentation MkDocs
 ├── site/                      # Site de documentation statique généré
 └── mkdocs.yml                 # Configuration MkDocs Material

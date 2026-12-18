@@ -2,6 +2,9 @@
 
 Le module [`extract.py`](file:///c:/Users/romai/Documents/LSF-prog/extract.py) réalise la **première étape** du pipeline. Il extrait en une seule passe vidéo les coordonnées géométriques 3D du corps et des mains via **MediaPipe Holistic**, les normalise par rapport au cou et retourne un dictionnaire Python (`dict`) ou exporte un fichier `.json`.
 
+!!! tip "Version améliorée étudiée par l'équipe (`test_LSFB_detection_coup/`)"
+    Pour découvrir les travaux d'amélioration sur la détection visuelle — ajout de **35 points du visage**, **16 *blendshapes*** (271 caractéristiques), normalisation par la distance 3D inter-épaules et quantification NPZ `int16` — consultez la page [**Extraction V2 (271D, visage & NPZ)**](extraction_v2.md).
+
 ---
 
 ## 1. Fonctionnement de l'extraction 3D

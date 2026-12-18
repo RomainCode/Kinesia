@@ -2,6 +2,9 @@
 
 Le projet propose trois familles de réseaux de neurones profonds pour classifier les signes isolés à partir de leurs coordonnées squelettiques 3D. Toutes ces architectures sont entraînables via [`train.py`](training.md) et interchangeables à l'inférence dans [`predict.py`](../inference/pipeline.md).
 
+!!! tip "Chaîne expérimentale améliorée (`test_LSFB_detection_coup/`)"
+    L'équipe a également développé une **version V2 dédiée à l'amélioration de la détection et de l'évaluation** (271 caractéristiques avec visage + *blendshapes*, séparation stricte par signeur, 3 architectures légères et détection webcam causale par énergie cinétique). Consultez la page [**Approche V2 (`test_LSFB_detection_coup/`)**](detection_coup_v2.md).
+
 ---
 
 ## 1. Comparatif des modèles disponibles

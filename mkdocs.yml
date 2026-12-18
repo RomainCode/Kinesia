@@ -70,6 +70,7 @@ nav:
       - Prise en main rapide: getting-started/quickstart.md
   - Extraction:
       - Module extract.py: segmentation/engine.md
+      - Extraction V2 (271D, visage & NPZ): segmentation/extraction_v2.md
   - Segmentation:
       - Théorie et principes: segmentation/overview.md
       - Module segment.py: segmentation/segment_api.md
@@ -82,6 +83,7 @@ nav:
       - Modèle Transformer Pro: recognition/transformers.md
       - Modèle GRU et récurrent: recognition/gru.md
       - Datasets et vocabulaires: recognition/datasets.md
+      - Approche V2 (detection_coup): recognition/detection_coup_v2.md
   - Inférence:
       - Module predict.py: inference/pipeline.md
       - Formats Dict / JSON: inference/formats.md

@@ -753,6 +753,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="segmentation/extraction_v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extraction V2 (271D, visage & NPZ)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1138,6 +1166,34 @@
     
   
     Datasets et vocabulaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="recognition/detection_coup_v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Approche V2 (detection_coup)
   
 
     
@@ -1874,9 +1930,9 @@
 <h2 id="plan-de-la-documentation">Plan de la documentation</h2>
 <ul>
 <li><a href="getting-started/installation/"><strong>Guide de démarrage</strong></a> : installation des dépendances, modèles MediaPipe et prise en main rapide.</li>
-<li><a href="segmentation/engine/"><strong>Extraction (<code>extract.py</code>)</strong></a> : extraction 3D normalisée (225 dimensions) et cache <code>.landmarks.pkl</code>.</li>
+<li><a href="segmentation/engine/"><strong>Extraction (<code>extract.py</code> et V2 271D)</strong></a> : extraction 3D normalisée (225D) et <a href="segmentation/extraction_v2/">version améliorée V2 (<code>test_LSFB_detection_coup/</code>)</a> intégrant 35 points du visage, 16 <em>blendshapes</em> et stockage NPZ <code>int16</code>.</li>
 <li><a href="segmentation/overview/"><strong>Segmentation (<code>segment.py</code> et <code>tune.py</code>)</strong></a> : algorithme cinématique, calibration continue et analyse de l'IoU.</li>
-<li><a href="recognition/training/"><strong>Entraînement et modèles (<code>train.py</code>)</strong></a> : sélection des mots, augmentation 3D et architectures (Multi-Stream, Transformer Pro, Bi-GRU).</li>
+<li><a href="recognition/training/"><strong>Entraînement et modèles (<code>train.py</code> et approche V2)</strong></a> : architectures principales (Multi-Stream, Transformer Pro, Bi-GRU) et <a href="recognition/detection_coup_v2/">chaîne améliorée <code>test_LSFB_detection_coup/</code></a> (split disjoint par signeur, 3 architectures sur 271D, détection webcam causale).</li>
 <li><a href="inference/pipeline/"><strong>Inférence (<code>predict.py</code>)</strong></a> : utilisation des modèles interchangeables, formats de sortie et <a href="inference/llm_reformulation/">étude de reformulation par LLM</a> <em>(non implémentée)</em>.</li>
 <li><a href="api/server/"><strong>Docu API</strong></a> : référence technique de <a href="api/server/"><code>server/app.py</code></a>, <a href="api/extract/"><code>extract.py</code></a>, <a href="api/segment/"><code>segment.py</code></a>, <a href="api/predict/"><code>predict.py</code></a>, <a href="api/train/"><code>train.py</code></a> et <a href="api/tune/"><code>tune.py</code></a>.</li>
 </ul>

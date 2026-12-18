@@ -1,0 +1,2113 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation complète du projet Kinesia (algorithme de reconnaissance en Langue des Signes).">
+      
+      
+        <meta name="author" content="Pierre Bernard, Swann Bigot, Camille Dussech, Marie Caillaud, Romain Cortale, Abdessamad Houaf, Quentin Le Prince.">
+      
+      
+      
+        <link rel="prev" href="../engine/">
+      
+      
+        <link rel="next" href="../overview/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Extraction V2 (271D, visage & NPZ) - Kinesia</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#extraction-v2-reconnaissance-visuelle-normalisation-et-npz-test_lsfb_detection_coup" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="Kinesia" class="md-header__button md-logo" aria-label="Kinesia" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Kinesia
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Extraction V2 (271D, visage & NPZ)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Passer au mode sombre"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer au mode sombre" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Passer au mode clair"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer au mode clair" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Accueil
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/installation/" class="md-tabs__link">
+          
+  
+  
+  Guide de démarrage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../engine/" class="md-tabs__link">
+          
+  
+  
+  Extraction
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../overview/" class="md-tabs__link">
+          
+  
+  
+  Segmentation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../recognition/training/" class="md-tabs__link">
+          
+  
+  
+  Entraînement et modèles
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../inference/pipeline/" class="md-tabs__link">
+          
+  
+  
+  Inférence
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tools/converters/" class="md-tabs__link">
+          
+  
+  
+  Outils
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/server/" class="md-tabs__link">
+          
+  
+  
+  Docu API
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Kinesia" class="md-nav__button md-logo" aria-label="Kinesia" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Kinesia
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide de démarrage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide de démarrage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation et prérequis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prise en main rapide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extraction
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Extraction
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module extract.py
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extraction V2 (271D, visage & NPZ)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extraction V2 (271D, visage & NPZ)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-role-dans-la-chaine-de-traduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Rôle dans la chaîne de traduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-extraction-mediapipe-et-selection-des-271-caracteristiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Extraction MediaPipe et sélection des 271 caractéristiques
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-normalisation-spatiale-et-traitement-de-la-profondeur-z" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Normalisation spatiale et traitement de la profondeur \(Z\)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-quantification-int16-et-format-de-stockage-npz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Quantification int16 et format de stockage NPZ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-implementation-et-utilisation-extract_datasetpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Implémentation et utilisation (extract_dataset.py)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Implémentation et utilisation (extract_dataset.py)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prerequis-de-placement-des-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prérequis de placement des fichiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commandes-dexecution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commandes d'exécution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-comparatif-extraction-v1-extractpy-vs-extraction-v2-extract_datasetpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Comparatif : Extraction V1 (extract.py) vs Extraction V2 (extract_dataset.py)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segmentation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Segmentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Théorie et principes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../segment_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module segment.py
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calibration et tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks et analyse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entraînement et modèles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Entraînement et modèles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recognition/training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module d'entraînement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recognition/models_overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vue d'ensemble des architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recognition/multistream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modèle Multi-Stream (12 flux)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recognition/transformers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modèle Transformer Pro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recognition/gru/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modèle GRU et récurrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recognition/datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasets et vocabulaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recognition/detection_coup_v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Approche V2 (detection_coup)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inférence
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inférence
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../inference/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module predict.py
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../inference/formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats Dict / JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../inference/llm_reformulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reformulation par LLM (étude)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/converters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripts utilitaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/web_visualizers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay 2D/3D et Web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docu API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Docu API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    server/app.py
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/extract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    extract.py
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/segment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    segment.py
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/predict/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    predict.py
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/train/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    train.py
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tune/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tune.py
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-role-dans-la-chaine-de-traduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Rôle dans la chaîne de traduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-extraction-mediapipe-et-selection-des-271-caracteristiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Extraction MediaPipe et sélection des 271 caractéristiques
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-normalisation-spatiale-et-traitement-de-la-profondeur-z" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Normalisation spatiale et traitement de la profondeur \(Z\)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-quantification-int16-et-format-de-stockage-npz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Quantification int16 et format de stockage NPZ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-implementation-et-utilisation-extract_datasetpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Implémentation et utilisation (extract_dataset.py)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Implémentation et utilisation (extract_dataset.py)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prerequis-de-placement-des-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prérequis de placement des fichiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commandes-dexecution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commandes d'exécution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-comparatif-extraction-v1-extractpy-vs-extraction-v2-extract_datasetpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Comparatif : Extraction V1 (extract.py) vs Extraction V2 (extract_dataset.py)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="extraction-v2-reconnaissance-visuelle-normalisation-et-npz-test_lsfb_detection_coup">Extraction V2 : reconnaissance visuelle, normalisation et NPZ (<code>test_LSFB_detection_coup/</code>)</h1>
+<div class="admonition info">
+<p class="admonition-title">Travaux d'amélioration de l'équipe (<code>test_LSFB_detection_coup/</code>)</p>
+<p>En complément du module principal <a href="../engine/"><code>extract.py</code></a> (225 dimensions corps + mains utilisées par le serveur web), l'équipe a développé et étudié une <strong>version améliorée de l'extraction et de la détection</strong> dans le dossier <code>test_LSFB_detection_coup/</code>. Cette approche enrichit la représentation visuelle avec <strong>35 points du visage</strong>, <strong>16 expressions faciales (<em>blendshapes</em>)</strong>, une <strong>normalisation d'échelle inter-épaules</strong> et un stockage compact quantifié en <strong>NPZ <code>int16</code></strong>.</p>
+</div>
+<hr />
+<h2 id="1-role-dans-la-chaine-de-traduction">1. Rôle dans la chaîne de traduction</h2>
+<p>Cette étape intervient au <strong>début de la chaîne de traduction</strong>. Son rôle est de transformer les images d'une vidéo en <strong>données numériques exploitables</strong> par le modèle de reconnaissance des signes : il s'agit de représenter les mouvements du signeur ainsi que ses expressions faciales sans transmettre directement les images brutes au modèle de classification.</p>
+<pre class="mermaid"><code>flowchart LR
+    V["Vidéos LSFB&lt;br/&gt;(dataset_LSFB/videos/)"] --&gt; CV["OpenCV&lt;br/&gt;(FPS d'origine)"]
+    CV --&gt; MP["MediaPipe Holistic&lt;br/&gt;(détecteur neuf / vidéo)"]
+    MP --&gt; SEL["Sélection&lt;br/&gt;85 pts + 16 blendshapes"]
+    SEL --&gt; NORM["Normalisation&lt;br/&gt;(cou + échelle épaules)"]
+    NORM --&gt; Q["Quantification int16&lt;br/&gt;(× 10 000)"]
+    Q --&gt; NPZ["Fichier NPZ compressé&lt;br/&gt;(271 caractéristiques / frame)"]</code></pre>
+<hr />
+<h2 id="2-extraction-mediapipe-et-selection-des-271-caracteristiques">2. Extraction MediaPipe et sélection des 271 caractéristiques</h2>
+<p>Le modèle retenu pour cette étape est <strong>MediaPipe Holistic Landmarker</strong>, qui permet de détecter à partir d'une même image les points associés au <strong>corps</strong>, aux <strong>deux mains</strong> et au <strong>visage</strong>.</p>
+<ul>
+<li>Les vidéos sont lues à l'aide de la bibliothèque <strong>OpenCV</strong>, puis traitées <strong>image par image à leur fréquence d'origine</strong>.</li>
+<li>Un <strong>nouveau détecteur est créé pour chaque vidéo</strong> afin de ne pas conserver le suivi d'un signeur d'un clip à l'autre.</li>
+</ul>
+<p>Afin de limiter la quantité de données à traiter tout en conservant les indices non manuels essentiels à la langue des signes, une sélection de <strong>85 points</strong> et <strong>16 scores d'expressions faciales (<em>blendshapes</em>)</strong> a été effectuée :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Composante</th>
+<th style="text-align: center;">Indices dans <code>landmarks_q</code></th>
+<th style="text-align: center;">Nombre de points / scores</th>
+<th style="text-align: center;">Dimensions</th>
+<th style="text-align: left;">Détail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Corps</strong></td>
+<td style="text-align: center;"><code>0 – 7</code></td>
+<td style="text-align: center;">8 points <span class="arithmatex">\(\times 3\)</span></td>
+<td style="text-align: center;">24</td>
+<td style="text-align: left;">Épaules, coudes, poignets et hanches</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Main gauche</strong></td>
+<td style="text-align: center;"><code>8 – 28</code></td>
+<td style="text-align: center;">21 points <span class="arithmatex">\(\times 3\)</span></td>
+<td style="text-align: center;">63</td>
+<td style="text-align: left;">21 articulations MediaPipe</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Main droite</strong></td>
+<td style="text-align: center;"><code>29 – 49</code></td>
+<td style="text-align: center;">21 points <span class="arithmatex">\(\times 3\)</span></td>
+<td style="text-align: center;">63</td>
+<td style="text-align: left;">21 articulations MediaPipe</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Visage</strong></td>
+<td style="text-align: center;"><code>50 – 84</code></td>
+<td style="text-align: center;">35 points <span class="arithmatex">\(\times 3\)</span></td>
+<td style="text-align: center;">105</td>
+<td style="text-align: left;">Nez, yeux, sourcils, bouche et contour du visage</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Expressions faciales</strong></td>
+<td style="text-align: center;"><code>blendshapes_q</code></td>
+<td style="text-align: center;">16 scores</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: left;">Scores <em>blendshapes</em> (sourcils, clignements, bouche, mâchoire, etc.)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total par frame</strong></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><strong>85 pts + 16 scores</strong></td>
+<td style="text-align: center;"><strong>271</strong></td>
+<td style="text-align: left;"><strong>255 coordonnées + 16 scores</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-normalisation-spatiale-et-traitement-de-la-profondeur-z">3. Normalisation spatiale et traitement de la profondeur <span class="arithmatex">\(Z\)</span></h2>
+<p>Une fois les coordonnées extraites, une étape de <strong>normalisation</strong> est réalisée afin de réduire l'influence de la position du signeur dans l'image et de sa taille apparente :</p>
+<ul>
+<li><strong>Coordonnées <span class="arithmatex">\(X\)</span> et <span class="arithmatex">\(Y\)</span> :</strong> le <strong>milieu des épaules</strong> (le cou) est choisi comme origine de référence. Les coordonnées <span class="arithmatex">\(X\)</span> et <span class="arithmatex">\(Y\)</span> sont recentrées par rapport à ce point, puis <strong>divisées par la distance tridimensionnelle entre les deux épaules</strong>.</li>
+<li><strong>Profondeur <span class="arithmatex">\(Z\)</span> (traitement différencié) :</strong></li>
+<li><strong>Corps :</strong> la profondeur <span class="arithmatex">\(Z\)</span> est recentrée sur le milieu des épaules (sans division).</li>
+<li><strong>Mains :</strong> la profondeur relative au poignet est translatée à l'aide du <span class="arithmatex">\(Z\)</span> du poignet obtenu à partir du corps, puis recentrée sur le cou.</li>
+<li><strong>Visage :</strong> le <span class="arithmatex">\(Z\)</span> du visage est conservé tel quel, son origine étant différente.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Hétérogénéité du repère de profondeur</p>
+<p>En raison de ce traitement spécifique par partie anatomique (notamment le <span class="arithmatex">\(Z\)</span> brut du visage), <strong>les profondeurs ne constituent pas un repère 3D homogène</strong>. C'est pourquoi les descripteurs géométriques inter-segments de l'architecture multi-flux (<code>SkeletalStream</code>) travaillent dans le plan <span class="arithmatex">\((X, Y)\)</span>.</p>
+</div>
+<hr />
+<h2 id="4-quantification-int16-et-format-de-stockage-npz">4. Quantification <code>int16</code> et format de stockage NPZ</h2>
+<p>Afin de réduire la taille des fichiers générés, une <strong>quantification</strong> est appliquée aux données :</p>
+<ol>
+<li>Les valeurs sont <strong>multipliées par <span class="arithmatex">\(10\,000\)</span></strong>, arrondies, puis stockées sous forme d'<strong>entiers signés sur 16 bits (<code>int16</code>)</strong>.</li>
+<li>Les points absents, ainsi que les valeurs non finies ou hors de la plage de représentation <code>int16</code>, sont <strong>remplacés par zéro</strong>.</li>
+<li>Lors du chargement pour l'entraînement ou l'inférence, les valeurs sont reconverties en nombres flottants (<code>float32</code>) et <strong>divisées par <span class="arithmatex">\(10\,000\)</span></strong>.</li>
+</ol>
+<p>Les données sont enregistrées dans un <strong>fichier NPZ compressé</strong> par vidéo contenant deux tableaux dépendant du nombre <span class="arithmatex">\(N\)</span> d'images de la vidéo :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Clé NPZ</th>
+<th style="text-align: center;">Dimensions</th>
+<th style="text-align: center;">Type</th>
+<th style="text-align: left;">Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>landmarks_q</code></td>
+<td style="text-align: center;"><code>(N, 85, 3)</code></td>
+<td style="text-align: center;"><code>int16</code></td>
+<td style="text-align: left;">Coordonnées <span class="arithmatex">\(X\)</span>, <span class="arithmatex">\(Y\)</span> et <span class="arithmatex">\(Z\)</span> des 85 points sélectionnés</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>blendshapes_q</code></td>
+<td style="text-align: center;"><code>(N, 16)</code></td>
+<td style="text-align: center;"><code>int16</code></td>
+<td style="text-align: left;">16 scores d'expressions faciales</td>
+</tr>
+</tbody>
+</table>
+<p>Le modèle de classification dispose ainsi de <strong>271 caractéristiques par image</strong> (<span class="arithmatex">\(85 \times 3 = 255\)</span> coordonnées + <span class="arithmatex">\(16\)</span> scores).</p>
+<hr />
+<h2 id="5-implementation-et-utilisation-extract_datasetpy">5. Implémentation et utilisation (<code>extract_dataset.py</code>)</h2>
+<p>Cette méthode est implémentée dans <code>test_LSFB_detection_coup/extract_dataset.py</code>, qui regroupe l'extraction et la normalisation initialement réalisées dans deux modules distincts.</p>
+<h3 id="prerequis-de-placement-des-fichiers">Prérequis de placement des fichiers</h3>
+<ul>
+<li>Vidéos source dans <code>test_LSFB_detection_coup/dataset_LSFB/videos/</code></li>
+<li>Modèle MediaPipe au chemin <code>test_LSFB_detection_coup/models/holistic_landmarker.task</code></li>
+</ul>
+<h3 id="commandes-dexecution">Commandes d'exécution</h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>test_LSFB_detection_coup
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Extraction complète du dataset</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>python<span class="w"> </span>extract_dataset.py
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># Test rapide sur une vidéo par signe</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>python<span class="w"> </span>extract_dataset.py<span class="w"> </span>--limit-per-word<span class="w"> </span><span class="m">1</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># Ré-extraction forcée (écrase les NPZ existants)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>python<span class="w"> </span>extract_dataset.py<span class="w"> </span>--force
+</span></code></pre></div>
+<p>Les fichiers générés sont enregistrés dans <code>dataset_LSFB/captures_npz/</code>. L'extraction du dataset est effectuée <strong>hors temps réel</strong>, sans imposer une fréquence fixe de 25 FPS : la fréquence et les horodatages ne sont pas conservés dans les fichiers NPZ, ce format étant dédié à l'entraînement et à l'évaluation des modèles de reconnaissance de signes isolés.</p>
+<hr />
+<h2 id="6-comparatif-extraction-v1-extractpy-vs-extraction-v2-extract_datasetpy">6. Comparatif : Extraction V1 (<code>extract.py</code>) vs Extraction V2 (<code>extract_dataset.py</code>)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Critère</th>
+<th style="text-align: left;">V1 — <code>extract.py</code> (pipeline web)</th>
+<th style="text-align: left;">V2 — <code>extract_dataset.py</code> (<code>test_LSFB_detection_coup/</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Points extraits</strong></td>
+<td style="text-align: left;">33 corps + 42 mains (75 pts)</td>
+<td style="text-align: left;"><strong>8 corps + 42 mains + 35 visage (85 pts)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Expressions faciales</strong></td>
+<td style="text-align: left;">Non incluses</td>
+<td style="text-align: left;"><strong>16 <em>blendshapes</em> inclus</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vecteur par frame</strong></td>
+<td style="text-align: left;">225 dimensions</td>
+<td style="text-align: left;"><strong>271 dimensions</strong> (255 + 16)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Normalisation <span class="arithmatex">\(X, Y\)</span></strong></td>
+<td style="text-align: left;">Centrage sur le cou</td>
+<td style="text-align: left;"><strong>Centrage sur le cou + division par distance 3D inter-épaules</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Format de stockage</strong></td>
+<td style="text-align: left;"><code>dict</code> / JSON / <code>.landmarks.pkl</code> (<code>float32</code>)</td>
+<td style="text-align: left;"><strong>NPZ compressé quantifié <code>int16</code> (<span class="arithmatex">\(\times 10\,000\)</span>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Usage principal</strong></td>
+<td style="text-align: left;">Pipeline complet vidéo &amp; serveur temps réel</td>
+<td style="text-align: left;"><strong>Chaîne d'amélioration détection &amp; évaluation isolée</strong> (<a href="../../recognition/detection_coup_v2/">voir la suite</a>)</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -76,9 +76,9 @@ python predict.py bonjour_segments.json --coords bonjour_coords.json --model mul
 ## Plan de la documentation
 
 - [**Guide de démarrage**](getting-started/installation.md) : installation des dépendances, modèles MediaPipe et prise en main rapide.
-- [**Extraction (`extract.py`)**](segmentation/engine.md) : extraction 3D normalisée (225 dimensions) et cache `.landmarks.pkl`.
+- [**Extraction (`extract.py` et V2 271D)**](segmentation/engine.md) : extraction 3D normalisée (225D) et [version améliorée V2 (`test_LSFB_detection_coup/`)](segmentation/extraction_v2.md) intégrant 35 points du visage, 16 *blendshapes* et stockage NPZ `int16`.
 - [**Segmentation (`segment.py` et `tune.py`)**](segmentation/overview.md) : algorithme cinématique, calibration continue et analyse de l'IoU.
-- [**Entraînement et modèles (`train.py`)**](recognition/training.md) : sélection des mots, augmentation 3D et architectures (Multi-Stream, Transformer Pro, Bi-GRU).
+- [**Entraînement et modèles (`train.py` et approche V2)**](recognition/training.md) : architectures principales (Multi-Stream, Transformer Pro, Bi-GRU) et [chaîne améliorée `test_LSFB_detection_coup/`](recognition/detection_coup_v2.md) (split disjoint par signeur, 3 architectures sur 271D, détection webcam causale).
 - [**Inférence (`predict.py`)**](inference/pipeline.md) : utilisation des modèles interchangeables, formats de sortie et [étude de reformulation par LLM](inference/llm_reformulation.md) *(non implémentée)*.
 - [**Docu API**](api/server.md) : référence technique de [`server/app.py`](api/server.md), [`extract.py`](api/extract.md), [`segment.py`](api/segment.md), [`predict.py`](api/predict.md), [`train.py`](api/train.md) et [`tune.py`](api/tune.md).
 

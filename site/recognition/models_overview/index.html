@@ -625,6 +625,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../segmentation/extraction_v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extraction V2 (271D, visage & NPZ)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1101,6 +1129,34 @@
     
   
     Datasets et vocabulaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../detection_coup_v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Approche V2 (detection_coup)
   
 
     
@@ -1690,6 +1746,10 @@
 
 <h1 id="vue-densemble-des-architectures-de-reconnaissance">Vue d'ensemble des architectures de reconnaissance</h1>
 <p>Le projet propose trois familles de réseaux de neurones profonds pour classifier les signes isolés à partir de leurs coordonnées squelettiques 3D. Toutes ces architectures sont entraînables via <a href="../training/"><code>train.py</code></a> et interchangeables à l'inférence dans <a href="../../inference/pipeline/"><code>predict.py</code></a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Chaîne expérimentale améliorée (<code>test_LSFB_detection_coup/</code>)</p>
+<p>L'équipe a également développé une <strong>version V2 dédiée à l'amélioration de la détection et de l'évaluation</strong> (271 caractéristiques avec visage + <em>blendshapes</em>, séparation stricte par signeur, 3 architectures légères et détection webcam causale par énergie cinétique). Consultez la page <a href="../detection_coup_v2/"><strong>Approche V2 (<code>test_LSFB_detection_coup/</code>)</strong></a>.</p>
+</div>
 <hr />
 <h2 id="1-comparatif-des-modeles-disponibles">1. Comparatif des modèles disponibles</h2>
 <pre class="mermaid"><code>flowchart LR
