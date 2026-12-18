@@ -58,7 +58,7 @@ function setAvatarBadge(text, autoHideMs = 0) {
     }
 }
 
-// 6. Variables d'état : avatar de base (/poses/bonjour.glb) + overlays externes (/api/get_pose)
+// 6. Variables d'état : avatar de base (/poses/garcon_bonjour.glb) + overlays externes (/api/get_pose)
 const loader = new GLTFLoader();
 const clock = new THREE.Clock();
 
@@ -124,7 +124,7 @@ function clearExternalModel() {
 
 // 7. Chargement du personnage 3D par défaut (reste affiché en pose initiale au repos)
 loader.load(
-    '/poses/bonjour.glb',
+    '/poses/garcon_bonjour.glb',
     (gltf) => {
         const model = gltf.scene;
         model.traverse((child) => {
@@ -181,7 +181,7 @@ loader.load(
 
             console.log('[Avatar] Personnage prêt. Signes intégrés :', signActionKeys);
         } else {
-            console.warn('[Avatar] Aucune animation trouvée dans /poses/bonjour.glb.');
+            console.warn('[Avatar] Aucune animation trouvée dans /poses/garcon_bonjour.glb.');
         }
     },
     undefined,

@@ -453,11 +453,17 @@ def serve_poses(filename: str):
     if os.path.isfile(full_path):
         return send_from_directory(POSES_DIR, safe_name)
 
-    # Alias rétrocompatible : personnage_bonjour.glb -> bonjour.glb (même fichier dédupliqué)
-    if safe_name.lower() == "personnage_bonjour.glb":
-        fallback = os.path.join(POSES_DIR, "bonjour.glb")
-        if os.path.isfile(fallback):
-            return send_from_directory(POSES_DIR, "bonjour.glb")
+    # Alias rétrocompatibles pour l'avatar par défaut (bonjour.glb / personnage_bonjour.glb -> garcon_bonjour.glb ou 1er .glb)
+    if safe_name.lower() in ("personnage_bonjour.glb", "bonjour.glb", "default.glb"):
+        for fallback_name in ("garcon_bonjour.glb", "bonjour.glb"):
+            if os.path.isfile(os.path.join(POSES_DIR, fallback_name)):
+                return send_from_directory(POSES_DIR, fallback_name)
+        glb_candidates = sorted(
+            f for f in os.listdir(POSES_DIR)
+            if os.path.isfile(os.path.join(POSES_DIR, f)) and f.lower().endswith((".glb", ".gltf"))
+        )
+        if glb_candidates:
+            return send_from_directory(POSES_DIR, glb_candidates[0])
 
     return jsonify({"error": f"Modèle 3D introuvable dans server/poses/ : {safe_name}"}), 404
 
@@ -660,6 +666,16 @@ def api_get_pose(word_param: Optional[str] = None):
             f_stem, _ = os.path.splitext(fname)
             if _strip_accents(f_stem) == stem_norm:
                 return _send_with_stats_headers(p_dir, fname)
+
+        # Correspondance sur nom préfixé (ex: "bonjour" -> "garcon_bonjour.glb" ou "personnage_bonjour.glb")
+        for ext in preferred_exts:
+            for fname in files:
+                f_stem, f_ext = os.path.splitext(fname)
+                if f_ext.lower() != ext:
+                    continue
+                tokens = [t for t in _strip_accents(f_stem).replace("-", "_").split("_") if t]
+                if stem_norm and (tokens[-1:] == [stem_norm] or stem_norm in tokens):
+                    return _send_with_stats_headers(p_dir, fname)
 
     return jsonify({
         "error": f"Aucun fichier d'animation trouvé pour le mot '{safe_word}' dans /poses.",
